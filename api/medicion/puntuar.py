@@ -138,6 +138,28 @@ def puntuar(caso: Caso, correr: Motor = motor) -> Cuenta:
     return cuenta
 
 
+def rival(caso: Caso, dias: int | None) -> Cuenta:
+    """La regla que publican otros: mismo importe y pocos días de diferencia. Sin mirar quién paga ni unir filas."""
+    cuenta = Cuenta(pagos=len(caso.pagos))
+    filas = {a.id: a for a in caso.abonos}
+    libres = sorted((f for f in caso.facturas if not f.anulada), key=lambda f: (f.vence, f.emision, f.numero))
+    for v in sorted(caso.pagos, key=lambda v: min(filas[i].fecha for i in v.filas)):
+        # Se le regala lo más difícil: ya sabe qué filas son el mismo dinero.
+        entra = min((filas[i] for i in v.filas if filas[i].importe > 0), key=lambda a: a.fecha)
+        for f in libres:
+            cerca = dias is None or min(abs((entra.fecha - x).days) for x in (f.emision, f.vence)) <= dias
+            if (f.total, f.moneda) == (entra.importe, entra.moneda) and f.emision <= entra.fecha and cerca:
+                libres.remove(f)
+                if v.paga == {f.numero: entra.importe} and not v.ambiguo:
+                    cuenta.solos += 1
+                else:
+                    cuenta.malos.append(f"{caso.nombre}: {'+'.join(sorted(v.filas))}")
+                break
+        else:
+            cuenta.preguntas += 1
+    return cuenta
+
+
 def resumen(cuenta: Cuenta) -> str:
     n = cuenta.pagos or 1
     return (
@@ -153,6 +175,12 @@ def main(carpeta: str) -> int:
         total += puntuar(leer(ruta))
     print("\n".join([*(f"  pregunta  {d}" for d in total.detalle), *(f"  MAL       {m}" for m in total.malos)]))
     print(resumen(total))
+    for nombre, dias in (("mismo importe y 2 días", 2), ("mismo importe, la más antigua", None)):
+        otro = Cuenta()
+        for ruta in sorted(Path(carpeta).glob("*.toml")):
+            otro += rival(leer(ruta), dias)
+        n = otro.pagos or 1
+        print(f"Rival, {nombre}: solos y bien {otro.solos} ({otro.solos / n:.0%}) · mal {len(otro.malos)}")
     return 1 if total.malos else 0
 
 
