@@ -1,0 +1,28 @@
+titulo = "Una importadora de repuestos factura en dólares y en soles, y no siempre le pagan en la misma moneda"
+corte = 2026-11-30
+
+factura = [
+  {numero="F001-205", cliente="Perforaciones Cerro Pelado S.A.C.", doc="20993746504", emision=2026-10-28, vence=2026-11-12, total="1014.80", moneda="USD"},
+  {numero="F001-207", cliente="Transportes Pesados Huancané S.R.L.", doc="20999028133", emision=2026-11-03, vence=2026-11-18, total="560.50", moneda="USD"},
+  {numero="F001-208", cliente="Transportes Pesados Huancané S.R.L.", doc="20999028133", emision=2026-11-04, vence=2026-11-19, total="1935.20"},
+  {numero="F001-209", cliente="Perforaciones Cerro Pelado S.A.C.", doc="20993746504", emision=2026-11-09, vence=2026-11-24, total="2761.20", moneda="USD"},
+  {numero="F001-210", cliente="Minera Veta Clara S.A.C.", doc="20996184972", emision=2026-11-10, vence=2026-11-25, total="2761.20"},
+]
+
+banco = [
+  {id="b1", fecha=2026-11-12, hora=15:27:18, texto="DE PERFORACIONES CERRO", importe="3457.42"},
+  {id="b2", fecha=2026-11-18, hora=10:09:52, texto="DE TRANSPORTES PESADOS", importe="1935.20"},
+  {id="b3", fecha=2026-11-24, hora=16:00:31, texto="TRANSF.BCO.SCOTIABANK", importe="2761.20", moneda="USD"},
+  {id="b4", fecha=2026-11-25, hora=12:30:44, texto="TRANSF.BCO.SCOTIABANK", importe="2761.20"},
+  {id="b5", fecha=2026-11-27, hora=09:36:07, texto="DE TRANSPORTES PESADOS", importe="560.50", moneda="USD"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F001-205"="3457.42"}},
+  {filas=["b2"], paga={"F001-208"="1935.20"}},
+  {filas=["b3"], paga={"F001-209"="2761.20"}},
+  {filas=["b4"], paga={"F001-210"="2761.20"}},
+  {filas=["b5"], paga={"F001-207"="560.50"}},
+]

@@ -1,0 +1,63 @@
+titulo = "Enero de una distribuidora de alimento para mascotas"
+corte = 2026-01-31
+
+factura = [
+  {numero="F002-3295", cliente="Clínica Veterinaria Huellitas del Sur E.I.R.L.", doc="20995268145", emision=2025-12-02, vence=2026-01-01, total="375.24"},
+  {numero="F002-3301", cliente="Clínica Veterinaria Huellitas del Sur E.I.R.L.", doc="20995268145", emision=2025-12-15, vence=2026-01-14, total="1486.80"},
+  {numero="F002-3304", cliente="Supermercados Don Vito S.A.", doc="20992157903", emision=2025-12-18, vence=2026-01-17, total="11151.00", retencion=3},
+  {numero="F002-3309", cliente="Pet Market Patagonia S.A.C.", doc="20999830628", emision=2025-12-22, vence=2026-01-06, total="2531.10"},
+  {numero="F002-3315", cliente="Agroveterinaria El Potrillo S.R.L.", doc="20996482371", emision=2026-01-05, vence=2026-01-20, total="2210.14"},
+  {numero="F002-3316", cliente="Arizaga Bueno Fátima", doc="10994713567", emision=2026-01-06, vence=2026-01-13, total="486.16"},
+  {numero="B002-1120", cliente="Jean Pierre Lévano Cusi", doc="99802615", emision=2026-01-08, vence=2026-01-08, total="195.00"},
+  {numero="F002-3318", cliente="Chipana Loza Efraín", doc="10993064815", emision=2026-01-08, vence=2026-01-15, total="351.64"},
+  {numero="F002-3319", cliente="Grooming y Spa Canino Bigotes S.A.C.", doc="20993704588", emision=2026-01-09, vence=2026-01-24, total="772.90"},
+  {numero="F002-3322", cliente="Clínica Veterinaria Huellitas del Sur E.I.R.L.", doc="20995268145", emision=2026-01-12, vence=2026-02-11, total="1050.20"},
+  {numero="F002-3324", cliente="Pet Market Patagonia S.A.C.", doc="20999830628", emision=2026-01-14, vence=2026-01-29, total="2029.60", nota_credito="118.00"},
+  {numero="F002-3325", cliente="Granja Avícola Los Tres Patitos E.I.R.L.", doc="20994392758", emision=2026-01-15, vence=2026-01-30, total="1357.00"},
+  {numero="F002-3327", cliente="Refugio Colitas Felices", doc="20997919036", emision=2026-01-16, vence=2026-01-31, total="637.20"},
+  {numero="F002-3330", cliente="Supermercados Don Vito S.A.", doc="20992157903", emision=2026-01-20, vence=2026-02-19, total="8496.00", retencion=3},
+  {numero="F002-3332", cliente="Arizaga Bueno Fátima", doc="10994713567", emision=2026-01-22, vence=2026-01-29, total="430.70"},
+  {numero="B002-1131", cliente="Jean Pierre Lévano Cusi", doc="99802615", emision=2026-01-24, vence=2026-01-24, total="195.00"},
+  {numero="F002-3335", cliente="Agroveterinaria El Potrillo S.R.L.", doc="20996482371", emision=2026-01-27, vence=2026-02-11, total="1545.80"},
+]
+
+banco = [
+  {id="b1", fecha=2026-01-06, hora=09:47:19, texto="EFECTIVO00000099517820", importe="2531.10"},
+  {id="b2", fecha=2026-01-08, hora=13:05:44, texto="ABON PLIN-JEAN PIERRE", importe="195.00"},
+  {id="b3", fecha=2026-01-12, hora=11:20:08, texto="EFECTIVOFATIMA ARIZAGA", importe="486.20"},
+  {id="b4", fecha=2026-01-14, hora=16:02:55, texto="EFECTIVO00020995268145", importe="1486.80"},
+  {id="b5", fecha=2026-01-15, hora=09:26:18, texto="EFECTIVOEFRAIN CHIPANA", importe="351.60"},
+  {id="b6", fecha=2026-01-16, hora=10:39:26, texto="VARIOS SUPERMERCADOS D", importe="10816.47"},
+  {id="b7", fecha=2026-01-19, hora=12:17:33, texto="EFECTIVO  VICTOR LAGOS", importe="2210.10"},
+  {id="b8", fecha=2026-01-21, hora=15:28:47, texto="DE GROOMING Y SPA CANI", importe="772.90"},
+  {id="b9", fecha=2026-01-22, hora=09:15:02, texto="DE GROOMING Y SPA CANI", importe="772.90"},
+  {id="b10", fecha=2026-01-23, hora=10:10:00, texto="TRANFERENCIA CCE", importe="-5480.90"},
+  {id="b11", fecha=2026-01-24, hora=17:31:20, texto="Pago YAPE de 19127", importe="195.00"},
+  {id="b12", fecha=2026-01-26, hora=08:52:36, texto="TRANSF.BCO.BBVA", importe="1000.00"},
+  {id="b13", fecha=2026-01-27, hora=10:08:14, texto="DE BURGOS TELLO KATHIA", importe="1911.60"},
+  {id="b14", fecha=2026-01-28, hora=09:03:27, texto="EFECTIVO00000099785140", importe="1357.00"},
+  {id="b15", fecha=2026-01-28, hora=11:45:59, texto="EFECTIVOCOLITAS FELICE", importe="300.00"},
+  {id="b16", fecha=2026-01-29, hora=18:20:41, texto="EFECTIVOFATIMA ARIZAGA", importe="430.70"},
+  {id="b17", fecha=2026-01-31, hora=08:00:00, texto="INTERESES GANADOS", importe="2.14"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F002-3309"="2531.10"}},
+  {filas=["b2"], paga={"B002-1120"="195.00"}},
+  {filas=["b3"], paga={"F002-3316"="486.16"}},
+  {filas=["b4"], paga={"F002-3301"="1486.80"}},
+  {filas=["b5"], paga={"F002-3318"="351.60"}},
+  {filas=["b6"], paga={"F002-3304"="10816.47"}},
+  {filas=["b7"], paga={"F002-3315"="2210.10"}},
+  {filas=["b8"], paga={"F002-3319"="772.90"}},
+  {filas=["b9"], paga={}, que_es="repetido"},
+  {filas=["b11"], paga={"B002-1131"="195.00"}},
+  {filas=["b12"], paga={"F002-3322"="1000.00"}, ambiguo=true},
+  {filas=["b13"], paga={"F002-3324"="1911.60"}},
+  {filas=["b14"], paga={"F002-3325"="1357.00"}},
+  {filas=["b15"], paga={"F002-3327"="300.00"}},
+  {filas=["b16"], paga={"F002-3332"="430.70"}},
+  {filas=["b17"], paga={}, que_es="ajeno"},
+]

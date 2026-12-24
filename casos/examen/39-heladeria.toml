@@ -1,0 +1,33 @@
+titulo = "Una heladería recibe varios pagos iguales con segundos de diferencia y alguno a medianoche"
+corte = 2026-01-31
+
+factura = [
+  {numero="B001-61", cliente="Natalí Robladillo Chang", doc="99461725", emision=2026-01-10, vence=2026-01-10, total="180.00"},
+  {numero="B001-62", cliente="Enrique Salvatierra Moya", doc="99208539", emision=2026-01-10, vence=2026-01-10, total="180.00"},
+  {numero="B001-64", cliente="Cinthya Bardales Ugaz", doc="99753081", emision=2026-01-17, vence=2026-01-17, total="260.00"},
+  {numero="B001-65", cliente="José Luis Tejada Oré", doc="99634907", emision=2026-01-24, vence=2026-01-24, total="320.00"},
+  {numero="B001-66", cliente="Enrique Salvatierra Moya", doc="99208539", emision=2026-01-31, vence=2026-01-31, total="180.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-01-10, hora=13:05:10, texto="Pago YAPE de 19301", importe="180.00"},
+  {id="b2", fecha=2026-01-10, hora=13:05:42, texto="Pago YAPE de 19477", importe="180.00"},
+  {id="b3", fecha=2026-01-18, hora=00:00:01, texto="Pago YAPE de 19225", importe="260.00"},
+  {id="b4", fecha=2026-01-24, hora=11:20:35, texto="ABON PLIN-JOSE LUIS TE", importe="320.00"},
+]
+
+yape = [
+  {id="y1", fecha=2026-01-10, hora=13:05:09, origen="Natalí Rob*", mensaje="", importe="180.00"},
+  {id="y2", fecha=2026-01-10, hora=13:05:41, origen="Enrique Sal*", mensaje="cajas de paletas", importe="180.00"},
+  {id="y3", fecha=2026-01-17, hora=23:59:58, origen="Cinthya Bar*", mensaje="fiesta infantil", importe="260.00"},
+  {id="y4", fecha=2026-01-24, hora=11:20:34, origen="PLIN - JOSE LUIS TEJADA ORE", mensaje="", importe="320.00"},
+  {id="y5", fecha=2026-01-31, hora=22:47:30, origen="Enrique Sal*", mensaje="cajas de paletas", importe="180.00"},
+]
+
+pago = [
+  {filas=["b1", "y1"], paga={"B001-61"="180.00"}},
+  {filas=["b2", "y2"], paga={"B001-62"="180.00"}},
+  {filas=["b3", "y3"], paga={"B001-64"="260.00"}},
+  {filas=["b4", "y4"], paga={"B001-65"="320.00"}},
+  {filas=["y5"], paga={"B001-66"="180.00"}},
+]

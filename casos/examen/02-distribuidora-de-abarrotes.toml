@@ -1,0 +1,72 @@
+titulo = "Mayo de una distribuidora de abarrotes a la que las bodegas le depositan en efectivo"
+corte = 2026-05-31
+
+factura = [
+  {numero="F002-5503", cliente="ROJAS CAYCHO MARUJA", doc="10997308466", emision=2026-04-20, vence=2026-04-27, total="347.20"},
+  {numero="F002-5511", cliente="HUAMANI CCORI JULIA ELENA", doc="10993104582", emision=2026-04-27, vence=2026-05-04, total="486.30"},
+  {numero="F002-5514", cliente="MINIMARKET LOS TULIPANES E.I.R.L.", doc="20993401725", emision=2026-04-28, vence=2026-05-12, total="1254.80"},
+  {numero="F002-5518", cliente="ZEGARRA PUMA WILMER", doc="10990477134", emision=2026-04-29, vence=2026-05-06, total="312.45"},
+  {numero="F002-5520", cliente="BODEGA Y LICORERIA EL PARAISO DE ATE S.R.L.", doc="20996188900", emision=2026-04-30, vence=2026-05-14, total="2310.70"},
+  {numero="B002-871", cliente="VILCHEZ SARMIENTO ROGER", doc="99184320", emision=2026-05-02, vence=2026-05-02, total="178.90"},
+  {numero="F002-5526", cliente="CONDORI APAZA NELLY", doc="10996255017", emision=2026-05-04, vence=2026-05-11, total="640.20"},
+  {numero="F002-5527", cliente="HUAMANI CCORI JULIA ELENA", doc="10993104582", emision=2026-05-04, vence=2026-05-11, total="529.10"},
+  {numero="F002-5531", cliente="COMERCIAL HNOS TICONA S.A.C.", doc="20994770264", emision=2026-05-06, vence=2026-05-20, total="1488.25", nota_credito="124.30"},
+  {numero="F002-5535", cliente="INVERSIONES RAYO DE LUNA E.I.R.L.", doc="20998033643", emision=2026-05-08, vence=2026-05-15, total="763.40"},
+  {numero="F002-5538", cliente="PANADERIA Y PASTELERIA TRIGAL DORADO S.A.C.", doc="20992519086", emision=2026-05-11, vence=2026-05-25, total="1035.60"},
+  {numero="F002-5540", cliente="ZEGARRA PUMA WILMER", doc="10990477134", emision=2026-05-12, vence=2026-05-19, total="455.55"},
+  {numero="F002-5544", cliente="ROJAS CAYCHO MARUJA", doc="10997308466", emision=2026-05-13, vence=2026-05-20, total="268.70"},
+  {numero="F002-5549", cliente="MINIMARKET LOS TULIPANES E.I.R.L.", doc="20993401725", emision=2026-05-16, vence=2026-05-30, total="934.60"},
+  {numero="F002-5552", cliente="HUAMANI CCORI JULIA ELENA", doc="10993104582", emision=2026-05-18, vence=2026-05-25, total="371.80"},
+  {numero="F002-5553", cliente="MULTISERVICIOS EL CHASQUI E.I.R.L.", doc="20995692419", emision=2026-05-18, vence=2026-06-01, total="1816.20"},
+  {numero="F002-5560", cliente="CONDORI APAZA NELLY", doc="10996255017", emision=2026-05-22, vence=2026-05-29, total="640.20"},
+  {numero="F002-5563", cliente="INVERSIONES RAYO DE LUNA E.I.R.L.", doc="20998033643", emision=2026-05-25, vence=2026-06-01, total="398.70"},
+  {numero="B002-883", cliente="VILCHEZ SARMIENTO ROGER", doc="99184320", emision=2026-05-26, vence=2026-05-26, total="96.50"},
+  {numero="F002-5566", cliente="BODEGA Y LICORERIA EL PARAISO DE ATE S.R.L.", doc="20996188900", emision=2026-05-28, vence=2026-06-11, total="1742.35"},
+]
+
+banco = [
+  {id="b1", fecha=2026-05-02, hora=18:22:07, texto="Pago YAPE de 19178", importe="178.90"},
+  {id="b2", fecha=2026-05-04, hora=09:12:33, texto="EFECTIVO00010993104582", importe="486.30"},
+  {id="b3", fecha=2026-05-04, hora=16:30:12, texto="PROV TLC", importe="-3860.45"},
+  {id="b4", fecha=2026-05-05, hora=13:40:51, texto="EFECTIVOWILMER ZEGARRA", importe="312.40"},
+  {id="b5", fecha=2026-05-11, hora=08:55:20, texto="EFECTIVO00010993104582", importe="529.10"},
+  {id="b6", fecha=2026-05-11, hora=17:31:02, texto="EFECTIVO NELLY CONDORI", importe="640.20"},
+  {id="b7", fecha=2026-05-13, hora=10:18:44, texto="EFECTIVO00020993401725", importe="1254.80"},
+  {id="b8", fecha=2026-05-14, hora=12:05:36, texto="EFECTIVO   LUIS PORRAS", importe="2310.70"},
+  {id="b9", fecha=2026-05-15, hora=18:03:55, texto="TRAN.CTAS.TERC.BM", importe="-1250.00"},
+  {id="b10", fecha=2026-05-16, hora=11:47:15, texto="EFECTIVO00020998033643", importe="700.00"},
+  {id="b11", fecha=2026-05-19, hora=09:33:09, texto="EFECTIVO00010990477134", importe="455.50"},
+  {id="b12", fecha=2026-05-20, hora=16:20:58, texto="DE COMERCIAL HNOS TICO", importe="1363.95"},
+  {id="b13", fecha=2026-05-21, hora=14:02:27, texto="EFECTIVO  JESUS YATACO", importe="268.70"},
+  {id="b14", fecha=2026-05-23, hora=10:26:40, texto="EFECTIVO00000099541207", importe="371.80"},
+  {id="b15", fecha=2026-05-25, hora=18:12:11, texto="EFECTIVO  CARLOS RAMOS", importe="500.00"},
+  {id="b16", fecha=2026-05-28, hora=08:30:00, texto="EFECTIVO  APORTE SOCIO", importe="3000.00"},
+  {id="b17", fecha=2026-05-29, hora=15:55:38, texto="EFECTIVO NELLY CONDORI", importe="640.20"},
+  {id="b18", fecha=2026-05-30, hora=12:14:49, texto="EFECTIVO00020993401725", importe="934.60"},
+  {id="b19", fecha=2026-05-30, hora=23:59:00, texto="IMPUESTO ITF", importe="-0.95"},
+]
+
+yape = []
+
+conocido = [
+  {texto="EFECTIVO   LUIS PORRAS", doc="20996188900"},
+]
+
+pago = [
+  {filas=["b1"], paga={"B002-871"="178.90"}},
+  {filas=["b2"], paga={"F002-5511"="486.30"}},
+  {filas=["b4"], paga={"F002-5518"="312.40"}},
+  {filas=["b5"], paga={"F002-5527"="529.10"}},
+  {filas=["b6"], paga={"F002-5526"="640.20"}},
+  {filas=["b7"], paga={"F002-5514"="1254.80"}},
+  {filas=["b8"], paga={"F002-5520"="2310.70"}},
+  {filas=["b10"], paga={"F002-5535"="700.00"}},
+  {filas=["b11"], paga={"F002-5540"="455.50"}},
+  {filas=["b12"], paga={"F002-5531"="1363.95"}},
+  {filas=["b13"], paga={"F002-5544"="268.70"}},
+  {filas=["b14"], paga={"F002-5552"="371.80"}},
+  {filas=["b15"], paga={"F002-5553"="500.00"}, ambiguo=true},
+  {filas=["b16"], paga={}, que_es="ajeno"},
+  {filas=["b17"], paga={"F002-5560"="640.20"}},
+  {filas=["b18"], paga={"F002-5549"="934.60"}},
+]

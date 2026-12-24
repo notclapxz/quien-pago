@@ -1,0 +1,25 @@
+titulo = "Un taller de uniformes tuvo que anular una factura y volverla a emitir"
+corte = 2026-03-31
+
+factura = [
+  {numero="F001-240", cliente="Institución Educativa Rayitos de Luz S.A.C.", doc="20996325086", emision=2026-03-02, vence=2026-03-17, total="1593.00", detraccion=10, anulada=true},
+  {numero="F001-243", cliente="Institución Educativa Rayitos de Luz S.A.C.", doc="20996325086", emision=2026-03-04, vence=2026-03-19, total="1593.00", detraccion=10},
+  {numero="F001-244", cliente="Restaurante Campestre La Querencia E.I.R.L.", doc="20994190766", emision=2026-03-05, vence=2026-03-20, total="660.80", nota_credito="660.80"},
+  {numero="F001-246", cliente="Restaurante Campestre La Querencia E.I.R.L.", doc="20994190766", emision=2026-03-12, vence=2026-03-27, total="660.80"},
+]
+
+banco = [
+  {id="b1", fecha=2026-03-10, hora=18:37:22, texto="Pago YAPE de 19283", importe="1434.00"},
+  {id="b2", fecha=2026-03-20, hora=11:08:49, texto="DE RESTAURANTE CAMPEST", importe="660.80"},
+  {id="b3", fecha=2026-03-27, hora=15:44:02, texto="DE INSTITUCION EDUCATI", importe="1433.70"},
+]
+
+yape = [
+  {id="y1", fecha=2026-03-10, hora=18:37:21, origen="Edith Tam*", mensaje="factura 240 uniformes", importe="1434.00"},
+]
+
+pago = [
+  {filas=["b1", "y1"], paga={"F001-243"="1434.00"}},
+  {filas=["b2"], paga={"F001-246"="660.80"}},
+  {filas=["b3"], paga={}, que_es="repetido"},
+]

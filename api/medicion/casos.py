@@ -17,7 +17,6 @@ from quien_pago.dinero import centimos, escribir
 from quien_pago.modelo import Abono, Conocido, Cuota, Factura
 
 QueEs = Literal["repetido", "ajeno", "devuelto"]
-MINIMO_DETRACCION = 70000
 
 
 @dataclass(frozen=True, slots=True)
@@ -120,8 +119,6 @@ def _errores(caso: Caso) -> Iterator[str]:
             yield f"{f.numero}: el doc «{f.doc}» podría ser de alguien; cambia la última cifra o empieza el DNI por 99"
         if f.detraccion is not None and f.retencion is not None:
             yield f"{f.numero}: lo que lleva detracción no lleva retención"
-        if f.detraccion is not None and f.moneda == "PEN" and f.total <= MINIMO_DETRACCION:
-            yield f"{f.numero}: hasta S/ 700.00 no hay detracción"
         if f.vence < f.emision:
             yield f"{f.numero}: vence antes de emitirse"
         if f.emision > caso.corte:

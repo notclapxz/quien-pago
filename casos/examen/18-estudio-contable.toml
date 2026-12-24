@@ -1,0 +1,65 @@
+titulo = "Abril de un estudio contable que lleva los libros de varios negocios pequeños"
+corte = 2026-04-30
+
+factura = [
+  {numero="F001-1566", cliente="Hospedaje Los Girasoles E.I.R.L.", doc="20998902379", emision=2026-03-02, vence=2026-03-16, total="413.00"},
+  {numero="F001-1569", cliente="Multimarcas Ebenezer E.I.R.L.", doc="20994530822", emision=2026-03-02, vence=2026-03-16, total="295.00"},
+  {numero="F001-1601", cliente="Mallma Tineo Oswaldo", doc="10992509471", emision=2026-04-01, vence=2026-04-15, total="295.00"},
+  {numero="F001-1602", cliente="Restaurante Sazón de Mi Tierra E.I.R.L.", doc="20993658216", emision=2026-04-01, vence=2026-04-15, total="413.00"},
+  {numero="F001-1603", cliente="Transportes Hnos Arteta S.A.C.", doc="20997420938", emision=2026-04-01, vence=2026-04-15, total="885.00", detraccion=12},
+  {numero="F001-1604", cliente="Boticas Ñusta S.A.C.", doc="20995184601", emision=2026-04-01, vence=2026-04-15, total="1416.00", detraccion=12},
+  {numero="F001-1605", cliente="Quezada Llanos Miriam", doc="10996831051", emision=2026-04-01, vence=2026-04-15, total="295.00"},
+  {numero="F001-1606", cliente="Hospedaje Los Girasoles E.I.R.L.", doc="20998902379", emision=2026-04-01, vence=2026-04-15, total="413.00"},
+  {numero="F001-1607", cliente="Importadora Lao Xin S.A.C.", doc="20991345763", emision=2026-04-01, vence=2026-04-15, total="1416.00", detraccion=12},
+  {numero="F001-1608", cliente="Ferretería Don Lucho S.R.L.", doc="20996079189", emision=2026-04-01, vence=2026-04-15, total="613.60"},
+  {numero="F001-1609", cliente="Multimarcas Ebenezer E.I.R.L.", doc="20994530822", emision=2026-04-01, vence=2026-04-15, total="295.00"},
+  {numero="F001-1610", cliente="Zapana Choque Hilario", doc="10991708626", emision=2026-04-01, vence=2026-04-15, total="212.40"},
+  {numero="F001-1611", cliente="Pollería El Gallo Giro E.I.R.L.", doc="20998267191", emision=2026-04-01, vence=2026-04-15, total="495.60"},
+  {numero="F001-1612", cliente="Transportes Hnos Arteta S.A.C.", doc="20997420938", emision=2026-04-07, vence=2026-04-22, total="1062.00", detraccion=12},
+  {numero="F001-1613", cliente="Ferretería Don Lucho S.R.L.", doc="20996079189", emision=2026-04-08, vence=2026-04-23, total="708.00", detraccion=12},
+  {numero="F001-1615", cliente="Restaurante Sazón de Mi Tierra E.I.R.L.", doc="20993658216", emision=2026-04-10, vence=2026-04-25, total="566.40"},
+]
+
+banco = [
+  {id="b1", fecha=2026-04-06, hora=10:20:18, texto="EFECTIVOOSWALDO MALLMA", importe="295.00"},
+  {id="b2", fecha=2026-04-07, hora=09:12:44, texto="TRANSF.BCO.BBVA", importe="885.00"},
+  {id="b3", fecha=2026-04-08, hora=12:30:09, texto="EFECTIVO00020995184601", importe="1246.00"},
+  {id="b4", fecha=2026-04-09, hora=09:55:13, texto="EFECTIVOHILARIO ZAPANA", importe="212.40"},
+  {id="b5", fecha=2026-04-10, hora=15:21:57, texto="EFECTIVO00020998902379", importe="413.00"},
+  {id="b6", fecha=2026-04-13, hora=16:00:22, texto="TRANSF.BCO.SCOTIABANK", importe="413.00"},
+  {id="b7", fecha=2026-04-14, hora=10:37:36, texto="EFECTIVO00020991345763", importe="1246.00"},
+  {id="b8", fecha=2026-04-14, hora=17:16:40, texto="EFECTIVO00000099348205", importe="495.60"},
+  {id="b9", fecha=2026-04-15, hora=17:50:03, texto="EFECTIVO   LUIS ARMEJO", importe="613.60"},
+  {id="b10", fecha=2026-04-16, hora=09:02:28, texto="EFECTIVO00020994530822", importe="295.00"},
+  {id="b11", fecha=2026-04-16, hora=16:45:32, texto="Pago YAPE de 19216", importe="295.00"},
+  {id="b12", fecha=2026-04-17, hora=16:00:45, texto="TRANSF.BCO.INTERBANK", importe="295.00"},
+  {id="b13", fecha=2026-04-17, hora=18:14:00, texto="PLANILLA HABERES", importe="-6350.00"},
+  {id="b14", fecha=2026-04-20, hora=12:12:19, texto="DE ARTETA ROJAS PERCY", importe="934.56"},
+  {id="b15", fecha=2026-04-22, hora=18:33:51, texto="Pago YAPE de 19216", importe="295.00"},
+  {id="b16", fecha=2026-04-24, hora=10:55:07, texto="EFECTIVO00020996079189", importe="623.00"},
+  {id="b17", fecha=2026-04-28, hora=14:26:41, texto="DE MUNDO SOFT CONTABLE", importe="236.00"},
+]
+
+yape = [
+  {id="y1", fecha=2026-04-16, hora=16:45:31, origen="Miriam Que*", mensaje="honorarios de marzo", importe="295.00"},
+  {id="y2", fecha=2026-04-22, hora=18:33:50, origen="Miriam Que*", mensaje="adelanto de mayo", importe="295.00"},
+]
+
+pago = [
+  {filas=["b1"], paga={"F001-1601"="295.00"}},
+  {filas=["b2"], paga={"F001-1603"="885.00"}},
+  {filas=["b3"], paga={"F001-1604"="1246.00"}},
+  {filas=["b4"], paga={"F001-1610"="212.40"}},
+  {filas=["b5"], paga={"F001-1566"="413.00"}},
+  {filas=["b6"], paga={"F001-1602"="413.00"}, ambiguo=true},
+  {filas=["b7"], paga={"F001-1607"="1246.00"}},
+  {filas=["b8"], paga={"F001-1611"="495.60"}},
+  {filas=["b9"], paga={"F001-1608"="613.60"}},
+  {filas=["b10"], paga={"F001-1569"="295.00"}},
+  {filas=["b11", "y1"], paga={"F001-1605"="295.00"}},
+  {filas=["b12"], paga={"F001-1609"="295.00"}},
+  {filas=["b14"], paga={"F001-1612"="934.56"}},
+  {filas=["b15", "y2"], paga={}, que_es="ajeno"},
+  {filas=["b16"], paga={"F001-1613"="623.00"}},
+  {filas=["b17"], paga={}, que_es="ajeno"},
+]

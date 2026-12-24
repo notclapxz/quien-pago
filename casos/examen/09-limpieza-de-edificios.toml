@@ -1,0 +1,66 @@
+titulo = "Noviembre de una empresa que limpia edificios y oficinas y cobra lo mismo cada mes"
+corte = 2026-11-30
+
+factura = [
+  {numero="F001-3302", cliente="Junta de Propietarios Edificio Las Magnolias", doc="20993604813", emision=2026-10-01, vence=2026-10-31, total="1947.00", detraccion=12},
+  {numero="F001-3303", cliente="Junta de Propietarios Residencial Los Cedros de Surco", doc="20997942058", emision=2026-10-01, vence=2026-10-31, total="2714.00", detraccion=12},
+  {numero="F001-3306", cliente="Gimnasios Impulso Vital S.A.C.", doc="20999150738", emision=2026-10-01, vence=2026-10-31, total="2336.40", detraccion=12},
+  {numero="F001-3307", cliente="Academia Preuniversitaria Nueva Meta E.I.R.L.", doc="20992785163", emision=2026-10-01, vence=2026-10-16, total="1050.20", detraccion=12},
+  {numero="F001-3309", cliente="Showroom Casa Lino S.A.C.", doc="20994369023", emision=2026-10-01, vence=2026-10-16, total="590.00"},
+  {numero="F001-3341", cliente="Junta de Propietarios Edificio Las Magnolias", doc="20993604813", emision=2026-11-02, vence=2026-12-02, total="1947.00", detraccion=12},
+  {numero="F001-3342", cliente="Junta de Propietarios Residencial Los Cedros de Surco", doc="20997942058", emision=2026-11-02, vence=2026-12-02, total="2714.00", detraccion=12},
+  {numero="F001-3343", cliente="Policlínico San Judas del Sur S.A.C.", doc="20995239675", emision=2026-11-02, vence=2026-11-17, total="4956.00", detraccion=12},
+  {numero="F001-3344", cliente="Cowork Nido Urbano S.A.C.", doc="20991873402", emision=2026-11-02, vence=2026-11-17, total="1357.00", detraccion=12},
+  {numero="F001-3345", cliente="Estudio Jurídico Llosa Prado & Vega S.C.R.L.", doc="20996408294", emision=2026-11-02, vence=2026-11-17, total="696.20"},
+  {numero="F001-3346", cliente="Gimnasios Impulso Vital S.A.C.", doc="20999150738", emision=2026-11-02, vence=2026-12-02, total="2336.40", detraccion=12},
+  {numero="F001-3347", cliente="Academia Preuniversitaria Nueva Meta E.I.R.L.", doc="20992785163", emision=2026-11-02, vence=2026-11-17, total="1050.20", detraccion=12},
+  {numero="F001-3348", cliente="Showroom Casa Lino S.A.C.", doc="20994369023", emision=2026-11-02, vence=2026-11-17, total="590.00"},
+  {numero="F001-3349", cliente="Urrutia Salas Fermín", doc="10994176304", emision=2026-11-02, vence=2026-11-17, total="377.60"},
+  {numero="F001-3350", cliente="Vinoteca Tres Barricas S.A.C.", doc="20995620746", emision=2026-11-04, vence=2026-11-19, total="1168.20", detraccion=12},
+  {numero="F001-3352", cliente="Policlínico San Judas del Sur S.A.C.", doc="20995239675", emision=2026-11-16, vence=2026-12-01, total="920.40", detraccion=12},
+  {numero="F001-3355", cliente="Junta de Propietarios Residencial Los Cedros de Surco", doc="20997942058", emision=2026-11-20, vence=2026-12-20, total="767.00", detraccion=12},
+]
+
+banco = [
+  {id="b1", fecha=2026-11-03, hora=10:05:33, texto="EFECTIVO LAS MAGNOLIAS", importe="1713.00"},
+  {id="b2", fecha=2026-11-04, hora=12:31:20, texto="TRANSF.BCO.INTERBANK", importe="2388.00"},
+  {id="b3", fecha=2026-11-05, hora=09:44:08, texto="DE SALDARRIAGA PINTO L", importe="2056.40"},
+  {id="b4", fecha=2026-11-06, hora=17:12:45, texto="PLANILLA HABERES", importe="-11240.00"},
+  {id="b5", fecha=2026-11-10, hora=11:26:51, texto="EFECTIVO  KARINA OJEDA", importe="696.20"},
+  {id="b6", fecha=2026-11-12, hora=08:47:19, texto="EFECTIVO00000099417630", importe="377.60"},
+  {id="b7", fecha=2026-11-13, hora=16:48:02, texto="DE POLICLINICO SAN JUD", importe="4361.28"},
+  {id="b8", fecha=2026-11-16, hora=15:02:39, texto="EFECTIVOPAULO ZAMBRANO", importe="1194.00"},
+  {id="b9", fecha=2026-11-17, hora=10:20:17, texto="EFECTIVO00020992785163", importe="924.20"},
+  {id="b10", fecha=2026-11-18, hora=11:29:50, texto="EFECTIVO HEIDY MONTOYA", importe="1028.20"},
+  {id="b11", fecha=2026-11-19, hora=13:37:44, texto="EFECTIVO     CASA LINO", importe="590.00"},
+  {id="b12", fecha=2026-11-20, hora=16:00:09, texto="TRANSF.BCO.BBVA", importe="590.00"},
+  {id="b13", fecha=2026-11-24, hora=09:12:26, texto="DE GIMNASIOS IMPULSO V", importe="2056.40"},
+  {id="b14", fecha=2026-11-26, hora=14:40:58, texto="EFECTIVO00020997942058", importe="2388.00"},
+  {id="b15", fecha=2026-11-27, hora=11:11:03, texto="EFECTIVO00020995239675", importe="810.40"},
+  {id="b16", fecha=2026-11-30, hora=10:08:15, texto="DE QUIMICOS LIMPIA FAC", importe="177.00"},
+  {id="b17", fecha=2026-11-30, hora=23:59:00, texto="IMPUESTO ITF", importe="-1.35"},
+]
+
+yape = []
+
+conocido = [
+  {texto="DE SALDARRIAGA PINTO L", doc="20999150738"},
+]
+
+pago = [
+  {filas=["b1"], paga={"F001-3302"="1713.00"}},
+  {filas=["b2"], paga={"F001-3303"="2388.00"}},
+  {filas=["b3"], paga={"F001-3306"="2056.40"}},
+  {filas=["b5"], paga={"F001-3345"="696.20"}},
+  {filas=["b6"], paga={"F001-3349"="377.60"}},
+  {filas=["b7"], paga={"F001-3343"="4361.28"}},
+  {filas=["b8"], paga={"F001-3344"="1194.00"}},
+  {filas=["b9"], paga={"F001-3307"="924.20"}},
+  {filas=["b10"], paga={"F001-3350"="1028.20"}},
+  {filas=["b11"], paga={"F001-3309"="590.00"}},
+  {filas=["b12"], paga={"F001-3348"="590.00"}},
+  {filas=["b13"], paga={"F001-3346"="2056.40"}},
+  {filas=["b14"], paga={"F001-3342"="2388.00"}},
+  {filas=["b15"], paga={"F001-3352"="810.40"}},
+  {filas=["b16"], paga={}, que_es="ajeno"},
+]

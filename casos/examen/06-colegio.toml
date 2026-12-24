@@ -1,0 +1,74 @@
+titulo = "Abril de un colegio pequeño: cada familia paga la pensión a su manera"
+corte = 2026-04-30
+
+factura = [
+  {numero="B003-1180", cliente="Dayana Sulca Porras", doc="99416028", emision=2026-03-02, vence=2026-03-31, total="510.00"},
+  {numero="B003-1186", cliente="Kiara Yupanqui Soto", doc="99703551", emision=2026-03-02, vence=2026-03-31, total="460.00"},
+  {numero="B003-1191", cliente="Thiago Paredes Llontop", doc="99258146", emision=2026-04-01, vence=2026-04-30, total="460.00"},
+  {numero="B003-1192", cliente="Luciana Paredes Llontop", doc="99258977", emision=2026-04-01, vence=2026-04-30, total="390.00"},
+  {numero="B003-1193", cliente="Mía Valentina Cervantes Rojas", doc="99640312", emision=2026-04-01, vence=2026-04-30, total="390.00"},
+  {numero="B003-1194", cliente="Adriano Benavente Salas", doc="99087465", emision=2026-04-01, vence=2026-04-30, total="510.00"},
+  {numero="B003-1195", cliente="Camila Antonella Ríos Ticse", doc="99531790", emision=2026-04-01, vence=2026-04-30, total="460.00"},
+  {numero="B003-1196", cliente="Gael Huertas Domínguez", doc="99362208", emision=2026-04-01, vence=2026-04-30, total="460.00"},
+  {numero="B003-1197", cliente="Dayana Sulca Porras", doc="99416028", emision=2026-04-01, vence=2026-04-30, total="510.00"},
+  {numero="B003-1198", cliente="Joaquín Merino Oblitas", doc="99815634", emision=2026-04-01, vence=2026-04-30, total="460.00"},
+  {numero="B003-1199", cliente="Ariana Nicole Chura Mamani", doc="99149827", emision=2026-04-01, vence=2026-04-30, total="510.00"},
+  {numero="B003-1200", cliente="Santiago Villacorta Pérez", doc="99476093", emision=2026-04-01, vence=2026-04-30, total="390.00"},
+  {numero="B003-1201", cliente="Luana Berrocal Anicama", doc="99720185", emision=2026-04-01, vence=2026-04-30, total="460.00"},
+  {numero="B003-1202", cliente="Fabrizio Espichán Luyo", doc="99034716", emision=2026-04-01, vence=2026-04-30, total="510.00"},
+  {numero="B003-1203", cliente="Kiara Yupanqui Soto", doc="99703551", emision=2026-04-01, vence=2026-04-30, total="460.00"},
+  {numero="B003-1204", cliente="Mateo Llerena Bustíos", doc="99593362", emision=2026-04-01, vence=2026-04-30, total="460.00"},
+  {numero="B003-1205", cliente="Emily Sofía Tacuri Gonzales", doc="99668409", emision=2026-04-01, vence=2026-04-30, total="390.00"},
+  {numero="B003-1206", cliente="Valentina Merino Oblitas", doc="99815920", emision=2026-04-01, vence=2026-04-30, total="460.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-04-06, hora=08:41:12, texto="EFECTIVO00000099087465", importe="510.00"},
+  {id="b2", fecha=2026-04-07, hora=09:15:36, texto="EFECTIVO00000099531790", importe="460.00"},
+  {id="b3", fecha=2026-04-07, hora=19:22:06, texto="Pago YAPE de 19430", importe="850.00"},
+  {id="b4", fecha=2026-04-08, hora=10:05:48, texto="EFECTIVO00000099416028", importe="510.00"},
+  {id="b5", fecha=2026-04-09, hora=15:28:50, texto="EFECTIVO00000099531790", importe="460.00"},
+  {id="b6", fecha=2026-04-10, hora=11:33:27, texto="EFECTIVO  GAEL HUERTAS", importe="460.00"},
+  {id="b7", fecha=2026-04-13, hora=13:02:56, texto="Pago YAPE de 19217", importe="390.00"},
+  {id="b8", fecha=2026-04-14, hora=10:00:00, texto="PROV TLC", importe="-6420.00"},
+  {id="b9", fecha=2026-04-15, hora=09:48:30, texto="EFECTIVO NANCY OBLITAS", importe="460.00"},
+  {id="b10", fecha=2026-04-16, hora=12:20:14, texto="TRANSF.BCO.BBVA", importe="390.00"},
+  {id="b11", fecha=2026-04-17, hora=08:52:21, texto="EFECTIVO00000099149827", importe="510.00"},
+  {id="b12", fecha=2026-04-17, hora=17:45:39, texto="ABON PLIN-CESAR ESPICH", importe="510.00"},
+  {id="b13", fecha=2026-04-21, hora=20:10:44, texto="Pago YAPE de 19388", importe="460.00"},
+  {id="b14", fecha=2026-04-22, hora=10:37:08, texto="EFECTIVO00000099703551", importe="920.00"},
+  {id="b15", fecha=2026-04-27, hora=09:11:26, texto="EFECTIVO   BINGO APAFA", importe="1284.00"},
+  {id="b16", fecha=2026-04-28, hora=11:54:03, texto="EFECTIVO00000099416028", importe="510.00"},
+  {id="b17", fecha=2026-04-29, hora=18:36:18, texto="Pago YAPE de 19145", importe="400.00"},
+  {id="b18", fecha=2026-04-30, hora=17:05:31, texto="PLANILLA HABERES", importe="-9875.40"},
+]
+
+yape = [
+  {id="y1", fecha=2026-04-07, hora=19:22:05, origen="Rocio Llo*", mensaje="pension Thiago y Luciana abril", importe="850.00"},
+  {id="y2", fecha=2026-04-13, hora=13:02:55, origen="Edson Cer*", mensaje="Mia inicial", importe="390.00"},
+  {id="y3", fecha=2026-04-21, hora=20:10:42, origen="Yolanda Ani*", mensaje="", importe="460.00"},
+  {id="y4", fecha=2026-04-29, hora=18:36:17, origen="Marcos Lle*", mensaje="abril Mateo", importe="400.00"},
+]
+
+conocido = [
+  {texto="Yolanda Ani*", doc="99720185"},
+]
+
+pago = [
+  {filas=["b1"], paga={"B003-1194"="510.00"}},
+  {filas=["b2"], paga={"B003-1195"="460.00"}},
+  {filas=["b3", "y1"], paga={"B003-1191"="460.00", "B003-1192"="390.00"}},
+  {filas=["b4"], paga={"B003-1180"="510.00"}},
+  {filas=["b5"], paga={}, que_es="repetido"},
+  {filas=["b6"], paga={"B003-1196"="460.00"}},
+  {filas=["b7", "y2"], paga={"B003-1193"="390.00"}},
+  {filas=["b9"], paga={"B003-1198"="460.00"}, ambiguo=true},
+  {filas=["b10"], paga={"B003-1200"="390.00"}, ambiguo=true},
+  {filas=["b11"], paga={"B003-1199"="510.00"}},
+  {filas=["b12"], paga={"B003-1202"="510.00"}},
+  {filas=["b13", "y3"], paga={"B003-1201"="460.00"}},
+  {filas=["b14"], paga={"B003-1186"="460.00", "B003-1203"="460.00"}},
+  {filas=["b15"], paga={}, que_es="ajeno"},
+  {filas=["b16"], paga={"B003-1197"="510.00"}},
+  {filas=["b17", "y4"], paga={"B003-1204"="400.00"}},
+]

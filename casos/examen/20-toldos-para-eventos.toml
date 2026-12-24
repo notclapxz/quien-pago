@@ -1,0 +1,65 @@
+titulo = "Julio de una empresa que alquila toldos, mesas y sillas para eventos"
+corte = 2026-07-31
+
+factura = [
+  {numero="F002-112", cliente="Banda y Orquesta Sonora Huanca E.I.R.L.", doc="20995732097", emision=2026-05-29, vence=2026-06-12, total="731.60", detraccion=10},
+  {numero="F002-120", cliente="Wedding Planner Azahar S.A.C.", doc="20992187643", emision=2026-06-24, vence=2026-07-09, total="3115.20", detraccion=10},
+  {numero="B002-640", cliente="Magaly Retuerto Soria", doc="99463017", emision=2026-07-03, vence=2026-07-03, total="480.00"},
+  {numero="F002-122", cliente="Parroquia San Benito de Palermo", doc="20998451322", emision=2026-07-06, vence=2026-07-13, total="637.20"},
+  {numero="B002-641", cliente="Abdías Cueto Flores", doc="99630574", emision=2026-07-07, vence=2026-07-07, total="310.00"},
+  {numero="F002-123", cliente="Club Social Deportivo Los Halcones", doc="20993905868", emision=2026-07-08, vence=2026-07-23, total="2159.40", detraccion=10},
+  {numero="B002-642", cliente="Teófilo Cárhuas Mendo", doc="99817360", emision=2026-07-10, vence=2026-07-10, total="950.00"},
+  {numero="F002-125", cliente="Institución Educativa Privada Mundo Kinder E.I.R.L.", doc="20991649208", emision=2026-07-13, vence=2026-07-28, total="1504.50", detraccion=10},
+  {numero="B002-643", cliente="Vanessa Prialé Zamudio", doc="99258431", emision=2026-07-15, vence=2026-07-15, total="720.00"},
+  {numero="F002-126", cliente="Asociación de Comerciantes Mercado San Jacinto", doc="20997364517", emision=2026-07-16, vence=2026-07-31, total="4661.00", detraccion=10},
+  {numero="F002-127", cliente="Academia de Marinera Paso Fino E.I.R.L.", doc="20994810272", emision=2026-07-17, vence=2026-07-24, total="660.80"},
+  {numero="F002-128", cliente="Wedding Planner Azahar S.A.C.", doc="20992187643", emision=2026-07-20, vence=2026-08-04, total="1746.40", detraccion=10},
+  {numero="F002-129", cliente="Banda y Orquesta Sonora Huanca E.I.R.L.", doc="20995732097", emision=2026-07-21, vence=2026-07-28, total="448.40"},
+  {numero="B002-646", cliente="Magaly Retuerto Soria", doc="99463017", emision=2026-07-24, vence=2026-07-24, total="265.00"},
+  {numero="F002-131", cliente="Club Social Deportivo Los Halcones", doc="20993905868", emision=2026-07-27, vence=2026-08-11, total="1062.00", detraccion=10},
+]
+
+banco = [
+  {id="b1", fecha=2026-07-01, hora=18:25:11, texto="Pago YAPE de 28540", importe="240.00"},
+  {id="b2", fecha=2026-07-03, hora=20:40:56, texto="Pago YAPE de 28540", importe="240.00"},
+  {id="b3", fecha=2026-07-07, hora=13:18:55, texto="EFECTIVO00000099630574", importe="310.00"},
+  {id="b4", fecha=2026-07-08, hora=10:31:29, texto="EFECTIVO00020992187643", importe="2803.20"},
+  {id="b5", fecha=2026-07-10, hora=09:20:42, texto="Pago YAPE de 28517", importe="950.00"},
+  {id="b6", fecha=2026-07-11, hora=12:15:08, texto="EFECTIVO    SAN BENITO", importe="640.00"},
+  {id="b7", fecha=2026-07-13, hora=14:22:00, texto="TRAN.CTAS.TERC.BM", importe="-890.00"},
+  {id="b8", fecha=2026-07-15, hora=08:48:33, texto="ABON PLIN-ELIANA ZAMUD", importe="360.00"},
+  {id="b9", fecha=2026-07-16, hora=19:30:14, texto="Pago YAPE de 28502", importe="360.00"},
+  {id="b10", fecha=2026-07-20, hora=11:57:46, texto="EFECTIVO  RENE CORDOVA", importe="1943.40"},
+  {id="b11", fecha=2026-07-21, hora=09:27:41, texto="EFECTIVO LISBETH ROQUE", importe="660.80"},
+  {id="b12", fecha=2026-07-22, hora=15:10:03, texto="EFECTIVO00020995732097", importe="448.40"},
+  {id="b13", fecha=2026-07-24, hora=10:05:30, texto="Pago YAPE de 28540", importe="265.00"},
+  {id="b14", fecha=2026-07-24, hora=16:36:54, texto="TRANSF.BCO.BBVA", importe="1354.50"},
+  {id="b15", fecha=2026-07-30, hora=09:44:17, texto="EFECTIVO   SAN JACINTO", importe="4194.90"},
+  {id="b16", fecha=2026-07-31, hora=12:12:38, texto="DE LONAS INDUSTRIALES", importe="1180.00"},
+]
+
+yape = [
+  {id="y1", fecha=2026-07-01, hora=18:25:10, origen="Magaly Ret*", mensaje="separacion toldo", importe="240.00"},
+  {id="y2", fecha=2026-07-03, hora=20:40:55, origen="Magaly Ret*", mensaje="resto", importe="240.00"},
+  {id="y3", fecha=2026-07-10, hora=09:20:41, origen="Teofilo Car*", mensaje="", importe="950.00"},
+  {id="y4", fecha=2026-07-16, hora=19:30:12, origen="Vanessa Pri*", mensaje="lo que falta de los toldos", importe="360.00"},
+  {id="y5", fecha=2026-07-24, hora=10:05:29, origen="Magaly Ret*", mensaje="boleta 646", importe="265.00"},
+]
+
+pago = [
+  {filas=["b1", "y1"], paga={"B002-640"="240.00"}},
+  {filas=["b2", "y2"], paga={"B002-640"="240.00"}},
+  {filas=["b3"], paga={"B002-641"="310.00"}},
+  {filas=["b4"], paga={"F002-120"="2803.20"}},
+  {filas=["b5", "y3"], paga={"B002-642"="950.00"}},
+  {filas=["b6"], paga={"F002-122"="637.20"}},
+  {filas=["b8"], paga={"B002-643"="360.00"}},
+  {filas=["b9", "y4"], paga={"B002-643"="360.00"}},
+  {filas=["b10"], paga={"F002-123"="1943.40"}},
+  {filas=["b11"], paga={"F002-127"="660.80"}},
+  {filas=["b12"], paga={"F002-129"="448.40"}},
+  {filas=["b13", "y5"], paga={"B002-646"="265.00"}},
+  {filas=["b14"], paga={"F002-125"="1354.50"}},
+  {filas=["b15"], paga={"F002-126"="4194.90"}},
+  {filas=["b16"], paga={}, que_es="ajeno"},
+]

@@ -1,0 +1,62 @@
+titulo = "Marzo de una imprenta en plena campaña electoral"
+corte = 2026-03-31
+
+factura = [
+  {numero="F001-806", cliente="Discoteca Barranco Soul S.A.C.", doc="20994027688", emision=2026-02-05, vence=2026-02-12, total="483.80"},
+  {numero="F001-811", cliente="Colegio Santa Eduvigis E.I.R.L.", doc="20995718038", emision=2026-02-16, vence=2026-03-03, total="2336.40", detraccion=10},
+  {numero="F001-813", cliente="Cevichería Punta Sal y Limón S.A.C.", doc="20992461953", emision=2026-02-23, vence=2026-03-10, total="542.80"},
+  {numero="F001-815", cliente="Movimiento Vecinal Juntos por la Quebrada", doc="20999243600", emision=2026-03-02, vence=2026-03-17, total="5310.00", detraccion=10},
+  {numero="F001-816", cliente="Farmacias Boticura S.A.C.", doc="20996894270", emision=2026-03-04, vence=2026-04-03, total="3793.70", detraccion=10},
+  {numero="F001-818", cliente="Alegría Mory César", doc="10993058167", emision=2026-03-05, vence=2026-03-05, total="212.40"},
+  {numero="F001-819", cliente="Editorial Papel Amate S.A.C.", doc="20998135405", emision=2026-03-09, vence=2026-03-24, total="8684.80", detraccion=10, anulada=true},
+  {numero="F001-820", cliente="Editorial Papel Amate S.A.C.", doc="20998135405", emision=2026-03-09, vence=2026-03-24, total="8684.80", detraccion=10},
+  {numero="F001-821", cliente="Juguería Fruta Loca E.I.R.L.", doc="20991586400", emision=2026-03-10, vence=2026-03-17, total="312.70"},
+  {numero="F001-822", cliente="Discoteca Barranco Soul S.A.C.", doc="20994027688", emision=2026-03-11, vence=2026-03-18, total="696.20"},
+  {numero="F001-823", cliente="Comité Vecinal Unidos por Pampa Grande", doc="20997903150", emision=2026-03-12, vence=2026-03-27, total="3386.60", detraccion=10},
+  {numero="F001-824", cliente="Cevichería Punta Sal y Limón S.A.C.", doc="20992461953", emision=2026-03-13, vence=2026-03-28, total="1044.30", detraccion=10},
+  {numero="F001-825", cliente="Panetonería Doña Cata S.A.C.", doc="20996352719", emision=2026-03-16, vence=2026-03-31, total="755.20", detraccion=10},
+  {numero="F001-826", cliente="Movimiento Vecinal Juntos por la Quebrada", doc="20999243600", emision=2026-03-16, vence=2026-03-31, total="7316.00", detraccion=10},
+  {numero="F001-828", cliente="Colegio Santa Eduvigis E.I.R.L.", doc="20995718038", emision=2026-03-19, vence=2026-04-03, total="849.60", detraccion=10},
+  {numero="F001-829", cliente="Alegría Mory César", doc="10993058167", emision=2026-03-20, vence=2026-03-20, total="112.10"},
+  {numero="F001-831", cliente="Farmacias Boticura S.A.C.", doc="20996894270", emision=2026-03-25, vence=2026-04-24, total="1699.20", detraccion=10},
+]
+
+banco = [
+  {id="b1", fecha=2026-03-03, hora=12:40:21, texto="DE COLEGIO SANTA EDUVI", importe="2102.76"},
+  {id="b2", fecha=2026-03-05, hora=17:15:09, texto="Pago YAPE de 19390", importe="212.40"},
+  {id="b3", fecha=2026-03-06, hora=10:44:50, texto="PROV TLC", importe="-5230.00"},
+  {id="b4", fecha=2026-03-09, hora=10:08:33, texto="EFECTIVO   TOMAS RIVAS", importe="542.80"},
+  {id="b5", fecha=2026-03-12, hora=09:29:17, texto="EFECTIVOJUNTOS QUEBRAD", importe="2400.00"},
+  {id="b6", fecha=2026-03-16, hora=11:52:46, texto="EFECTIVOJUNTOS QUEBRAD", importe="2379.00"},
+  {id="b7", fecha=2026-03-17, hora=18:07:22, texto="EFECTIVO    FRUTA LOCA", importe="312.70"},
+  {id="b8", fecha=2026-03-18, hora=13:20:05, texto="EFECTIVO   RENZO CUETO", importe="696.20"},
+  {id="b9", fecha=2026-03-20, hora=10:33:58, texto="TRANSF.BCO.SCOTIABANK", importe="7816.32"},
+  {id="b10", fecha=2026-03-20, hora=19:02:11, texto="Pago YAPE de 19390", importe="112.10"},
+  {id="b11", fecha=2026-03-23, hora=09:36:18, texto="EFECTIVO ROSALIO TAIPE", importe="3047.60"},
+  {id="b12", fecha=2026-03-24, hora=16:01:27, texto="EFECTIVO00020992461953", importe="1044.30"},
+  {id="b13", fecha=2026-03-25, hora=11:05:12, texto="EFECTIVOMARLENE OBREGO", importe="679.20"},
+  {id="b14", fecha=2026-03-26, hora=09:47:39, texto="EFECTIVO LIDIA ESCOBAR", importe="6584.40"},
+  {id="b15", fecha=2026-03-27, hora=15:36:14, texto="EFECTIVO00020996894270", importe="3414.70"},
+  {id="b16", fecha=2026-03-30, hora=10:12:52, texto="DE PAPELERA INSUMOS GR", importe="1652.00"},
+  {id="b17", fecha=2026-03-31, hora=23:59:00, texto="IMPUESTO ITF", importe="-1.25"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F001-811"="2102.76"}},
+  {filas=["b2"], paga={"F001-818"="212.40"}},
+  {filas=["b4"], paga={"F001-813"="542.80"}},
+  {filas=["b5"], paga={"F001-815"="2400.00"}},
+  {filas=["b6"], paga={"F001-815"="2379.00"}},
+  {filas=["b7"], paga={"F001-821"="312.70"}},
+  {filas=["b8"], paga={"F001-822"="696.20"}},
+  {filas=["b9"], paga={"F001-820"="7816.32"}},
+  {filas=["b10"], paga={"F001-829"="112.10"}},
+  {filas=["b11"], paga={"F001-823"="3047.60"}},
+  {filas=["b12"], paga={"F001-824"="1044.30"}},
+  {filas=["b13"], paga={"F001-825"="679.20"}},
+  {filas=["b14"], paga={"F001-826"="6584.40"}},
+  {filas=["b15"], paga={"F001-816"="3414.70"}},
+  {filas=["b16"], paga={}, que_es="ajeno"},
+]

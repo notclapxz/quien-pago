@@ -1,0 +1,27 @@
+titulo = "Una distribuidora de productos químicos cobra facturas chicas con descuentos y saldos de por medio"
+corte = 2026-12-31
+
+factura = [
+  {numero="F001-878", cliente="Lavandería Industrial Blanco Total S.A.C.", doc="20996738407", emision=2026-11-20, vence=2026-12-05, total="826.00"},
+  {numero="F001-880", cliente="Curtiduría Cuero Serrano S.A.", doc="20992815935", emision=2026-12-01, vence=2026-12-16, total="413.00"},
+  {numero="F001-883", cliente="Curtiduría Cuero Serrano S.A.", doc="20992815935", emision=2026-12-04, vence=2026-12-19, total="590.00"},
+  {numero="F001-886", cliente="Curtiduría Cuero Serrano S.A.", doc="20992815935", emision=2026-12-10, vence=2026-12-25, total="354.00"},
+  {numero="F001-889", cliente="Lavandería Industrial Blanco Total S.A.C.", doc="20996738407", emision=2026-12-14, vence=2026-12-29, total="472.00"},
+  {numero="F001-891", cliente="Tintorería Arco de Sal S.A.C.", doc="20999361270", emision=2026-12-15, vence=2026-12-30, total="1284.90"},
+]
+
+banco = [
+  {id="b1", fecha=2026-12-03, hora=10:33:47, texto="EFECTIVO00020996738407", importe="800.00"},
+  {id="b2", fecha=2026-12-18, hora=09:41:22, texto="DE CURTIDURIA CUERO SE", importe="1316.29"},
+  {id="b3", fecha=2026-12-28, hora=15:19:08, texto="DE LAVANDERIA INDUSTRI", importe="498.00"},
+  {id="b4", fecha=2026-12-30, hora=11:56:35, texto="EFECTIVO00020999361270", importe="1248.90"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F001-878"="800.00"}},
+  {filas=["b2"], paga={"F001-880"="400.61", "F001-883"="572.30", "F001-886"="343.38"}},
+  {filas=["b3"], paga={"F001-878"="26.00", "F001-889"="472.00"}},
+  {filas=["b4"], paga={"F001-891"="1248.90"}},
+]

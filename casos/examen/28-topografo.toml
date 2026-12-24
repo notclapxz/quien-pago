@@ -1,0 +1,24 @@
+titulo = "Un topógrafo recibe en partes lo que le deben sus dos clientes"
+corte = 2026-06-30
+
+factura = [
+  {numero="F001-88", cliente="Constructora Camino Alto del Centro S.A.C.", doc="20995719466", emision=2026-05-25, vence=2026-06-10, total="8260.00", detraccion=12},
+  {numero="F001-90", cliente="Lotizadora Praderas del Sur Chico S.A.C.", doc="20993280154", emision=2026-06-02, vence=2026-06-17, total="2891.00", detraccion=12},
+  {numero="F001-91", cliente="Constructora Camino Alto del Centro S.A.C.", doc="20995719466", emision=2026-06-08, vence=2026-07-08, total="3540.00", detraccion=12},
+]
+
+banco = [
+  {id="b1", fecha=2026-06-09, hora=11:20:36, texto="DE CONSTRUCTORA CAMINO", importe="7268.80"},
+  {id="b2", fecha=2026-06-11, hora=09:44:13, texto="DE CONSTRUCTORA CAMINO", importe="991.20"},
+  {id="b3", fecha=2026-06-17, hora=12:31:08, texto="TRANSF.BCO.INTERBANK", importe="2544.08"},
+  {id="b4", fecha=2026-06-17, hora=12:31:55, texto="TRANSF.BCO.INTERBANK", importe="346.92"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F001-88"="7268.80"}},
+  {filas=["b2"], paga={"F001-88"="991.20"}},
+  {filas=["b3"], paga={"F001-90"="2544.08"}},
+  {filas=["b4"], paga={"F001-90"="346.92"}},
+]

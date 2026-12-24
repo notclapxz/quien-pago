@@ -1,0 +1,66 @@
+titulo = "Julio de una ferretería mayorista que vende a obras y a otras ferreterías"
+corte = 2026-07-31
+
+factura = [
+  {numero="F003-1987", cliente="Carpintería Metálica Hnos Soncco S.A.C.", doc="20993851093", emision=2026-05-14, vence=2026-06-13, total="1197.70", cuotas=[{vence=2026-06-13, importe="1197.70"}]},
+  {numero="F003-2011", cliente="Ferretería El Perno Feliz E.I.R.L.", doc="20996973208", emision=2026-06-15, vence=2026-07-15, total="2926.99", cuotas=[{vence=2026-07-15, importe="2926.99"}]},
+  {numero="F003-2014", cliente="Consorcio Vial Apurímac Norte", doc="20992096540", emision=2026-06-18, vence=2026-07-18, total="14573.00", retencion=3, cuotas=[{vence=2026-07-18, importe="14135.81"}]},
+  {numero="F003-2017", cliente="Constructora Pilares del Sur S.A.C.", doc="20994517389", emision=2026-06-22, vence=2026-07-22, total="6619.80", cuotas=[{vence=2026-07-22, importe="6619.80"}]},
+  {numero="F003-2019", cliente="Constructora Pilares del Norte S.A.C.", doc="20998630919", emision=2026-06-23, vence=2026-07-23, total="4590.20", cuotas=[{vence=2026-07-23, importe="4590.20"}]},
+  {numero="F003-2021", cliente="Ferretería Virgen de la Peña S.R.L.", doc="20995384165", emision=2026-06-25, vence=2026-07-25, total="2058.00", cuotas=[{vence=2026-07-25, importe="2058.00"}]},
+  {numero="F003-2024", cliente="Grupo Eléctrico Voltaje Norte S.A.C.", doc="20999265478", emision=2026-06-30, vence=2026-09-13, total="9676.00", cuotas=[{vence=2026-07-15, importe="3225.33"}, {vence=2026-08-14, importe="3225.33"}, {vence=2026-09-13, importe="3225.34"}]},
+  {numero="F003-2026", cliente="Cusihuamán Tito Saturnino", doc="10994528735", emision=2026-07-02, vence=2026-07-09, total="518.40"},
+  {numero="F003-2028", cliente="Inmobiliaria y Constructora Terraza Alta S.A.C.", doc="20991742852", emision=2026-07-03, vence=2026-08-02, total="8189.20", retencion=3, cuotas=[{vence=2026-08-02, importe="7943.52"}]},
+  {numero="F003-2030", cliente="Quillatupa Rojas Delia", doc="10990684254", emision=2026-07-06, vence=2026-07-13, total="684.20"},
+  {numero="F003-2031", cliente="Ferretería El Perno Feliz E.I.R.L.", doc="20996973208", emision=2026-07-06, vence=2026-08-05, total="1553.35", nota_credito="212.40"},
+  {numero="F003-2033", cliente="Carpintería Metálica Hnos Soncco S.A.C.", doc="20993851093", emision=2026-07-08, vence=2026-08-07, total="4784.90", cuotas=[{vence=2026-08-07, importe="4784.90"}]},
+  {numero="F003-2035", cliente="Vidrios y Aluminios Santa Rita E.I.R.L.", doc="20997302684", emision=2026-07-10, vence=2026-07-25, total="1427.21"},
+  {numero="F003-2036", cliente="Ferretería Virgen de la Peña S.R.L.", doc="20995384165", emision=2026-07-13, vence=2026-08-12, total="1146.96", cuotas=[{vence=2026-08-12, importe="1146.96"}]},
+  {numero="F003-2038", cliente="Cusihuamán Tito Saturnino", doc="10994528735", emision=2026-07-15, vence=2026-07-22, total="389.90"},
+  {numero="F003-2040", cliente="Constructora Pilares del Sur S.A.C.", doc="20994517389", emision=2026-07-16, vence=2026-08-15, total="2684.50", cuotas=[{vence=2026-08-15, importe="2684.50"}]},
+  {numero="F003-2042", cliente="Constructora Pilares del Norte S.A.C.", doc="20998630919", emision=2026-07-20, vence=2026-08-19, total="2684.50", cuotas=[{vence=2026-08-19, importe="2684.50"}]},
+  {numero="F003-2045", cliente="Consorcio Vial Apurímac Norte", doc="20992096540", emision=2026-07-22, vence=2026-08-21, total="3681.60", retencion=3, cuotas=[{vence=2026-08-21, importe="3571.15"}]},
+  {numero="F003-2047", cliente="Ferretería Virgen de la Peña S.R.L.", doc="20995384165", emision=2026-07-24, vence=2026-08-23, total="772.90", cuotas=[{vence=2026-08-23, importe="772.90"}]},
+]
+
+banco = [
+  {id="b1", fecha=2026-07-06, hora=09:21:47, texto="EFECTIVO00010994528735", importe="518.40"},
+  {id="b2", fecha=2026-07-10, hora=16:21:30, texto="EFECTIVODELIA QUILLATU", importe="684.20"},
+  {id="b3", fecha=2026-07-13, hora=11:02:18, texto="EFECTIVO   PERNO FELIZ", importe="2927.00"},
+  {id="b4", fecha=2026-07-14, hora=15:27:36, texto="DESEMBOLSO PRESTAMO", importe="25000.00"},
+  {id="b5", fecha=2026-07-15, hora=10:15:09, texto="DE GRUPO ELECTRICO VOL", importe="3225.33"},
+  {id="b6", fecha=2026-07-16, hora=12:05:58, texto="PROV TLC", importe="-18420.70"},
+  {id="b7", fecha=2026-07-17, hora=16:40:23, texto="VARIOS CONSORCIO VIAL", importe="14135.81"},
+  {id="b8", fecha=2026-07-20, hora=12:08:44, texto="DE CONSTRUCTORA PILARE", importe="6619.80"},
+  {id="b9", fecha=2026-07-21, hora=09:50:31, texto="DE CONSTRUCTORA PILARE", importe="4590.20"},
+  {id="b10", fecha=2026-07-22, hora=10:14:59, texto="EFECTIVO00000099583317", importe="1427.20"},
+  {id="b11", fecha=2026-07-22, hora=15:33:12, texto="EFECTIVO   RAUL CHAMBI", importe="389.90"},
+  {id="b12", fecha=2026-07-24, hora=10:27:05, texto="EFECTIVO00020995384165", importe="3205.00"},
+  {id="b13", fecha=2026-07-24, hora=17:12:50, texto="EFECTIVO GILMER SONCCO", importe="4784.90"},
+  {id="b14", fecha=2026-07-30, hora=09:36:28, texto="DE CONSTRUCTORA PILARE", importe="2684.50"},
+  {id="b15", fecha=2026-07-30, hora=12:45:03, texto="DE INMOB Y CONST TERRA", importe="7943.52"},
+  {id="b16", fecha=2026-07-31, hora=10:58:39, texto="DE FERRETERIA EL PERNO", importe="1340.95"},
+  {id="b17", fecha=2026-07-31, hora=16:20:14, texto="EFECTIVO00020995384165", importe="800.00"},
+  {id="b18", fecha=2026-07-31, hora=23:59:00, texto="IMPUESTO ITF", importe="-4.15"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F003-2026"="518.40"}},
+  {filas=["b2"], paga={"F003-2030"="684.20"}},
+  {filas=["b3"], paga={"F003-2011"="2926.99"}},
+  {filas=["b4"], paga={}, que_es="ajeno"},
+  {filas=["b5"], paga={"F003-2024"="3225.33"}},
+  {filas=["b7"], paga={"F003-2014"="14135.81"}},
+  {filas=["b8"], paga={"F003-2017"="6619.80"}},
+  {filas=["b9"], paga={"F003-2019"="4590.20"}},
+  {filas=["b10"], paga={"F003-2035"="1427.20"}},
+  {filas=["b11"], paga={"F003-2038"="389.90"}},
+  {filas=["b12"], paga={"F003-2021"="2058.00", "F003-2036"="1146.96"}},
+  {filas=["b13"], paga={"F003-2033"="4784.90"}},
+  {filas=["b14"], paga={"F003-2040"="2684.50"}, ambiguo=true},
+  {filas=["b15"], paga={"F003-2028"="7943.52"}},
+  {filas=["b16"], paga={"F003-2031"="1340.95"}},
+  {filas=["b17"], paga={"F003-2047"="772.90"}},
+]

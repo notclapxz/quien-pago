@@ -1,0 +1,63 @@
+titulo = "Agosto de una agencia de publicidad que les cobra a empresas"
+corte = 2026-08-31
+
+factura = [
+  {numero="F001-1079", cliente="Centro Comercial La Rinconada del Sol S.A.", doc="20992958408", emision=2026-06-18, vence=2026-07-18, total="3068.00", detraccion=12},
+  {numero="F001-1087", cliente="Clínica Dental Sonríe Norte S.A.C.", doc="20994182638", emision=2026-07-06, vence=2026-08-05, total="3304.00", detraccion=12},
+  {numero="F001-1088", cliente="Inmobiliaria Punta Arena S.A.C.", doc="20995309176", emision=2026-07-08, vence=2026-08-07, total="7670.00", detraccion=12},
+  {numero="F001-1090", cliente="Tostaduría Monte Verde E.I.R.L.", doc="20996710455", emision=2026-07-14, vence=2026-08-13, total="1121.00", detraccion=12},
+  {numero="F001-1091", cliente="Colegio Particular Nueva Alborada S.C.R.L.", doc="20992093883", emision=2026-07-17, vence=2026-08-16, total="3953.00", detraccion=12},
+  {numero="F001-1092", cliente="Heladería Copo Dulce E.I.R.L.", doc="20997604829", emision=2026-07-20, vence=2026-08-04, total="684.40"},
+  {numero="F001-1094", cliente="Hotelera Bahía Mansa S.A.", doc="20991477890", emision=2026-07-22, vence=2026-08-21, total="5664.00", detraccion=12},
+  {numero="F001-1095", cliente="Oruro Motors S.A.C.", doc="20997551204", emision=2026-07-24, vence=2026-08-23, total="2537.00", detraccion=12},
+  {numero="F001-1097", cliente="Restaurantes Doña Eulalia S.A.C.", doc="20993846719", emision=2026-08-03, vence=2026-09-02, total="2100.40", detraccion=12},
+  {numero="F001-1098", cliente="Óptica Visión Cabal E.I.R.L.", doc="20996023515", emision=2026-08-03, vence=2026-08-10, total="495.60"},
+  {numero="F001-1099", cliente="Clínica Dental Sonríe Norte S.A.C.", doc="20994182638", emision=2026-08-05, vence=2026-09-04, total="3304.00", detraccion=12},
+  {numero="F001-1100", cliente="Asociación Gastronómica Sabores del Puerto", doc="20993419064", emision=2026-08-06, vence=2026-08-21, total="3599.00", detraccion=12},
+  {numero="F001-1101", cliente="Textil Qori Phuyu S.A.C.", doc="20999260346", emision=2026-08-10, vence=2026-09-09, total="6136.00", detraccion=12},
+  {numero="F001-1102", cliente="Laboratorios Nuvasalud S.A.C.", doc="20998135066", emision=2026-08-12, vence=2026-08-27, total="1593.00", detraccion=12},
+  {numero="F001-1104", cliente="Inmobiliaria Punta Arena S.A.C.", doc="20995309176", emision=2026-08-17, vence=2026-09-16, total="2242.00", detraccion=12},
+  {numero="F001-1105", cliente="Tostaduría Monte Verde E.I.R.L.", doc="20996710455", emision=2026-08-19, vence=2026-09-18, total="1121.00", detraccion=12},
+  {numero="F001-1107", cliente="Oruro Motors S.A.C.", doc="20997551204", emision=2026-08-24, vence=2026-09-23, total="4012.00", detraccion=12},
+  {numero="F001-1108", cliente="Hotelera Bahía Mansa S.A.", doc="20991477890", emision=2026-08-27, vence=2026-09-26, total="5664.00", detraccion=12},
+]
+
+banco = [
+  {id="b1", fecha=2026-08-04, hora=11:32:18, texto="DE CLINICA DENTAL SONR", importe="2908.00"},
+  {id="b2", fecha=2026-08-05, hora=09:20:02, texto="PROV TLC", importe="-1416.00"},
+  {id="b3", fecha=2026-08-05, hora=17:33:12, texto="EFECTIVO  YOVANA RICSE", importe="684.40"},
+  {id="b4", fecha=2026-08-07, hora=16:05:41, texto="VARIOS INMOBILIARIA PU", importe="6749.60"},
+  {id="b5", fecha=2026-08-11, hora=10:47:55, texto="EFECTIVO00020996023515", importe="495.60"},
+  {id="b6", fecha=2026-08-12, hora=15:21:09, texto="DE PANELES Y VALLAS DE", importe="1416.00"},
+  {id="b7", fecha=2026-08-13, hora=12:30:44, texto="TRANSF.BCO.INTERBANK", importe="986.48"},
+  {id="b8", fecha=2026-08-18, hora=09:58:37, texto="EFECTIVONUEVA ALBORADA", importe="3953.00"},
+  {id="b9", fecha=2026-08-18, hora=17:40:12, texto="TRANFERENCIA CCE", importe="-2480.00"},
+  {id="b10", fecha=2026-08-19, hora=12:41:36, texto="EFECTIVO00020993419064", importe="3167.00"},
+  {id="b11", fecha=2026-08-20, hora=16:00:27, texto="TRANSF.BCO.BBVA", importe="4984.32"},
+  {id="b12", fecha=2026-08-21, hora=14:12:50, texto="EFECTIVO00020997551204", importe="2233.00"},
+  {id="b13", fecha=2026-08-24, hora=10:03:16, texto="EFECTIVOANGELA MOROCHO", importe="1848.40"},
+  {id="b14", fecha=2026-08-26, hora=17:26:33, texto="EFECTIVO00020998135066", importe="1200.00"},
+  {id="b15", fecha=2026-08-28, hora=11:11:48, texto="DE TEXTIL QORI PHUYU S", importe="5400.00"},
+  {id="b16", fecha=2026-08-31, hora=08:00:00, texto="MANT. CUENTA AGO26", importe="-20.00"},
+  {id="b17", fecha=2026-08-31, hora=15:49:20, texto="DE CLINICA DENTAL SONR", importe="2908.00"},
+  {id="b18", fecha=2026-08-31, hora=23:59:00, texto="IMPUESTO ITF", importe="-1.70"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F001-1087"="2908.00"}},
+  {filas=["b3"], paga={"F001-1092"="684.40"}},
+  {filas=["b4"], paga={"F001-1088"="6749.60"}},
+  {filas=["b5"], paga={"F001-1098"="495.60"}},
+  {filas=["b6"], paga={}, que_es="ajeno"},
+  {filas=["b7"], paga={"F001-1090"="986.48"}},
+  {filas=["b8"], paga={"F001-1091"="3953.00"}},
+  {filas=["b10"], paga={"F001-1100"="3167.00"}},
+  {filas=["b11"], paga={"F001-1094"="4984.32"}},
+  {filas=["b12"], paga={"F001-1095"="2233.00"}},
+  {filas=["b13"], paga={"F001-1097"="1848.40"}},
+  {filas=["b14"], paga={"F001-1102"="1200.00"}},
+  {filas=["b15"], paga={"F001-1101"="5400.00"}},
+  {filas=["b17"], paga={"F001-1099"="2908.00"}},
+]

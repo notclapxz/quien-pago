@@ -1,0 +1,62 @@
+titulo = "Noviembre de una recicladora que vende chatarra, cartón y plástico a las fábricas"
+corte = 2026-11-30
+
+factura = [
+  {numero="F001-2190", cliente="Plásticos Retorno S.A.C.", doc="20991439577", emision=2026-10-05, vence=2026-10-20, total="1097.40", detraccion=15},
+  {numero="F001-2201", cliente="Fundición Hierro Noble S.A.C.", doc="20995621393", emision=2026-10-26, vence=2026-11-10, total="7457.60", detraccion=15},
+  {numero="F001-2203", cliente="Cartones Ecofibra Lima S.A.C.", doc="20993074817", emision=2026-10-28, vence=2026-11-12, total="1351.10", detraccion=15},
+  {numero="F001-2204", cliente="Metales No Ferrosos Titán E.I.R.L.", doc="20998916201", emision=2026-10-30, vence=2026-11-06, total="5746.60", detraccion=15},
+  {numero="F001-2205", cliente="Huillca Mamani Serapio", doc="10991450930", emision=2026-11-02, vence=2026-11-02, total="755.20", detraccion=15},
+  {numero="F001-2206", cliente="Plásticos Retorno S.A.C.", doc="20991439577", emision=2026-11-03, vence=2026-11-18, total="843.70", detraccion=15},
+  {numero="F001-2208", cliente="Fundición Hierro Noble S.A.C.", doc="20995621393", emision=2026-11-05, vence=2026-11-20, total="6973.80", detraccion=15},
+  {numero="F001-2209", cliente="Anchante Ramos Delfín", doc="10996827401", emision=2026-11-06, vence=2026-11-06, total="802.40", detraccion=15},
+  {numero="F001-2210", cliente="Envases de Lata Inti Raymi S.R.L.", doc="20992086739", emision=2026-11-09, vence=2026-11-24, total="2419.00", detraccion=15},
+  {numero="F001-2211", cliente="Cartones Ecofibra Lima S.A.C.", doc="20993074817", emision=2026-11-10, vence=2026-11-25, total="1628.40", detraccion=15},
+  {numero="F001-2213", cliente="Metales No Ferrosos Titán E.I.R.L.", doc="20998916201", emision=2026-11-13, vence=2026-11-20, total="3888.10", detraccion=15},
+  {numero="F001-2214", cliente="Fundidora de Aluminio Volcán Frío E.I.R.L.", doc="20996578106", emision=2026-11-16, vence=2026-12-01, total="2041.40", detraccion=15},
+  {numero="F001-2215", cliente="Plásticos Retorno S.A.C.", doc="20991439577", emision=2026-11-17, vence=2026-12-02, total="731.60", detraccion=15},
+  {numero="F001-2216", cliente="Fundición Hierro Noble S.A.C.", doc="20995621393", emision=2026-11-19, vence=2026-12-04, total="8313.10", detraccion=15},
+  {numero="F001-2218", cliente="Anchante Ramos Delfín", doc="10996827401", emision=2026-11-21, vence=2026-11-21, total="879.10", detraccion=15},
+  {numero="F001-2220", cliente="Cartones Ecofibra Lima S.A.C.", doc="20993074817", emision=2026-11-24, vence=2026-12-09, total="1168.20", detraccion=15},
+  {numero="F001-2221", cliente="Metales No Ferrosos Titán E.I.R.L.", doc="20998916201", emision=2026-11-27, vence=2026-12-04, total="3079.80", detraccion=15},
+]
+
+banco = [
+  {id="b1", fecha=2026-11-03, hora=15:06:17, texto="EFECTIVO00010991450930", importe="642.20"},
+  {id="b2", fecha=2026-11-05, hora=10:40:36, texto="EFECTIVO00020998916201", importe="4884.60"},
+  {id="b3", fecha=2026-11-09, hora=11:23:08, texto="DE FUNDICION HIERRO NO", importe="6338.96"},
+  {id="b4", fecha=2026-11-09, hora=16:18:45, texto="EFECTIVODELFIN ANCHANT", importe="682.40"},
+  {id="b5", fecha=2026-11-10, hora=08:30:00, texto="TRAN.CTAS.TERC.BM", importe="-3400.00"},
+  {id="b6", fecha=2026-11-12, hora=12:31:27, texto="TRANSF.BCO.BBVA", importe="1148.10"},
+  {id="b7", fecha=2026-11-17, hora=09:36:52, texto="EFECTIVO00020991439577", importe="843.70"},
+  {id="b8", fecha=2026-11-18, hora=10:21:49, texto="EFECTIVO  JULIAN CCORI", importe="2056.00"},
+  {id="b9", fecha=2026-11-19, hora=15:02:14, texto="EFECTIVO ELMER CCASANI", importe="3305.10"},
+  {id="b10", fecha=2026-11-20, hora=10:49:33, texto="DE FUNDICION HIERRO NO", importe="5927.73"},
+  {id="b11", fecha=2026-11-23, hora=18:11:06, texto="EFECTIVODELFIN ANCHANT", importe="747.10"},
+  {id="b12", fecha=2026-11-24, hora=12:30:41, texto="EFECTIVO00020993074817", importe="1384.40"},
+  {id="b13", fecha=2026-11-25, hora=16:44:03, texto="EFECTIVO00020996578106", importe="1735.40"},
+  {id="b14", fecha=2026-11-26, hora=09:15:20, texto="DE BALANZAS DE PRECISI", importe="850.00"},
+  {id="b15", fecha=2026-11-27, hora=11:06:59, texto="DE FUNDICION HIERRO NO", importe="7066.13"},
+  {id="b16", fecha=2026-11-30, hora=10:21:44, texto="DE FUNDICION HIERRO NO", importe="7066.13"},
+  {id="b17", fecha=2026-11-30, hora=23:59:00, texto="IMPUESTO ITF", importe="-1.80"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F001-2205"="642.20"}},
+  {filas=["b2"], paga={"F001-2204"="4884.60"}},
+  {filas=["b3"], paga={"F001-2201"="6338.96"}},
+  {filas=["b4"], paga={"F001-2209"="682.40"}},
+  {filas=["b6"], paga={"F001-2203"="1148.10"}},
+  {filas=["b7"], paga={"F001-2206"="843.70"}},
+  {filas=["b8"], paga={"F001-2210"="2056.00"}},
+  {filas=["b9"], paga={"F001-2213"="3305.10"}},
+  {filas=["b10"], paga={"F001-2208"="5927.73"}},
+  {filas=["b11"], paga={"F001-2218"="747.10"}},
+  {filas=["b12"], paga={"F001-2211"="1384.40"}},
+  {filas=["b13"], paga={"F001-2214"="1735.40"}},
+  {filas=["b14"], paga={}, que_es="ajeno"},
+  {filas=["b15"], paga={"F001-2216"="7066.13"}},
+  {filas=["b16"], paga={}, que_es="repetido"},
+]

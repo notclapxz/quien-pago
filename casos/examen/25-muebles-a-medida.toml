@@ -1,0 +1,55 @@
+titulo = "Agosto de una carpintería que pide la mitad por adelantado y cobra el resto al entregar"
+corte = 2026-08-31
+
+factura = [
+  {numero="B001-301", cliente="Rocío Barrantes Toledo", doc="99538614", emision=2026-08-03, vence=2026-08-20, total="2400.00"},
+  {numero="F001-144", cliente="Consultorio Dermacare Norte S.A.C.", doc="20994026858", emision=2026-08-05, vence=2026-08-25, total="6254.00", detraccion=10},
+  {numero="B001-302", cliente="Iván Espejel Cuya", doc="99167203", emision=2026-08-06, vence=2026-08-06, total="650.00"},
+  {numero="F001-145", cliente="Cafetería Grano Fino E.I.R.L.", doc="20998672311", emision=2026-08-10, vence=2026-08-25, total="2572.40", detraccion=10},
+  {numero="B001-303", cliente="Nadia Bellido Torres", doc="99720846", emision=2026-08-12, vence=2026-08-29, total="1850.00"},
+  {numero="F001-146", cliente="Estudio de Danza Pies Ligeros S.A.C.", doc="20991934704", emision=2026-08-14, vence=2026-08-29, total="672.60"},
+  {numero="B001-304", cliente="Marcial Ochante Gil", doc="99354097", emision=2026-08-17, vence=2026-08-31, total="3200.00"},
+  {numero="F001-147", cliente="Hostal Mar Abierto S.R.L.", doc="20997519283", emision=2026-08-19, vence=2026-09-18, total="11564.00", detraccion=10, cuotas=[{vence=2026-08-31, importe="5203.80"}, {vence=2026-09-18, importe="5203.80"}]},
+  {numero="F001-148", cliente="Guardería Canina Patas al Aire E.I.R.L.", doc="20996180439", emision=2026-08-21, vence=2026-08-28, total="643.10"},
+  {numero="B001-305", cliente="Rocío Barrantes Toledo", doc="99538614", emision=2026-08-24, vence=2026-08-28, total="480.00"},
+  {numero="B001-306", cliente="Eloísa Macedo Ybarra", doc="99407925", emision=2026-08-25, vence=2026-08-29, total="890.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-08-03, hora=12:10:36, texto="DE BARRANTES TOLEDO RO", importe="1200.00"},
+  {id="b2", fecha=2026-08-05, hora=09:30:22, texto="EFECTIVO00020994026858", importe="2814.50"},
+  {id="b3", fecha=2026-08-07, hora=19:44:51, texto="Pago YAPE de 19466", importe="650.00"},
+  {id="b4", fecha=2026-08-10, hora=08:15:00, texto="PROV TLC", importe="-2960.00"},
+  {id="b5", fecha=2026-08-11, hora=10:52:07, texto="EFECTIVO    GRANO FINO", importe="1157.70"},
+  {id="b6", fecha=2026-08-12, hora=17:08:44, texto="EFECTIVO NADIA BELLIDO", importe="1000.00"},
+  {id="b7", fecha=2026-08-18, hora=11:39:15, texto="EFECTIVO00000099354097", importe="1600.00"},
+  {id="b8", fecha=2026-08-20, hora=16:16:58, texto="DE BARRANTES TOLEDO RO", importe="1200.00"},
+  {id="b9", fecha=2026-08-21, hora=12:30:03, texto="EFECTIVO  ROXANA VILCA", importe="672.60"},
+  {id="b10", fecha=2026-08-25, hora=10:20:40, texto="EFECTIVO00020994026858", importe="2814.50"},
+  {id="b11", fecha=2026-08-25, hora=15:47:29, texto="EFECTIVO    GRANO FINO", importe="1157.70"},
+  {id="b12", fecha=2026-08-27, hora=13:34:26, texto="EFECTIVO KELLY SALDANA", importe="643.10"},
+  {id="b13", fecha=2026-08-28, hora=09:05:11, texto="EFECTIVO NADIA BELLIDO", importe="850.00"},
+  {id="b14", fecha=2026-08-29, hora=10:48:37, texto="EFECTIVO00000099407925", importe="890.00"},
+  {id="b15", fecha=2026-08-31, hora=14:33:54, texto="EFECTIVO00020997519283", importe="5203.80"},
+  {id="b16", fecha=2026-08-31, hora=17:20:32, texto="DE MADERERA TROPICO SE", importe="760.00"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"B001-301"="1200.00"}},
+  {filas=["b2"], paga={"F001-144"="2814.50"}},
+  {filas=["b3"], paga={"B001-302"="650.00"}},
+  {filas=["b5"], paga={"F001-145"="1157.70"}},
+  {filas=["b6"], paga={"B001-303"="1000.00"}},
+  {filas=["b7"], paga={"B001-304"="1600.00"}},
+  {filas=["b8"], paga={"B001-301"="1200.00"}},
+  {filas=["b9"], paga={"F001-146"="672.60"}},
+  {filas=["b10"], paga={"F001-144"="2814.50"}},
+  {filas=["b11"], paga={"F001-145"="1157.70"}},
+  {filas=["b12"], paga={"F001-148"="643.10"}},
+  {filas=["b13"], paga={"B001-303"="850.00"}},
+  {filas=["b14"], paga={"B001-306"="890.00"}},
+  {filas=["b15"], paga={"F001-147"="5203.80"}},
+  {filas=["b16"], paga={}, que_es="ajeno"},
+]

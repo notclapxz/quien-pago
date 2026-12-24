@@ -1,0 +1,76 @@
+titulo = "Octubre de un proveedor de internet de provincia con muchos clientes en el mismo plan"
+corte = 2026-10-31
+
+factura = [
+  {numero="B005-7650", cliente="Segundo Tarrillo Bustamante", doc="99051796", emision=2026-09-01, vence=2026-09-10, total="59.90"},
+  {numero="B005-7655", cliente="Flor Barboza Campos", doc="99651378", emision=2026-09-01, vence=2026-09-10, total="79.90"},
+  {numero="B005-7701", cliente="Eusebio Chávarry Cubas", doc="99274018", emision=2026-10-01, vence=2026-10-10, total="79.90"},
+  {numero="B005-7702", cliente="Rosmery Delgado Vásquez", doc="99608351", emision=2026-10-01, vence=2026-10-10, total="79.90"},
+  {numero="B005-7703", cliente="Segundo Tarrillo Bustamante", doc="99051796", emision=2026-10-01, vence=2026-10-10, total="59.90"},
+  {numero="B005-7704", cliente="Marleny Guevara Cieza", doc="99433820", emision=2026-10-01, vence=2026-10-10, total="79.90"},
+  {numero="B005-7705", cliente="Wilder Coronel Irigoín", doc="99817245", emision=2026-10-01, vence=2026-10-10, total="99.90"},
+  {numero="B005-7706", cliente="Yolanda Fustamante Díaz", doc="99190663", emision=2026-10-01, vence=2026-10-10, total="59.90"},
+  {numero="B005-7707", cliente="Nilton Rubio Altamirano", doc="99562907", emision=2026-10-01, vence=2026-10-10, total="79.90"},
+  {numero="B005-7708", cliente="Dilmer Burga Sánchez", doc="99345172", emision=2026-10-01, vence=2026-10-10, total="59.90"},
+  {numero="B005-7709", cliente="Esther Requejo Mego", doc="99728409", emision=2026-10-01, vence=2026-10-10, total="79.90"},
+  {numero="B005-7710", cliente="Hernán Idrogo Vílchez", doc="99086534", emision=2026-10-01, vence=2026-10-10, total="99.90"},
+  {numero="B005-7711", cliente="Flor Barboza Campos", doc="99651378", emision=2026-10-01, vence=2026-10-10, total="79.90"},
+  {numero="F005-310", cliente="Botica Santa Lucila E.I.R.L.", doc="20994871954", emision=2026-10-01, vence=2026-10-10, total="149.90"},
+  {numero="F005-311", cliente="Hostal La Cumbre Azul S.A.C.", doc="20993108460", emision=2026-10-01, vence=2026-10-10, total="149.90"},
+]
+
+banco = [
+  {id="b1", fecha=2026-10-02, hora=10:05:20, texto="EFECTIVO00000099274018", importe="79.90"},
+  {id="b2", fecha=2026-10-02, hora=16:20:49, texto="Pago YAPE de 24510", importe="79.90"},
+  {id="b3", fecha=2026-10-03, hora=09:41:07, texto="EFECTIVO00000099051796", importe="119.80"},
+  {id="b4", fecha=2026-10-05, hora=11:17:33, texto="EFECTIVOWILDER CORONEL", importe="100.00"},
+  {id="b5", fecha=2026-10-05, hora=19:55:13, texto="Pago YAPE de 24518", importe="79.90"},
+  {id="b6", fecha=2026-10-06, hora=08:30:30, texto="Pago YAPE de 24522", importe="79.90"},
+  {id="b7", fecha=2026-10-07, hora=12:12:56, texto="TRANSF.BCO.NACION", importe="149.90"},
+  {id="b8", fecha=2026-10-09, hora=15:08:40, texto="DE HOSTAL LA CUMBRE AZ", importe="149.90"},
+  {id="b9", fecha=2026-10-10, hora=18:42:04, texto="Pago YAPE de 24531", importe="59.90"},
+  {id="b10", fecha=2026-10-10, hora=18:43:26, texto="Pago YAPE de 24531", importe="59.90"},
+  {id="b11", fecha=2026-10-12, hora=09:25:51, texto="EFECTIVO  FLOR BARBOZA", importe="79.90"},
+  {id="b12", fecha=2026-10-13, hora=13:50:16, texto="ABON Transf Plin", importe="59.90"},
+  {id="b13", fecha=2026-10-14, hora=16:00:34, texto="TRANSF.BCO.BBVA", importe="79.90"},
+  {id="b14", fecha=2026-10-15, hora=17:31:10, texto="Pago YAPE de 24507", importe="89.90"},
+  {id="b15", fecha=2026-10-16, hora=08:02:45, texto="Pago YAPE de 24507", importe="10.00"},
+  {id="b16", fecha=2026-10-19, hora=10:15:00, texto="PROV TLC", importe="-2890.00"},
+  {id="b17", fecha=2026-10-20, hora=11:46:59, texto="Pago YAPE de 24516", importe="120.00"},
+  {id="b18", fecha=2026-10-31, hora=23:59:00, texto="IMPUESTO ITF", importe="-0.20"},
+]
+
+yape = [
+  {id="y1", fecha=2026-10-02, hora=16:20:48, origen="Rosmery Del*", mensaje="internet octubre", importe="79.90"},
+  {id="y2", fecha=2026-10-05, hora=19:55:12, origen="Nilton Rub*", mensaje="", importe="79.90"},
+  {id="y3", fecha=2026-10-06, hora=08:30:29, origen="Carlos Men*", mensaje="", importe="79.90"},
+  {id="y4", fecha=2026-10-10, hora=18:42:03, origen="Dilmer Bur*", mensaje="pago internet", importe="59.90"},
+  {id="y5", fecha=2026-10-10, hora=18:43:25, origen="Dilmer Bur*", mensaje="pago internet", importe="59.90"},
+  {id="y6", fecha=2026-10-15, hora=17:31:09, origen="Hernan Idr*", mensaje="le falta 10, mañana lo completo", importe="89.90"},
+  {id="y7", fecha=2026-10-16, hora=08:02:44, origen="Hernan Idr*", mensaje="completo", importe="10.00"},
+  {id="y8", fecha=2026-10-20, hora=11:46:58, origen="Gerson Alt*", mensaje="instalacion nueva jr Lima 340", importe="120.00"},
+]
+
+conocido = [
+  {texto="Carlos Men*", doc="99433820"},
+  {texto="Edita Cor*", doc="99817245"},
+]
+
+pago = [
+  {filas=["b1"], paga={"B005-7701"="79.90"}},
+  {filas=["b2", "y1"], paga={"B005-7702"="79.90"}},
+  {filas=["b3"], paga={"B005-7650"="59.90", "B005-7703"="59.90"}},
+  {filas=["b4"], paga={"B005-7705"="99.90"}},
+  {filas=["b5", "y2"], paga={"B005-7707"="79.90"}},
+  {filas=["b6", "y3"], paga={"B005-7704"="79.90"}},
+  {filas=["b7"], paga={"F005-310"="149.90"}},
+  {filas=["b8"], paga={"F005-311"="149.90"}},
+  {filas=["b9", "y4"], paga={"B005-7708"="59.90"}},
+  {filas=["b10", "y5"], paga={}, que_es="repetido"},
+  {filas=["b11"], paga={"B005-7655"="79.90"}},
+  {filas=["b12"], paga={"B005-7706"="59.90"}},
+  {filas=["b13"], paga={"B005-7709"="79.90"}, ambiguo=true},
+  {filas=["b14", "y6"], paga={"B005-7710"="89.90"}},
+  {filas=["b15", "y7"], paga={"B005-7710"="10.00"}},
+  {filas=["b17", "y8"], paga={}, que_es="ajeno"},
+]

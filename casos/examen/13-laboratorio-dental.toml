@@ -1,0 +1,72 @@
+titulo = "Agosto de un laboratorio que hace coronas y prótesis para dentistas"
+corte = 2026-08-31
+
+factura = [
+  {numero="F001-6198", cliente="Olaechea Vargas Martín", doc="10995673808", emision=2026-07-24, vence=2026-08-08, total="407.10", nota_credito="407.10"},
+  {numero="F001-6201", cliente="Salcedo Miranda Paola", doc="10991746356", emision=2026-07-30, vence=2026-08-14, total="177.00"},
+  {numero="F001-6204", cliente="Tueros Quinto Alfredo", doc="10998021946", emision=2026-08-01, vence=2026-08-16, total="112.10"},
+  {numero="F001-6205", cliente="Dental Ayzana E.I.R.L.", doc="20993268573", emision=2026-08-03, vence=2026-08-18, total="377.60"},
+  {numero="F001-6207", cliente="Salcedo Miranda Paola", doc="10991746356", emision=2026-08-04, vence=2026-08-19, total="247.80"},
+  {numero="F001-6209", cliente="Clínica Odontológica Muelitas S.A.C.", doc="20999514025", emision=2026-08-05, vence=2026-08-20, total="566.40"},
+  {numero="F001-6210", cliente="Tueros Quinto Alfredo", doc="10998021946", emision=2026-08-06, vence=2026-08-21, total="306.80"},
+  {numero="F001-6212", cliente="Pumacayo Tito Edwin", doc="10992137487", emision=2026-08-07, vence=2026-08-22, total="241.90"},
+  {numero="F001-6213", cliente="Berrospi Canales Yessica", doc="10994395078", emision=2026-08-07, vence=2026-08-22, total="159.30"},
+  {numero="F001-6215", cliente="Salcedo Miranda Paola", doc="10991746356", emision=2026-08-11, vence=2026-08-26, total="100.30"},
+  {numero="F001-6216", cliente="Centro Dental Nuevo Rostro S.A.C.", doc="20992806392", emision=2026-08-12, vence=2026-08-27, total="460.20"},
+  {numero="F001-6218", cliente="Dental Ayzana E.I.R.L.", doc="20993268573", emision=2026-08-13, vence=2026-08-28, total="206.50"},
+  {numero="F001-6220", cliente="Clínica Odontológica Muelitas S.A.C.", doc="20999514025", emision=2026-08-14, vence=2026-08-29, total="265.50"},
+  {numero="F001-6222", cliente="Olaechea Vargas Martín", doc="10995673808", emision=2026-08-17, vence=2026-09-01, total="531.00"},
+  {numero="F001-6223", cliente="Berrospi Canales Yessica", doc="10994395078", emision=2026-08-18, vence=2026-09-02, total="330.40"},
+  {numero="F001-6226", cliente="Tueros Quinto Alfredo", doc="10998021946", emision=2026-08-20, vence=2026-09-04, total="112.10"},
+  {numero="F001-6228", cliente="Centro Dental Nuevo Rostro S.A.C.", doc="20992806392", emision=2026-08-21, vence=2026-09-05, total="460.20"},
+  {numero="F001-6231", cliente="Clínica Odontológica Muelitas S.A.C.", doc="20999514025", emision=2026-08-25, vence=2026-09-09, total="637.20"},
+  {numero="F001-6233", cliente="Salcedo Miranda Paola", doc="10991746356", emision=2026-08-26, vence=2026-09-10, total="177.00"},
+  {numero="F001-6235", cliente="Dental Ayzana E.I.R.L.", doc="20993268573", emision=2026-08-28, vence=2026-09-12, total="483.80"},
+]
+
+banco = [
+  {id="b1", fecha=2026-08-05, hora=10:12:26, texto="EFECTIVO00010991746356", importe="424.80"},
+  {id="b2", fecha=2026-08-07, hora=18:44:51, texto="Pago YAPE de 19260", importe="112.10"},
+  {id="b3", fecha=2026-08-10, hora=16:31:07, texto="EFECTIVOSANDRA PISCOYA", importe="566.40"},
+  {id="b4", fecha=2026-08-12, hora=12:05:43, texto="EFECTIVO    LUZ AYZANA", importe="377.60"},
+  {id="b5", fecha=2026-08-13, hora=20:15:19, texto="Pago YAPE de 19407", importe="159.30"},
+  {id="b6", fecha=2026-08-14, hora=09:33:55, texto="EFECTIVO00020992806392", importe="460.20"},
+  {id="b7", fecha=2026-08-17, hora=13:48:41, texto="Pago YAPE de 19260", importe="306.80"},
+  {id="b8", fecha=2026-08-18, hora=16:52:33, texto="EFECTIVOEDWIN PUMACAYO", importe="241.90"},
+  {id="b9", fecha=2026-08-19, hora=10:27:14, texto="EFECTIVOMARTIN OLAECHE", importe="531.00"},
+  {id="b10", fecha=2026-08-20, hora=08:55:00, texto="TRAN.CTAS.TERC.BM", importe="-960.00"},
+  {id="b11", fecha=2026-08-20, hora=17:09:28, texto="EFECTIVO00020993268573", importe="206.50"},
+  {id="b12", fecha=2026-08-21, hora=15:55:36, texto="EFECTIVO      MUELITAS", importe="265.50"},
+  {id="b13", fecha=2026-08-24, hora=19:37:13, texto="Pago YAPE de 19407", importe="330.40"},
+  {id="b14", fecha=2026-08-26, hora=11:02:47, texto="EFECTIVO00010991746356", importe="277.30"},
+  {id="b15", fecha=2026-08-28, hora=10:40:21, texto="EFECTIVO  ERICK LOAYZA", importe="460.20"},
+  {id="b16", fecha=2026-08-29, hora=12:26:55, texto="Pago YAPE de 19382", importe="300.00"},
+  {id="b17", fecha=2026-08-31, hora=09:18:30, texto="EFECTIVO00020999514025", importe="500.00"},
+]
+
+yape = [
+  {id="y1", fecha=2026-08-07, hora=18:44:50, origen="Alfredo Tue*", mensaje="fact 6204", importe="112.10"},
+  {id="y2", fecha=2026-08-13, hora=20:15:18, origen="Yessica Ber*", mensaje="", importe="159.30"},
+  {id="y3", fecha=2026-08-17, hora=13:48:39, origen="Alfredo Tue*", mensaje="fact 6201", importe="306.80"},
+  {id="y4", fecha=2026-08-24, hora=19:37:12, origen="Yessica Ber*", mensaje="las del 18", importe="330.40"},
+  {id="y5", fecha=2026-08-29, hora=12:26:54, origen="Ivan Que*", mensaje="cuota de la moto", importe="300.00"},
+]
+
+pago = [
+  {filas=["b1"], paga={"F001-6201"="177.00", "F001-6207"="247.80"}},
+  {filas=["b2", "y1"], paga={"F001-6204"="112.10"}},
+  {filas=["b3"], paga={"F001-6209"="566.40"}},
+  {filas=["b4"], paga={"F001-6205"="377.60"}},
+  {filas=["b5", "y2"], paga={"F001-6213"="159.30"}},
+  {filas=["b6"], paga={"F001-6216"="460.20"}},
+  {filas=["b7", "y3"], paga={"F001-6210"="306.80"}},
+  {filas=["b8"], paga={"F001-6212"="241.90"}},
+  {filas=["b9"], paga={"F001-6222"="531.00"}},
+  {filas=["b11"], paga={"F001-6218"="206.50"}},
+  {filas=["b12"], paga={"F001-6220"="265.50"}},
+  {filas=["b13", "y4"], paga={"F001-6223"="330.40"}},
+  {filas=["b14"], paga={"F001-6215"="100.30", "F001-6233"="177.00"}},
+  {filas=["b15"], paga={"F001-6228"="460.20"}},
+  {filas=["b16", "y5"], paga={}, que_es="ajeno"},
+  {filas=["b17"], paga={"F001-6231"="500.00"}},
+]

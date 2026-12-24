@@ -1,0 +1,63 @@
+titulo = "Marzo de una empresa de transporte de carga por carretera"
+corte = 2026-03-31
+
+factura = [
+  {numero="E001-298", cliente="Curtiembre Tres Pumas S.R.L.", doc="20996503745", emision=2026-01-30, vence=2026-02-14, total="1298.00", detraccion=4},
+  {numero="E001-305", cliente="Molinera Valle Dorado S.A.C.", doc="20993347187", emision=2026-02-20, vence=2026-03-07, total="1770.00", detraccion=4},
+  {numero="E001-307", cliente="Fundición y Metales Cerro Azul S.A.C.", doc="20999051267", emision=2026-02-24, vence=2026-03-11, total="3363.00", detraccion=4},
+  {numero="E001-308", cliente="Cotrina Rabanal Abel", doc="10995862017", emision=2026-02-25, vence=2026-03-12, total="389.40"},
+  {numero="E001-309", cliente="Distribuidora Santa Inés del Norte S.A.C.", doc="20992164596", emision=2026-02-26, vence=2026-03-13, total="1156.40", detraccion=4},
+  {numero="E001-310", cliente="Distribuidora Santa Inés del Norte Chico E.I.R.L.", doc="20997310824", emision=2026-02-27, vence=2026-03-14, total="1463.20", detraccion=4},
+  {numero="E001-312", cliente="Agroexportadora Pampa Verde S.A.C.", doc="20994876302", emision=2026-03-02, vence=2026-03-17, total="4248.00", detraccion=4},
+  {numero="E001-313", cliente="Molinera Valle Dorado S.A.C.", doc="20993347187", emision=2026-03-04, vence=2026-03-19, total="1770.00", detraccion=4},
+  {numero="E001-314", cliente="Curtiembre Tres Pumas S.R.L.", doc="20996503745", emision=2026-03-05, vence=2026-03-20, total="377.60"},
+  {numero="E001-315", cliente="Vidriería El Cristalito E.I.R.L.", doc="20994175936", emision=2026-03-06, vence=2026-03-21, total="1593.00", detraccion=4},
+  {numero="E001-316", cliente="Plásticos Huallaga Perú S.A.C.", doc="20991289456", emision=2026-03-09, vence=2026-03-24, total="896.80", detraccion=4},
+  {numero="E001-318", cliente="Molinera Valle Dorado S.A.C.", doc="20993347187", emision=2026-03-11, vence=2026-03-26, total="1770.00", detraccion=4},
+  {numero="E001-319", cliente="Envases Chimú Real S.A.C.", doc="20995738162", emision=2026-03-12, vence=2026-03-27, total="2478.00", detraccion=4},
+  {numero="E001-321", cliente="Plásticos Huallaga Perú S.A.C.", doc="20991289456", emision=2026-03-16, vence=2026-03-31, total="896.80", detraccion=4},
+  {numero="E001-322", cliente="Agroexportadora Pampa Verde S.A.C.", doc="20994876302", emision=2026-03-18, vence=2026-04-02, total="2301.00", detraccion=4},
+  {numero="E001-324", cliente="Aserradero Selva Central E.I.R.L.", doc="20998425071", emision=2026-03-20, vence=2026-04-04, total="5074.00", detraccion=4},
+  {numero="E001-325", cliente="Plásticos Huallaga Perú S.A.C.", doc="20991289456", emision=2026-03-23, vence=2026-04-07, total="1050.20", detraccion=4},
+  {numero="E001-327", cliente="Fundición y Metales Cerro Azul S.A.C.", doc="20999051267", emision=2026-03-26, vence=2026-04-10, total="3363.00", detraccion=4},
+]
+
+banco = [
+  {id="b1", fecha=2026-03-03, hora=10:31:15, texto="DE MOLINERA VALLE DORA", importe="1699.20"},
+  {id="b2", fecha=2026-03-06, hora=16:00:38, texto="TRANSF.BCO.SCOTIABANK", importe="3228.48"},
+  {id="b3", fecha=2026-03-09, hora=08:20:19, texto="PAGO COMBUSTIBLE", importe="-2850.00"},
+  {id="b4", fecha=2026-03-10, hora=09:17:42, texto="DE DISTRIBUIDORA SANTA", importe="1404.67"},
+  {id="b5", fecha=2026-03-11, hora=09:50:24, texto="EFECTIVO  ABEL COTRINA", importe="389.40"},
+  {id="b6", fecha=2026-03-12, hora=11:44:06, texto="DE DISTRIBUIDORA SANTA", importe="1110.14"},
+  {id="b7", fecha=2026-03-16, hora=10:36:50, texto="DE SEGUROS CORDILLERA", importe="2640.00"},
+  {id="b8", fecha=2026-03-17, hora=15:08:21, texto="EFECTIVO   SAUL MEDINA", importe="377.60"},
+  {id="b9", fecha=2026-03-18, hora=12:33:41, texto="EFECTIVONILDA ZEVALLOS", importe="1529.00"},
+  {id="b10", fecha=2026-03-19, hora=10:02:37, texto="DE MOLINERA VALLE DORA", importe="3398.40"},
+  {id="b11", fecha=2026-03-20, hora=17:21:55, texto="DE MOLINERA VALLE DORA", importe="3398.40"},
+  {id="b12", fecha=2026-03-23, hora=09:38:10, texto="EFECTIVO00020991289456", importe="1721.60"},
+  {id="b13", fecha=2026-03-24, hora=16:45:29, texto="VARIOS AGROEXPORTADORA", importe="6287.00"},
+  {id="b14", fecha=2026-03-25, hora=14:55:02, texto="EFECTIVO   OSCAR LEIVA", importe="2478.00"},
+  {id="b15", fecha=2026-03-27, hora=11:10:00, texto="PROV TLC", importe="-4310.25"},
+  {id="b16", fecha=2026-03-30, hora=16:00:44, texto="TRANSF.BCO.NACION", importe="1000.00"},
+  {id="b17", fecha=2026-03-31, hora=11:30:12, texto="EFECTIVO00000099281456", importe="4871.00"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"E001-305"="1699.20"}},
+  {filas=["b2"], paga={"E001-307"="3228.48"}},
+  {filas=["b4"], paga={"E001-310"="1404.67"}},
+  {filas=["b5"], paga={"E001-308"="389.40"}},
+  {filas=["b6"], paga={"E001-309"="1110.14"}},
+  {filas=["b7"], paga={}, que_es="ajeno"},
+  {filas=["b8"], paga={"E001-314"="377.60"}},
+  {filas=["b9"], paga={"E001-315"="1529.00"}},
+  {filas=["b10"], paga={"E001-313"="1699.20", "E001-318"="1699.20"}},
+  {filas=["b11"], paga={}, que_es="repetido"},
+  {filas=["b12"], paga={"E001-316"="860.80", "E001-321"="860.80"}},
+  {filas=["b13"], paga={"E001-312"="4078.00", "E001-322"="2209.00"}},
+  {filas=["b14"], paga={"E001-319"="2478.00"}},
+  {filas=["b16"], paga={}, que_es="ajeno", ambiguo=true},
+  {filas=["b17"], paga={"E001-324"="4871.00"}},
+]

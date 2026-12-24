@@ -1,0 +1,32 @@
+titulo = "En plena campaña escolar, los clientes de una distribuidora de útiles escriben el número de factura como pueden"
+corte = 2026-02-28
+
+factura = [
+  {numero="F001-118", cliente="Colegio Andino Bilingüe San Marcelo S.A.C.", doc="20999417234", emision=2026-02-03, vence=2026-02-18, total="861.40"},
+  {numero="F001-181", cliente="Librería Bazar Arcoíris Feliz E.I.R.L.", doc="20992854607", emision=2026-02-12, vence=2026-02-27, total="607.70"},
+  {numero="F001-187", cliente="Huarcaya Tello Édson", doc="10994081527", emision=2026-02-16, vence=2026-02-16, total="351.64"},
+  {numero="F001-190", cliente="Librería Bazar Arcoíris Feliz E.I.R.L.", doc="20992854607", emision=2026-02-19, vence=2026-03-06, total="1231.92"},
+]
+
+banco = [
+  {id="b1", fecha=2026-02-13, hora=17:52:10, texto="Pago YAPE de 19339", importe="607.70"},
+  {id="b2", fecha=2026-02-17, hora=12:26:40, texto="EFECTIVO00000000000187", importe="351.60"},
+  {id="b3", fecha=2026-02-20, hora=09:31:15, texto="EFECTIVO FACT F001-190", importe="1231.90"},
+  {id="b4", fecha=2026-02-24, hora=20:14:39, texto="Pago YAPE de 19410", importe="861.40"},
+]
+
+yape = [
+  {id="y1", fecha=2026-02-13, hora=17:52:09, origen="Elsa Cam*", mensaje="factura 118", importe="607.70"},
+  {id="y2", fecha=2026-02-24, hora=20:14:38, origen="Ramiro Sol*", mensaje="pago f001 00118", importe="861.40"},
+]
+
+conocido = [
+  {texto="Elsa Cam*", doc="20992854607"},
+]
+
+pago = [
+  {filas=["b1", "y1"], paga={"F001-181"="607.70"}},
+  {filas=["b2"], paga={"F001-187"="351.60"}},
+  {filas=["b3"], paga={"F001-190"="1231.90"}},
+  {filas=["b4", "y2"], paga={"F001-118"="861.40"}},
+]

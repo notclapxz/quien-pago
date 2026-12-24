@@ -1,0 +1,56 @@
+titulo = "Diciembre de una empresa de software que cobra a unos en dólares y a otros en soles"
+corte = 2026-12-31
+
+factura = [
+  {numero="F001-926", cliente="Agencia Aduanera Faro Sur S.A.C.", doc="20994389155", emision=2026-10-20, vence=2026-11-19, total="236.00", moneda="USD", detraccion=12},
+  {numero="F001-930", cliente="Clínica Santa Odilia del Norte S.A.C.", doc="20996840594", emision=2026-11-02, vence=2026-12-02, total="354.00", moneda="USD", detraccion=12},
+  {numero="F001-931", cliente="Corporación Educativa Sapiens S.A.C.", doc="20991278369", emision=2026-11-02, vence=2026-12-02, total="1180.00", moneda="USD", detraccion=12},
+  {numero="F001-934", cliente="Estación de Servicios El Arenal S.A.C.", doc="20998136976", emision=2026-11-10, vence=2026-12-10, total="1770.00", detraccion=12},
+  {numero="F001-940", cliente="Clínica Santa Odilia del Norte S.A.C.", doc="20996840594", emision=2026-12-01, vence=2026-12-31, total="354.00", moneda="USD", detraccion=12},
+  {numero="F001-941", cliente="Corporación Educativa Sapiens S.A.C.", doc="20991278369", emision=2026-12-01, vence=2026-12-31, total="1180.00", moneda="USD", detraccion=12},
+  {numero="F001-942", cliente="Distribuidora Ferretera Ollanta S.R.L.", doc="20999504721", emision=2026-12-01, vence=2026-12-16, total="885.00", detraccion=12},
+  {numero="F001-943", cliente="Agencia Aduanera Faro Sur S.A.C.", doc="20994389155", emision=2026-12-02, vence=2026-12-17, total="590.00", moneda="USD", detraccion=12},
+  {numero="F001-944", cliente="Restaurante Olla de Barro E.I.R.L.", doc="20992763014", emision=2026-12-02, vence=2026-12-09, total="295.00"},
+  {numero="F001-945", cliente="Panificadora Espiga Serrana S.A.C.", doc="20995491285", emision=2026-12-03, vence=2026-12-10, total="413.00"},
+  {numero="F001-946", cliente="Librería Papel y Tinta Azul E.I.R.L.", doc="20997053161", emision=2026-12-04, vence=2026-12-11, total="330.40"},
+  {numero="F001-947", cliente="Cooperativa de Ahorro Río Blanco Ltda.", doc="20993627401", emision=2026-12-07, vence=2027-01-06, total="2360.00", moneda="USD", detraccion=12},
+  {numero="F001-948", cliente="Restaurante Olla de Barro E.I.R.L.", doc="20992763014", emision=2026-12-14, vence=2026-12-21, total="177.00"},
+  {numero="F001-950", cliente="Estación de Servicios El Arenal S.A.C.", doc="20998136976", emision=2026-12-15, vence=2027-01-14, total="1770.00", detraccion=12},
+]
+
+banco = [
+  {id="b1", fecha=2026-12-01, hora=10:11:38, texto="DE CLINICA SANTA ODILI", importe="311.52", moneda="USD"},
+  {id="b2", fecha=2026-12-02, hora=11:02:14, texto="DE CORP EDUCATIVA SAPI", importe="1038.40", moneda="USD"},
+  {id="b3", fecha=2026-12-04, hora=09:33:52, texto="TRANSF.BCO.BBVA", importe="295.00"},
+  {id="b4", fecha=2026-12-07, hora=16:27:09, texto="EFECTIVO00020998136976", importe="1558.00"},
+  {id="b5", fecha=2026-12-10, hora=12:31:46, texto="TRANSF.BCO.INTERBANK", importe="413.00"},
+  {id="b6", fecha=2026-12-11, hora=15:08:25, texto="EFECTIVO00020999504721", importe="778.80"},
+  {id="b7", fecha=2026-12-14, hora=17:22:48, texto="EFECTIVO   TANIA CUBAS", importe="330.40"},
+  {id="b8", fecha=2026-12-15, hora=10:46:33, texto="DE AGENCIA ADUANERA FA", importe="1805.78"},
+  {id="b9", fecha=2026-12-17, hora=11:55:07, texto="DE COOPERATIVA DE AHOR", importe="2076.88", moneda="USD"},
+  {id="b10", fecha=2026-12-18, hora=17:12:40, texto="EFECTIVO OLLA DE BARRO", importe="177.00"},
+  {id="b11", fecha=2026-12-18, hora=18:30:00, texto="PLANILLA HABERES", importe="-14600.00"},
+  {id="b12", fecha=2026-12-21, hora=09:24:18, texto="DE CLINICA SANTA ODILI", importe="311.52", moneda="USD"},
+  {id="b13", fecha=2026-12-23, hora=10:05:56, texto="DE ESTACION DE SERVICI", importe="1558.00"},
+  {id="b14", fecha=2026-12-28, hora=10:50:31, texto="DE CORP EDUCATIVA SAPI", importe="1180.00", moneda="USD"},
+  {id="b15", fecha=2026-12-29, hora=12:12:02, texto="DE NUBE HOSTING AUSTRA", importe="96.00", moneda="USD"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F001-930"="311.52"}},
+  {filas=["b2"], paga={"F001-931"="1038.40"}},
+  {filas=["b3"], paga={"F001-944"="295.00"}},
+  {filas=["b4"], paga={"F001-934"="1558.00"}},
+  {filas=["b5"], paga={"F001-945"="413.00"}},
+  {filas=["b6"], paga={"F001-942"="778.80"}},
+  {filas=["b7"], paga={"F001-946"="330.40"}},
+  {filas=["b8"], paga={"F001-943"="1805.78"}},
+  {filas=["b9"], paga={"F001-947"="2076.88"}},
+  {filas=["b10"], paga={"F001-948"="177.00"}},
+  {filas=["b12"], paga={"F001-940"="311.52"}},
+  {filas=["b13"], paga={"F001-950"="1558.00"}},
+  {filas=["b14"], paga={"F001-941"="1180.00"}},
+  {filas=["b15"], paga={}, que_es="ajeno"},
+]

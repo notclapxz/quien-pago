@@ -1,0 +1,24 @@
+titulo = "Un mismo señor paga por Yape lo que deben sus dos empresas"
+corte = 2026-08-31
+
+factura = [
+  {numero="F001-512", cliente="Ferretería Monzón Hermanos E.I.R.L.", doc="20994902764", emision=2026-08-05, vence=2026-08-20, total="472.00"},
+  {numero="F001-514", cliente="Distribuidora Monte Azulino S.A.C.", doc="20992579186", emision=2026-08-06, vence=2026-08-21, total="1239.00"},
+  {numero="F001-515", cliente="Transportes Monzón Cárdenas S.A.C.", doc="20998360415", emision=2026-08-07, vence=2026-08-22, total="767.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-08-12, hora=19:08:34, texto="Pago YAPE de 19274", importe="1239.00"},
+  {id="b2", fecha=2026-08-19, hora=12:30:47, texto="TRANSF.BCO.BBVA", importe="1239.00"},
+  {id="b3", fecha=2026-08-24, hora=10:15:20, texto="DE FERRETERIA MONZON H", importe="472.00"},
+]
+
+yape = [
+  {id="y1", fecha=2026-08-12, hora=19:08:33, origen="Raul Mon*", mensaje="facturas 512 y 515", importe="1239.00"},
+]
+
+pago = [
+  {filas=["b1", "y1"], paga={"F001-512"="472.00", "F001-515"="767.00"}},
+  {filas=["b2"], paga={"F001-514"="1239.00"}},
+  {filas=["b3"], paga={}, que_es="repetido"},
+]

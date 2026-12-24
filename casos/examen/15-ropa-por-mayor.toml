@@ -1,0 +1,64 @@
+titulo = "Diciembre de un taller de ropa que vende por mayor a tiendas de provincias"
+corte = 2026-12-31
+
+factura = [
+  {numero="F001-9012", cliente="Ccama Quenta Hermelinda", doc="10993860124", emision=2026-11-26, vence=2026-12-03, total="1935.20"},
+  {numero="F001-9015", cliente="Boutique Estilo Norte E.I.R.L.", doc="20997205939", emision=2026-11-28, vence=2026-12-05, total="3386.60"},
+  {numero="F001-9018", cliente="Saavedra Ruiz Delicia", doc="10996148753", emision=2026-12-01, vence=2026-12-08, total="1126.90"},
+  {numero="B001-4407", cliente="Huayhua Oré Lidia", doc="99142390", emision=2026-12-02, vence=2026-12-02, total="468.00"},
+  {numero="F001-9021", cliente="Confecciones y Novedades Kantu S.A.C.", doc="20994586126", emision=2026-12-03, vence=2026-12-18, total="5085.80"},
+  {numero="F001-9023", cliente="Tapullima Shupingahua Jairo", doc="10998702410", emision=2026-12-04, vence=2026-12-11, total="849.60"},
+  {numero="F001-9026", cliente="Importaciones Moda Reina S.A.C.", doc="20991369747", emision=2026-12-07, vence=2026-12-14, total="4130.00"},
+  {numero="F001-9029", cliente="Ccama Quenta Hermelinda", doc="10993860124", emision=2026-12-10, vence=2026-12-17, total="2401.30"},
+  {numero="F001-9031", cliente="Ñaupari Rojas Flor", doc="10995296835", emision=2026-12-11, vence=2026-12-18, total="1401.84"},
+  {numero="F001-9034", cliente="Bazar Las Tres Marías S.R.L.", doc="20998054279", emision=2026-12-12, vence=2026-12-19, total="755.20"},
+  {numero="F001-9036", cliente="Saavedra Ruiz Delicia", doc="10996148753", emision=2026-12-14, vence=2026-12-21, total="1126.90"},
+  {numero="B001-4431", cliente="Huayhua Oré Lidia", doc="99142390", emision=2026-12-15, vence=2026-12-15, total="390.00"},
+  {numero="F001-9040", cliente="Boutique Estilo Norte E.I.R.L.", doc="20997205939", emision=2026-12-17, vence=2026-12-24, total="2277.40"},
+  {numero="F001-9043", cliente="Tapullima Shupingahua Jairo", doc="10998702410", emision=2026-12-19, vence=2026-12-26, total="595.90"},
+  {numero="F001-9046", cliente="Bazar Las Tres Marías S.R.L.", doc="20998054279", emision=2026-12-21, vence=2026-12-28, total="1038.40"},
+  {numero="F001-9047", cliente="Confecciones y Novedades Kantu S.A.C.", doc="20994586126", emision=2026-12-22, vence=2027-01-06, total="1486.80"},
+]
+
+banco = [
+  {id="b1", fecha=2026-12-02, hora=17:50:14, texto="Pago YAPE de 19132", importe="468.00"},
+  {id="b2", fecha=2026-12-03, hora=10:22:39, texto="EFECTIVO00010993860124", importe="1935.20"},
+  {id="b3", fecha=2026-12-04, hora=12:40:05, texto="EFECTIVO SEGUNDO RUGEL", importe="3386.60"},
+  {id="b4", fecha=2026-12-05, hora=13:10:28, texto="TRAN.CTAS.TERC.BM", importe="-3200.00"},
+  {id="b5", fecha=2026-12-07, hora=09:15:46, texto="EFECTIVODELICIA SAAVED", importe="1126.90"},
+  {id="b6", fecha=2026-12-10, hora=15:31:22, texto="EFECTIVOJAIRO TAPULLIM", importe="849.60"},
+  {id="b7", fecha=2026-12-11, hora=11:05:17, texto="DE IMPORTACIONES MODA", importe="4130.00"},
+  {id="b8", fecha=2026-12-11, hora=18:20:03, texto="EXTORNO TRANSFERENCIA", importe="-4130.00"},
+  {id="b9", fecha=2026-12-14, hora=10:48:51, texto="DE IMPORTACIONES MODA", importe="4130.00"},
+  {id="b10", fecha=2026-12-16, hora=13:27:30, texto="EFECTIVO00010995296835", importe="1401.80"},
+  {id="b11", fecha=2026-12-17, hora=16:44:08, texto="EFECTIVO  FREDY HANCCO", importe="5085.80"},
+  {id="b12", fecha=2026-12-18, hora=09:09:55, texto="EFECTIVOROBERTO QUENTA", importe="2401.30"},
+  {id="b13", fecha=2026-12-19, hora=19:20:13, texto="ABON PLIN-ELIAS MENDIZ", importe="755.20"},
+  {id="b14", fecha=2026-12-21, hora=12:12:42, texto="EFECTIVO00010996148753", importe="1126.90"},
+  {id="b15", fecha=2026-12-22, hora=17:33:26, texto="TRANSF.BCO.INTERBANK", importe="2277.40"},
+  {id="b16", fecha=2026-12-23, hora=11:00:00, texto="PROV TLC", importe="-9640.80"},
+  {id="b17", fecha=2026-12-28, hora=11:41:19, texto="EFECTIVO00000099668013", importe="500.00"},
+  {id="b18", fecha=2026-12-29, hora=10:00:37, texto="EFECTIVO VENTAS TIENDA", importe="6780.00"},
+  {id="b19", fecha=2026-12-30, hora=14:14:04, texto="EFECTIVO00010998702410", importe="595.90"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"B001-4407"="468.00"}},
+  {filas=["b2"], paga={"F001-9012"="1935.20"}},
+  {filas=["b3"], paga={"F001-9015"="3386.60"}},
+  {filas=["b5"], paga={"F001-9018"="1126.90"}},
+  {filas=["b6"], paga={"F001-9023"="849.60"}},
+  {filas=["b7", "b8"], paga={}, que_es="devuelto"},
+  {filas=["b9"], paga={"F001-9026"="4130.00"}},
+  {filas=["b10"], paga={"F001-9031"="1401.80"}},
+  {filas=["b11"], paga={"F001-9021"="5085.80"}},
+  {filas=["b12"], paga={"F001-9029"="2401.30"}},
+  {filas=["b13"], paga={"F001-9034"="755.20"}},
+  {filas=["b14"], paga={"F001-9036"="1126.90"}},
+  {filas=["b15"], paga={"F001-9040"="2277.40"}},
+  {filas=["b17"], paga={"F001-9046"="500.00"}, ambiguo=true},
+  {filas=["b18"], paga={}, que_es="ajeno"},
+  {filas=["b19"], paga={"F001-9043"="595.90"}},
+]

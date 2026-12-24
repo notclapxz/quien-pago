@@ -1,0 +1,26 @@
+titulo = "Una tienda de telas tiene dos clientes que el banco escribe igual"
+corte = 2026-09-30
+
+factura = [
+  {numero="F001-640", cliente="Inversiones Santa Marcela del Norte S.A.C.", doc="20996471823", emision=2026-09-01, vence=2026-10-01, total="1888.00"},
+  {numero="F001-641", cliente="Inversiones Santa Marcela Textil E.I.R.L.", doc="20992395076", emision=2026-09-02, vence=2026-10-02, total="1888.00"},
+  {numero="F001-643", cliente="Inversiones Santa Marcela del Norte S.A.C.", doc="20996471823", emision=2026-09-07, vence=2026-10-07, total="925.12"},
+  {numero="F001-646", cliente="Inversiones Santa Marcela Textil E.I.R.L.", doc="20992395076", emision=2026-09-10, vence=2026-10-10, total="2301.00"},
+  {numero="F001-648", cliente="Creaciones Yuriko S.A.C.", doc="20999183649", emision=2026-09-11, vence=2026-09-26, total="1321.60"},
+]
+
+banco = [
+  {id="b1", fecha=2026-09-08, hora=10:22:41, texto="DE INVERSIONES SANTA M", importe="925.12"},
+  {id="b2", fecha=2026-09-15, hora=11:47:05, texto="DE INVERSIONES SANTA M", importe="1888.00"},
+  {id="b3", fecha=2026-09-17, hora=16:31:52, texto="DE INVERSIONES SANTA M", importe="2301.00"},
+  {id="b4", fecha=2026-09-25, hora=09:14:18, texto="EFECTIVO00020999183649", importe="1321.60"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F001-643"="925.12"}},
+  {filas=["b2"], paga={"F001-641"="1888.00"}, ambiguo=true},
+  {filas=["b3"], paga={"F001-646"="2301.00"}},
+  {filas=["b4"], paga={"F001-648"="1321.60"}},
+]

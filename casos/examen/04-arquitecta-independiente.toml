@@ -1,0 +1,51 @@
+titulo = "Junio de una arquitecta que trabaja sola y cobra con recibos por honorarios"
+corte = 2026-06-30
+
+factura = [
+  {numero="E001-209", cliente="Restobar La Candelaria S.R.L.", doc="20997126402", emision=2026-04-15, vence=2026-05-15, total="1200.00"},
+  {numero="E001-212", cliente="Hilda Tudela Ponce", doc="99253870", emision=2026-05-08, vence=2026-06-07, total="1100.00"},
+  {numero="E001-214", cliente="Constructora Muro Firme S.A.C.", doc="20994580937", emision=2026-05-12, vence=2026-06-11, total="4500.00", retencion=8},
+  {numero="E001-215", cliente="Paredes Ubillús Arquitectos S.A.C.", doc="20992368155", emision=2026-05-20, vence=2026-06-19, total="2200.00", retencion=8},
+  {numero="E001-216", cliente="Lourdes Basurto Aliaga", doc="99371504", emision=2026-05-25, vence=2026-06-09, total="1800.00"},
+  {numero="E001-217", cliente="Inmobiliaria Patio Central S.A.C.", doc="20999074621", emision=2026-06-01, vence=2026-06-30, total="6800.00", retencion=8, cuotas=[{vence=2026-06-15, importe="3128.00"}, {vence=2026-06-30, importe="3128.00"}]},
+  {numero="E001-218", cliente="Asociación de Propietarios Las Retamas", doc="20995841370", emision=2026-06-03, vence=2026-06-18, total="1500.00"},
+  {numero="E001-219", cliente="Constructora Muro Firme S.A.C.", doc="20994580937", emision=2026-06-08, vence=2026-07-08, total="2750.00", retencion=8},
+  {numero="E001-220", cliente="Gonzalo Arbulú Pinillos", doc="99648290", emision=2026-06-10, vence=2026-06-25, total="950.00"},
+  {numero="E001-221", cliente="Viviendas Sumaq Llaqta S.A.C.", doc="20991209587", emision=2026-06-15, vence=2026-07-15, total="3300.00", retencion=8},
+  {numero="E001-222", cliente="Paredes Ubillús Arquitectos S.A.C.", doc="20992368155", emision=2026-06-22, vence=2026-07-22, total="2200.00", retencion=8},
+  {numero="E001-223", cliente="Hostal Mirador del Valle E.I.R.L.", doc="20993497264", emision=2026-06-24, vence=2026-07-09, total="1650.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-06-03, hora=09:02:11, texto="TRANSF.BCO.INTERBA", importe="4140.00"},
+  {id="b2", fecha=2026-06-04, hora=12:02:40, texto="DEPOSITO AG 981077", importe="1100.00"},
+  {id="b3", fecha=2026-06-05, hora=20:16:45, texto="Yape Lourdes Bas", importe="900.00"},
+  {id="b4", fecha=2026-06-08, hora=13:11:52, texto="PAGO TARJETA", importe="-640.20"},
+  {id="b5", fecha=2026-06-09, hora=21:03:30, texto="Yape Lourdes Bas", importe="900.00"},
+  {id="b6", fecha=2026-06-12, hora=12:31:08, texto="TRANSF.BCO.BBVA", importe="2024.00"},
+  {id="b7", fecha=2026-06-15, hora=10:40:52, texto="DE INMOBILIARIA PA", importe="3128.00"},
+  {id="b8", fecha=2026-06-17, hora=11:25:19, texto="DEPOSITO AG 980412", importe="1500.00"},
+  {id="b9", fecha=2026-06-19, hora=08:00:00, texto="DEVOLUCION SUNAT", importe="1214.00"},
+  {id="b10", fecha=2026-06-22, hora=19:48:36, texto="Yape Gonzalo Arb", importe="950.00"},
+  {id="b11", fecha=2026-06-24, hora=15:14:27, texto="DE VIVIENDAS SUMAQ", importe="3300.00"},
+  {id="b12", fecha=2026-06-26, hora=16:00:03, texto="DE HOSTAL MIRADOR", importe="1518.00"},
+  {id="b13", fecha=2026-06-29, hora=19:30:05, texto="RETIRO CAJERO", importe="-500.00"},
+  {id="b14", fecha=2026-06-30, hora=11:09:44, texto="DE INMOBILIARIA PA", importe="3128.00"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"E001-214"="4140.00"}},
+  {filas=["b2"], paga={"E001-212"="1100.00"}},
+  {filas=["b3"], paga={"E001-216"="900.00"}},
+  {filas=["b5"], paga={"E001-216"="900.00"}},
+  {filas=["b6"], paga={"E001-215"="2024.00"}},
+  {filas=["b7"], paga={"E001-217"="3128.00"}},
+  {filas=["b8"], paga={"E001-218"="1500.00"}},
+  {filas=["b9"], paga={}, que_es="ajeno"},
+  {filas=["b10"], paga={"E001-220"="950.00"}},
+  {filas=["b11"], paga={"E001-221"="3300.00"}},
+  {filas=["b12"], paga={"E001-223"="1518.00"}},
+  {filas=["b14"], paga={"E001-217"="3128.00"}},
+]

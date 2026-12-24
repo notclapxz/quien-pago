@@ -60,7 +60,7 @@ nombre, paga ese cliente.
 
 | Campo | Qué es |
 |---|---|
-| `filas` | en qué filas del banco o del Yape se ve |
+| `filas` | en qué filas del banco o del Yape se ve. Si el banco lo echó atrás, también la fila de salida |
 | `paga` | cuánto de ese pago, en su moneda, fue a cada factura. Vacío si no paga ninguna |
 | `que_es` | solo si no paga ninguna: `"repetido"`, `"ajeno"` (dinero que no es de una factura) o `"devuelto"` (el banco lo echó atrás) |
 | `ambiguo` | `true` si con estos archivos caben dos lecturas igual de buenas y habría que preguntar |

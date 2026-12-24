@@ -1,0 +1,83 @@
+titulo = "Setiembre de un gimnasio de barrio donde casi todos pagan la misma mensualidad por Yape"
+corte = 2026-09-30
+
+factura = [
+  {numero="B001-2301", cliente="Karina Meza Tolentino", doc="99120871", emision=2026-09-01, vence=2026-09-04, total="120.00"},
+  {numero="B001-2302", cliente="Percy Olórtegui Blas", doc="99403265", emision=2026-09-01, vence=2026-09-04, total="120.00"},
+  {numero="B001-2303", cliente="Valeria Ibáñez Lescano", doc="99758810", emision=2026-09-01, vence=2026-09-04, total="300.00"},
+  {numero="B001-2304", cliente="Diego Alonso Farfán Ruiz", doc="99266034", emision=2026-09-02, vence=2026-09-05, total="120.00"},
+  {numero="B001-2305", cliente="Jhon Erick Palomino Sosa", doc="99881402", emision=2026-09-02, vence=2026-09-05, total="85.00"},
+  {numero="B001-2306", cliente="Renzo Gamarra Tuesta", doc="99037759", emision=2026-09-03, vence=2026-09-06, total="120.00"},
+  {numero="B001-2307", cliente="Milagros Chumpitaz Vera", doc="99614428", emision=2026-09-05, vence=2026-09-08, total="120.00"},
+  {numero="B001-2308", cliente="Bruno Casafranca León", doc="99342196", emision=2026-09-07, vence=2026-09-10, total="240.00"},
+  {numero="B001-2309", cliente="Andrea Sifuentes Mori", doc="99907513", emision=2026-09-08, vence=2026-09-11, total="85.00"},
+  {numero="B001-2310", cliente="Lucía Fernanda Arroyo Paz", doc="99155680", emision=2026-09-10, vence=2026-09-13, total="120.00"},
+  {numero="B001-2311", cliente="Stephanie Loo Cárdenas", doc="99470327", emision=2026-09-12, vence=2026-09-15, total="300.00"},
+  {numero="B001-2312", cliente="Gladys Ñahui Toribio", doc="99683941", emision=2026-09-14, vence=2026-09-17, total="120.00"},
+  {numero="B001-2313", cliente="Joel Antón Purizaca", doc="99218806", emision=2026-09-15, vence=2026-09-18, total="120.00"},
+  {numero="B001-2314", cliente="Marco Antonio Dueñas Ríos", doc="99536172", emision=2026-09-17, vence=2026-09-20, total="120.00"},
+  {numero="B001-2315", cliente="Fiorella Huatuco Inga", doc="99094635", emision=2026-09-21, vence=2026-09-24, total="85.00"},
+  {numero="B001-2316", cliente="Omar Zevallos Quin", doc="99827450", emision=2026-09-22, vence=2026-09-25, total="120.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-09-01, hora=06:52:15, texto="Pago YAPE de 19104", importe="120.00"},
+  {id="b2", fecha=2026-09-01, hora=19:40:34, texto="Pago YAPE de 19192", importe="120.00"},
+  {id="b3", fecha=2026-09-02, hora=07:05:49, texto="Pago YAPE de 19350", importe="300.00"},
+  {id="b4", fecha=2026-09-02, hora=20:11:11, texto="Pago YAPE de 19411", importe="120.00"},
+  {id="b5", fecha=2026-09-03, hora=06:48:58, texto="Pago YAPE de 21530", importe="85.00"},
+  {id="b6", fecha=2026-09-03, hora=18:30:22, texto="Pago YAPE de 19127", importe="120.00"},
+  {id="b7", fecha=2026-09-03, hora=18:31:00, texto="Pago YAPE de 19127", importe="120.00"},
+  {id="b8", fecha=2026-09-04, hora=11:20:40, texto="TRAN.CTAS.TERC.BM", importe="-1800.00"},
+  {id="b9", fecha=2026-09-07, hora=08:15:31, texto="Pago YAPE de 19385", importe="120.00"},
+  {id="b10", fecha=2026-09-08, hora=12:01:17, texto="EFECTIVO00000099342196", importe="240.00"},
+  {id="b11", fecha=2026-09-09, hora=21:14:41, texto="Pago YAPE de 19402", importe="85.00"},
+  {id="b12", fecha=2026-09-12, hora=10:20:06, texto="Pago YAPE de 28514", importe="150.00"},
+  {id="b13", fecha=2026-09-14, hora=07:33:53, texto="Pago YAPE de 19163", importe="120.00"},
+  {id="b14", fecha=2026-09-17, hora=19:05:27, texto="Pago YAPE de 19178", importe="19.00"},
+  {id="b15", fecha=2026-09-18, hora=13:22:41, texto="ABON Transf Plin", importe="120.00"},
+  {id="b16", fecha=2026-09-22, hora=20:45:14, texto="Pago YAPE de 28514", importe="150.00"},
+  {id="b17", fecha=2026-09-28, hora=07:10:37, texto="Pago YAPE de 19336", importe="85.00"},
+  {id="b18", fecha=2026-09-30, hora=09:00:00, texto="MANT. CUENTA SET26", importe="-15.00"},
+]
+
+yape = [
+  {id="y1", fecha=2026-09-01, hora=06:52:14, origen="Karina Mez*", mensaje="mensualidad setiembre", importe="120.00"},
+  {id="y2", fecha=2026-09-01, hora=19:40:33, origen="Percy Olo*", mensaje="", importe="120.00"},
+  {id="y3", fecha=2026-09-02, hora=07:05:48, origen="Valeria Iba*", mensaje="trimestre", importe="300.00"},
+  {id="y4", fecha=2026-09-02, hora=20:11:09, origen="Carmen Rui*", mensaje="gym de mi hijo Diego", importe="120.00"},
+  {id="y5", fecha=2026-09-03, hora=06:48:57, origen="Jhon Pal*", mensaje="", importe="85.00"},
+  {id="y6", fecha=2026-09-03, hora=18:30:21, origen="Renzo Gam*", mensaje="mes", importe="120.00"},
+  {id="y7", fecha=2026-09-03, hora=18:30:59, origen="Renzo Gam*", mensaje="mes", importe="120.00"},
+  {id="y8", fecha=2026-09-07, hora=08:15:30, origen="Yesenia Tor*", mensaje="", importe="120.00"},
+  {id="y9", fecha=2026-09-09, hora=21:14:40, origen="Luis Sif*", mensaje="Andrea setiembre", importe="85.00"},
+  {id="y10", fecha=2026-09-12, hora=10:20:05, origen="Stephanie Loo*", mensaje="1era parte del trimestre", importe="150.00"},
+  {id="y11", fecha=2026-09-14, hora=07:33:52, origen="Gladys Ñah*", mensaje="", importe="120.00"},
+  {id="y12", fecha=2026-09-17, hora=19:05:26, origen="Hugo Ram*", mensaje="2 aguas y 1 barra de cereal", importe="19.00"},
+  {id="y13", fecha=2026-09-22, hora=20:45:13, origen="Stephanie Loo*", mensaje="2da parte", importe="150.00"},
+  {id="y14", fecha=2026-09-28, hora=07:10:36, origen="Fiorella Hua*", mensaje="", importe="85.00"},
+]
+
+conocido = [
+  {texto="Yesenia Tor*", doc="99614428"},
+  {texto="Rocio Tol*", doc="99120871"},
+]
+
+pago = [
+  {filas=["b1", "y1"], paga={"B001-2301"="120.00"}},
+  {filas=["b2", "y2"], paga={"B001-2302"="120.00"}},
+  {filas=["b3", "y3"], paga={"B001-2303"="300.00"}},
+  {filas=["b4", "y4"], paga={"B001-2304"="120.00"}},
+  {filas=["b5", "y5"], paga={"B001-2305"="85.00"}},
+  {filas=["b6", "y6"], paga={"B001-2306"="120.00"}},
+  {filas=["b7", "y7"], paga={}, que_es="repetido"},
+  {filas=["b9", "y8"], paga={"B001-2307"="120.00"}},
+  {filas=["b10"], paga={"B001-2308"="240.00"}},
+  {filas=["b11", "y9"], paga={"B001-2309"="85.00"}},
+  {filas=["b12", "y10"], paga={"B001-2311"="150.00"}},
+  {filas=["b13", "y11"], paga={"B001-2312"="120.00"}},
+  {filas=["b14", "y12"], paga={}, que_es="ajeno"},
+  {filas=["b15"], paga={"B001-2313"="120.00"}, ambiguo=true},
+  {filas=["b16", "y13"], paga={"B001-2311"="150.00"}},
+  {filas=["b17", "y14"], paga={"B001-2315"="85.00"}},
+]

@@ -1,0 +1,67 @@
+titulo = "Marzo de una academia de inglés que cobra cursos enteros y también en cuotas"
+corte = 2026-03-31
+
+factura = [
+  {numero="B001-1489", cliente="Luis Ángel Roca Medrano", doc="99501837", emision=2026-02-10, vence=2026-02-10, total="320.00"},
+  {numero="B001-1501", cliente="Alexis Cárdenas Tupia", doc="99283460", emision=2026-03-02, vence=2026-06-05, total="1180.00", cuotas=[{vence=2026-03-05, importe="295.00"}, {vence=2026-04-06, importe="295.00"}, {vence=2026-05-05, importe="295.00"}, {vence=2026-06-05, importe="295.00"}]},
+  {numero="B001-1502", cliente="Maricielo Ostos Beltrán", doc="99764195", emision=2026-03-02, vence=2026-06-05, total="1180.00", cuotas=[{vence=2026-03-05, importe="295.00"}, {vence=2026-04-06, importe="295.00"}, {vence=2026-05-05, importe="295.00"}, {vence=2026-06-05, importe="295.00"}]},
+  {numero="B001-1503", cliente="Jimena Oyola Sandoval", doc="99046528", emision=2026-03-03, vence=2026-03-03, total="320.00"},
+  {numero="B001-1504", cliente="Víctor Hugo Lazarte Pinto", doc="99619073", emision=2026-03-04, vence=2026-03-09, total="320.00"},
+  {numero="B001-1505", cliente="Abigail Cconislla Romaní", doc="99337214", emision=2026-03-05, vence=2026-06-05, total="1180.00", cuotas=[{vence=2026-03-05, importe="295.00"}, {vence=2026-04-06, importe="295.00"}, {vence=2026-05-05, importe="295.00"}, {vence=2026-06-05, importe="295.00"}]},
+  {numero="B001-1506", cliente="Nicolás Frisancho Wari", doc="99892506", emision=2026-03-06, vence=2026-03-06, total="560.00"},
+  {numero="B001-1507", cliente="Daniela Zúñiga Pachas", doc="99170349", emision=2026-03-09, vence=2026-03-09, total="320.00"},
+  {numero="B001-1508", cliente="Kevin Aylas Contreras", doc="99455781", emision=2026-03-10, vence=2026-03-10, total="320.00"},
+  {numero="F001-61", cliente="Hotel Boutique Casa Qolle S.A.C.", doc="20995931742", emision=2026-03-10, vence=2026-03-25, total="2832.00", detraccion=12},
+  {numero="B001-1509", cliente="Rosario Inope Valencia", doc="99708632", emision=2026-03-12, vence=2026-03-12, total="560.00"},
+  {numero="B001-1510", cliente="Brenda Huamancayo Ito", doc="99574016", emision=2026-03-13, vence=2026-03-13, total="480.00"},
+  {numero="F001-62", cliente="Agencia de Viajes Ruta Mágica E.I.R.L.", doc="20998120636", emision=2026-03-16, vence=2026-03-31, total="2065.00", detraccion=12},
+  {numero="B001-1512", cliente="Gustavo Adolfo Melgarejo Tito", doc="99231908", emision=2026-03-18, vence=2026-03-20, total="690.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-03-02, hora=11:15:21, texto="Pago YAPE de 19366", importe="295.00"},
+  {id="b2", fecha=2026-03-03, hora=12:30:42, texto="Pago YAPE de 19174", importe="295.00"},
+  {id="b3", fecha=2026-03-03, hora=19:08:16, texto="Pago YAPE de 19208", importe="320.00"},
+  {id="b4", fecha=2026-03-05, hora=10:02:33, texto="EFECTIVO00000099337214", importe="590.00"},
+  {id="b5", fecha=2026-03-06, hora=17:26:50, texto="ABON PLIN-NICOLAS FRIS", importe="560.00"},
+  {id="b6", fecha=2026-03-09, hora=20:45:03, texto="Pago YAPE de 28503", importe="320.00"},
+  {id="b7", fecha=2026-03-10, hora=09:31:44, texto="ABON Transf Plin", importe="320.00"},
+  {id="b8", fecha=2026-03-11, hora=15:20:00, texto="TRANFERENCIA CCE", importe="-2100.00"},
+  {id="b9", fecha=2026-03-13, hora=16:20:09, texto="DE FUNDACION SEMILLAS", importe="560.00"},
+  {id="b10", fecha=2026-03-14, hora=10:20:47, texto="EFECTIVO00000099574016", importe="480.00"},
+  {id="b11", fecha=2026-03-17, hora=11:11:38, texto="DE HOTEL BOUTIQUE CASA", importe="2492.00"},
+  {id="b12", fecha=2026-03-20, hora=16:20:12, texto="DE FUNDACION SEMILLAS", importe="690.00"},
+  {id="b13", fecha=2026-03-20, hora=18:03:28, texto="Pago YAPE de 19174", importe="295.00"},
+  {id="b14", fecha=2026-03-23, hora=10:50:14, texto="Pago YAPE de 19423", importe="295.00"},
+  {id="b15", fecha=2026-03-27, hora=15:40:55, texto="EFECTIVO00000099803641", importe="2065.00"},
+  {id="b16", fecha=2026-03-30, hora=12:00:32, texto="Pago YAPE de 19150", importe="180.00"},
+  {id="b17", fecha=2026-03-31, hora=09:00:00, texto="MANT. CUENTA MAR26", importe="-15.00"},
+]
+
+yape = [
+  {id="y1", fecha=2026-03-02, hora=11:15:20, origen="Alexis Car*", mensaje="1ra cuota", importe="295.00"},
+  {id="y2", fecha=2026-03-03, hora=12:30:41, origen="Maricielo Ost*", mensaje="matricula ingles", importe="295.00"},
+  {id="y3", fecha=2026-03-03, hora=19:08:15, origen="Jimena Oyo*", mensaje="", importe="320.00"},
+  {id="y4", fecha=2026-03-09, hora=20:45:02, origen="Victor Laz*", mensaje="", importe="320.00"},
+  {id="y5", fecha=2026-03-20, hora=18:03:27, origen="Maricielo Ost*", mensaje="2da cuota", importe="295.00"},
+  {id="y6", fecha=2026-03-23, hora=10:50:12, origen="Elena Tup*", mensaje="cuota de Alexis", importe="295.00"},
+  {id="y7", fecha=2026-03-30, hora=12:00:31, origen="Sergio Pal*", mensaje="por los parlantes usados", importe="180.00"},
+]
+
+pago = [
+  {filas=["b1", "y1"], paga={"B001-1501"="295.00"}},
+  {filas=["b2", "y2"], paga={"B001-1502"="295.00"}},
+  {filas=["b3", "y3"], paga={"B001-1503"="320.00"}},
+  {filas=["b4"], paga={"B001-1505"="590.00"}},
+  {filas=["b5"], paga={"B001-1506"="560.00"}},
+  {filas=["b6", "y4"], paga={"B001-1504"="320.00"}},
+  {filas=["b7"], paga={"B001-1507"="320.00"}, ambiguo=true},
+  {filas=["b9"], paga={"B001-1509"="560.00"}},
+  {filas=["b10"], paga={"B001-1510"="480.00"}},
+  {filas=["b11"], paga={"F001-61"="2492.00"}},
+  {filas=["b12"], paga={"B001-1512"="690.00"}},
+  {filas=["b13", "y5"], paga={"B001-1502"="295.00"}},
+  {filas=["b14", "y6"], paga={"B001-1501"="295.00"}},
+  {filas=["b15"], paga={"F001-62"="2065.00"}},
+  {filas=["b16", "y7"], paga={}, que_es="ajeno"},
+]

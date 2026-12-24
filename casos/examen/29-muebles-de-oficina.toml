@@ -1,0 +1,23 @@
+titulo = "Dos clientes separan sus muebles de oficina antes de que exista la factura"
+corte = 2026-10-31
+
+factura = [
+  {numero="F001-301", cliente="Hotel Terrazas del Lago S.A.C.", doc="20998035711", emision=2026-10-16, vence=2026-10-30, total="5900.00"},
+  {numero="F001-303", cliente="Coworking Punto Medio S.A.C.", doc="20994562302", emision=2026-10-20, vence=2026-10-20, total="1746.40"},
+]
+
+banco = [
+  {id="b1", fecha=2026-10-02, hora=15:12:27, texto="DE HOTEL TERRAZAS DEL", importe="2950.00"},
+  {id="b2", fecha=2026-10-07, hora=10:38:50, texto="DE COWORKING PUNTO MED", importe="873.20"},
+  {id="b3", fecha=2026-10-21, hora=09:55:04, texto="DE COWORKING PUNTO MED", importe="873.20"},
+  {id="b4", fecha=2026-10-29, hora=16:20:33, texto="EFECTIVO00020998035711", importe="2950.00"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F001-301"="2950.00"}},
+  {filas=["b2"], paga={"F001-303"="873.20"}},
+  {filas=["b3"], paga={"F001-303"="873.20"}},
+  {filas=["b4"], paga={"F001-301"="2950.00"}},
+]

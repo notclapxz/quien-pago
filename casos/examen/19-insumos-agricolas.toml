@@ -1,0 +1,64 @@
+titulo = "Setiembre de una tienda de insumos agrícolas que vende al crédito a agricultores"
+corte = 2026-09-30
+
+factura = [
+  {numero="F004-1188", cliente="Siesquén Farroñán Gregorio", doc="10995920878", emision=2026-06-20, vence=2026-08-20, total="468.00"},
+  {numero="F004-1201", cliente="Chero Sandoval Santos", doc="10994182364", emision=2026-07-15, vence=2026-09-15, total="1872.00"},
+  {numero="F004-1207", cliente="Purizaca Eche Máximo", doc="10990771547", emision=2026-07-28, vence=2026-09-28, total="2496.00"},
+  {numero="F004-1215", cliente="Agrícola Tres Acequias S.A.C.", doc="20992873651", emision=2026-08-10, vence=2026-09-09, total="7845.00"},
+  {numero="F004-1218", cliente="Asociación de Productores Valle de Olmos Alto", doc="20996590146", emision=2026-08-14, vence=2026-10-13, total="12480.00", cuotas=[{vence=2026-09-03, importe="4160.00"}, {vence=2026-09-14, importe="4160.00"}, {vence=2026-10-13, importe="4160.00"}]},
+  {numero="B004-330", cliente="Inoñán Bances Teodoro", doc="99736420", emision=2026-08-20, vence=2026-09-19, total="624.00"},
+  {numero="F004-1222", cliente="Vidaurre Acosta Elmer", doc="10994210589", emision=2026-08-24, vence=2026-09-08, total="1404.00"},
+  {numero="F004-1224", cliente="Fundo Santa Rosalía E.I.R.L.", doc="20999407816", emision=2026-08-25, vence=2026-09-24, total="3310.50"},
+  {numero="F004-1229", cliente="Siesquén Farroñán Gregorio", doc="10995920878", emision=2026-09-01, vence=2026-10-01, total="936.00"},
+  {numero="F004-1233", cliente="Cooperativa Agraria Nuevo Amanecer Ltda.", doc="20993162586", emision=2026-09-04, vence=2026-10-04, total="5616.00"},
+  {numero="F004-1236", cliente="Vivero Frutal Las Lomas E.I.R.L.", doc="20995731867", emision=2026-09-07, vence=2026-09-22, total="2184.00"},
+  {numero="F004-1238", cliente="Chero Sandoval Santos", doc="10994182364", emision=2026-09-08, vence=2026-11-08, total="1092.00"},
+  {numero="F004-1241", cliente="Agrícola Tres Acequias S.A.C.", doc="20992873651", emision=2026-09-10, vence=2026-10-10, total="4225.80"},
+  {numero="F004-1243", cliente="Llontop Carmona Bertha", doc="10998645302", emision=2026-09-11, vence=2026-09-25, total="1560.00"},
+  {numero="F004-1246", cliente="Fundo Santa Rosalía E.I.R.L.", doc="20999407816", emision=2026-09-16, vence=2026-10-16, total="1248.00"},
+  {numero="B004-341", cliente="Inoñán Bances Teodoro", doc="99736420", emision=2026-09-18, vence=2026-10-18, total="312.00"},
+  {numero="F004-1250", cliente="Purizaca Eche Máximo", doc="10990771547", emision=2026-09-22, vence=2026-11-22, total="780.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-09-02, hora=09:50:33, texto="EFECTIVO00020996590146", importe="4160.00"},
+  {id="b2", fecha=2026-09-04, hora=11:33:07, texto="EFECTIVO  SANTOS CHERO", importe="1000.00"},
+  {id="b3", fecha=2026-09-08, hora=15:40:12, texto="EFECTIVOELMER VIDAURRE", importe="1404.00"},
+  {id="b4", fecha=2026-09-09, hora=10:17:48, texto="EFECTIVO     EDWIN MIO", importe="7845.00"},
+  {id="b5", fecha=2026-09-10, hora=09:30:00, texto="PROV TLC", importe="-14320.00"},
+  {id="b6", fecha=2026-09-11, hora=08:44:25, texto="EFECTIVO    JOSE CHERO", importe="872.00"},
+  {id="b7", fecha=2026-09-14, hora=12:26:52, texto="EFECTIVO00020996590146", importe="4160.00"},
+  {id="b8", fecha=2026-09-15, hora=16:02:14, texto="TRANSF.BCO.NACION", importe="624.00"},
+  {id="b9", fecha=2026-09-17, hora=11:32:26, texto="EFECTIVO   SONIA REQUE", importe="2184.00"},
+  {id="b10", fecha=2026-09-18, hora=09:09:39, texto="EFECTIVOGUILLERMO SIPA", importe="936.00"},
+  {id="b11", fecha=2026-09-21, hora=10:41:20, texto="EFECTIVO00000099305172", importe="3310.50"},
+  {id="b12", fecha=2026-09-22, hora=08:51:49, texto="EFECTIVO00000099864530", importe="1560.00"},
+  {id="b13", fecha=2026-09-23, hora=13:58:06, texto="EFECTIVOMAXIMO PURIZAC", importe="2496.00"},
+  {id="b14", fecha=2026-09-24, hora=15:45:31, texto="DESEMBOLSO CREDITO", importe="15000.00"},
+  {id="b15", fecha=2026-09-25, hora=11:20:57, texto="EFECTIVO00020993162586", importe="5000.00"},
+  {id="b16", fecha=2026-09-28, hora=16:37:10, texto="EFECTIVO RUPERTO LLUEN", importe="500.00"},
+  {id="b17", fecha=2026-09-29, hora=17:05:43, texto="EFECTIVO00020999407816", importe="1250.00"},
+  {id="b18", fecha=2026-09-30, hora=23:59:00, texto="IMPUESTO ITF", importe="-2.60"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F004-1218"="4160.00"}},
+  {filas=["b2"], paga={"F004-1201"="1000.00"}},
+  {filas=["b3"], paga={"F004-1222"="1404.00"}},
+  {filas=["b4"], paga={"F004-1215"="7845.00"}},
+  {filas=["b6"], paga={"F004-1201"="872.00"}},
+  {filas=["b7"], paga={"F004-1218"="4160.00"}},
+  {filas=["b8"], paga={"B004-330"="624.00"}},
+  {filas=["b9"], paga={"F004-1236"="2184.00"}},
+  {filas=["b10"], paga={"F004-1229"="936.00"}},
+  {filas=["b11"], paga={"F004-1224"="3310.50"}},
+  {filas=["b12"], paga={"F004-1243"="1560.00"}},
+  {filas=["b13"], paga={"F004-1207"="2496.00"}},
+  {filas=["b14"], paga={}, que_es="ajeno"},
+  {filas=["b15"], paga={"F004-1233"="5000.00"}},
+  {filas=["b16"], paga={"F004-1250"="500.00"}, ambiguo=true},
+  {filas=["b17"], paga={"F004-1246"="1248.00"}},
+]

@@ -1,0 +1,66 @@
+titulo = "Enero de un taller mecánico que atiende a particulares y a empresas con flota"
+corte = 2026-01-31
+
+factura = [
+  {numero="F001-415", cliente="Constructora Lomas de Oro S.A.C.", doc="20997428603", emision=2025-12-18, vence=2026-01-02, total="2206.60", detraccion=12},
+  {numero="B001-930", cliente="Germán Ubillús Cano", doc="99570418", emision=2026-01-03, vence=2026-01-03, total="245.00"},
+  {numero="F001-417", cliente="Transportes Rápido Chala S.A.C.", doc="20993185278", emision=2026-01-05, vence=2026-01-20, total="1675.60", detraccion=12},
+  {numero="B001-931", cliente="Noelia Tarazona Ipince", doc="99213096", emision=2026-01-06, vence=2026-01-06, total="580.00"},
+  {numero="F001-418", cliente="Distribuidora Frutos del Valle E.I.R.L.", doc="20996049381", emision=2026-01-07, vence=2026-01-14, total="365.80"},
+  {numero="B001-933", cliente="Hernán Cutipa Lazo", doc="99846751", emision=2026-01-09, vence=2026-01-09, total="1250.00"},
+  {numero="F001-420", cliente="Taxi Empresarial Vía Segura S.A.C.", doc="20991572048", emision=2026-01-12, vence=2026-01-27, total="3492.80", detraccion=12},
+  {numero="B001-935", cliente="Sofía Reátegui Dávila", doc="99398620", emision=2026-01-13, vence=2026-01-13, total="190.00"},
+  {numero="F001-421", cliente="Veterinaria Móvil Patitas S.A.C.", doc="20998293167", emision=2026-01-14, vence=2026-01-21, total="637.20"},
+  {numero="B001-936", cliente="Édgar Montalvo Ruiz", doc="99065283", emision=2026-01-16, vence=2026-01-16, total="430.00"},
+  {numero="F001-423", cliente="Transportes Rápido Chala S.A.C.", doc="20993185278", emision=2026-01-19, vence=2026-02-03, total="690.30"},
+  {numero="B001-938", cliente="Rubén Astete Vílchez", doc="99712947", emision=2026-01-20, vence=2026-01-20, total="320.00"},
+  {numero="F001-424", cliente="Courier Flecha Andina E.I.R.L.", doc="20994630519", emision=2026-01-22, vence=2026-02-06, total="1303.90", detraccion=12},
+  {numero="B001-940", cliente="Noelia Tarazona Ipince", doc="99213096", emision=2026-01-26, vence=2026-01-26, total="150.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-01-03, hora=12:40:11, texto="Pago YAPE de 19341", importe="245.00"},
+  {id="b2", fecha=2026-01-07, hora=17:22:36, texto="EFECTIVONOELIA TARAZON", importe="580.00"},
+  {id="b3", fecha=2026-01-09, hora=10:08:54, texto="EFECTIVO00020993185278", importe="1474.60"},
+  {id="b4", fecha=2026-01-10, hora=13:15:34, texto="Pago YAPE de 19226", importe="500.00"},
+  {id="b5", fecha=2026-01-13, hora=19:02:47, texto="ABON PLIN-SOFIA REATEG", importe="190.00"},
+  {id="b6", fecha=2026-01-14, hora=11:37:29, texto="TRANSF.BCO.BBVA", importe="365.80"},
+  {id="b7", fecha=2026-01-15, hora=18:26:08, texto="Pago YAPE de 19226", importe="750.00"},
+  {id="b8", fecha=2026-01-16, hora=16:09:13, texto="PROV TLC", importe="-1975.30"},
+  {id="b9", fecha=2026-01-19, hora=09:55:42, texto="Pago YAPE de 19158", importe="637.20"},
+  {id="b10", fecha=2026-01-20, hora=20:10:28, texto="Pago YAPE de 21547", importe="430.00"},
+  {id="b11", fecha=2026-01-22, hora=16:00:18, texto="DE CONSTRUCTORA LOMAS", importe="1941.81"},
+  {id="b12", fecha=2026-01-23, hora=12:12:45, texto="EFECTIVO   WALTER INGA", importe="690.30"},
+  {id="b13", fecha=2026-01-26, hora=10:31:50, texto="DE HUERTAS MEJIA CARLO", importe="3492.80"},
+  {id="b14", fecha=2026-01-28, hora=09:14:04, texto="Pago YAPE de 19470", importe="320.00"},
+  {id="b15", fecha=2026-01-29, hora=15:33:20, texto="TRANSF.BCO.SCOTIABANK", importe="1000.00"},
+  {id="b16", fecha=2026-01-30, hora=11:48:32, texto="EFECTIVOVENTA CHATARRA", importe="285.00"},
+  {id="b17", fecha=2026-01-31, hora=10:00:00, texto="MANT. CUENTA ENE26", importe="-15.00"},
+]
+
+yape = [
+  {id="y1", fecha=2026-01-03, hora=12:40:10, origen="German Ubi*", mensaje="", importe="245.00"},
+  {id="y2", fecha=2026-01-10, hora=13:15:33, origen="Hernan Cut*", mensaje="adelanto motor", importe="500.00"},
+  {id="y3", fecha=2026-01-15, hora=18:26:08, origen="Hernan Cut*", mensaje="saldo", importe="750.00"},
+  {id="y4", fecha=2026-01-19, hora=09:55:41, origen="Karen Pal*", mensaje="patitas, factura 421", importe="637.20"},
+  {id="y5", fecha=2026-01-20, hora=20:10:27, origen="Edgar Mon*", mensaje="", importe="430.00"},
+  {id="y6", fecha=2026-01-28, hora=09:14:03, origen="Ruben Ast*", mensaje="x el servicio de frenos", importe="320.00"},
+]
+
+pago = [
+  {filas=["b1", "y1"], paga={"B001-930"="245.00"}},
+  {filas=["b2"], paga={"B001-931"="580.00"}},
+  {filas=["b3"], paga={"F001-417"="1474.60"}},
+  {filas=["b4", "y2"], paga={"B001-933"="500.00"}},
+  {filas=["b5"], paga={"B001-935"="190.00"}},
+  {filas=["b6"], paga={"F001-418"="365.80"}},
+  {filas=["b7", "y3"], paga={"B001-933"="750.00"}},
+  {filas=["b9", "y4"], paga={"F001-421"="637.20"}},
+  {filas=["b10", "y5"], paga={"B001-936"="430.00"}},
+  {filas=["b11"], paga={"F001-415"="1941.81"}},
+  {filas=["b12"], paga={"F001-423"="690.30"}},
+  {filas=["b13"], paga={"F001-420"="3492.80"}},
+  {filas=["b14", "y6"], paga={"B001-938"="320.00"}},
+  {filas=["b15"], paga={"F001-424"="1000.00"}, ambiguo=true},
+  {filas=["b16"], paga={}, que_es="ajeno"},
+]

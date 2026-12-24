@@ -1,0 +1,28 @@
+titulo = "Una tienda de bicicletas cobra por Yape a quien no puede mandar todo de una vez"
+corte = 2026-07-31
+
+factura = [
+  {numero="B001-77", cliente="Fabián Urteaga Rosas", doc="99283617", emision=2026-07-04, vence=2026-07-04, total="1350.00"},
+  {numero="B001-79", cliente="Mirtha Alcántara Delgadillo", doc="99540962", emision=2026-07-11, vence=2026-07-13, total="1420.00"},
+  {numero="B001-80", cliente="Fabián Urteaga Rosas", doc="99283617", emision=2026-07-18, vence=2026-07-18, total="89.00"},
+]
+
+banco = []
+
+yape = [
+  {id="y1", fecha=2026-07-04, hora=10:02:14, origen="Fabian Urt*", mensaje="prueba", importe="1.00"},
+  {id="y2", fecha=2026-07-04, hora=10:04:39, origen="Fabian Urt*", mensaje="bici aro 29", importe="1349.00"},
+  {id="y3", fecha=2026-07-11, hora=16:20:08, origen="Mirtha Alc*", mensaje="1", importe="500.00"},
+  {id="y4", fecha=2026-07-12, hora=09:15:47, origen="Raul Cis*", mensaje="bici de Mirtha", importe="500.00"},
+  {id="y5", fecha=2026-07-13, hora=08:40:22, origen="Mirtha Alc*", mensaje="ultima parte", importe="420.00"},
+  {id="y6", fecha=2026-07-18, hora=12:31:56, origen="Fabian Urt*", mensaje="casco", importe="89.00"},
+]
+
+pago = [
+  {filas=["y1"], paga={"B001-77"="1.00"}},
+  {filas=["y2"], paga={"B001-77"="1349.00"}},
+  {filas=["y3"], paga={"B001-79"="500.00"}},
+  {filas=["y4"], paga={"B001-79"="500.00"}},
+  {filas=["y5"], paga={"B001-79"="420.00"}},
+  {filas=["y6"], paga={"B001-80"="89.00"}},
+]

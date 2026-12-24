@@ -1,0 +1,76 @@
+titulo = "Mayo de una psicóloga que cobra sesiones con recibo por honorarios y casi siempre por Yape"
+corte = 2026-05-31
+
+factura = [
+  {numero="E001-495", cliente="Johana Pachas Ormeño", doc="99403968", emision=2026-04-22, vence=2026-04-22, total="100.00"},
+  {numero="E001-501", cliente="Zoila Ampuero Cáceres", doc="99175280", emision=2026-05-02, vence=2026-05-02, total="100.00"},
+  {numero="E001-502", cliente="Renato Iturregui Solís", doc="99628514", emision=2026-05-04, vence=2026-05-04, total="380.00"},
+  {numero="E001-503", cliente="Melissa Quiroz Ayala", doc="99850637", emision=2026-05-05, vence=2026-05-05, total="100.00"},
+  {numero="E001-504", cliente="Bertha Luján Espejo", doc="99297401", emision=2026-05-06, vence=2026-05-06, total="100.00"},
+  {numero="E001-505", cliente="Álvaro Rentería Puma", doc="99561923", emision=2026-05-08, vence=2026-05-08, total="100.00"},
+  {numero="E001-506", cliente="Centro Educativo Los Pinares S.A.C.", doc="20997340864", emision=2026-05-11, vence=2026-05-26, total="1900.00", retencion=8},
+  {numero="E001-507", cliente="Zoila Ampuero Cáceres", doc="99175280", emision=2026-05-12, vence=2026-05-12, total="100.00"},
+  {numero="E001-508", cliente="Carolina Mesones Rubina", doc="99014759", emision=2026-05-13, vence=2026-05-20, total="600.00"},
+  {numero="E001-509", cliente="Bertha Luján Espejo", doc="99297401", emision=2026-05-14, vence=2026-05-14, total="100.00"},
+  {numero="E001-510", cliente="Johana Pachas Ormeño", doc="99403968", emision=2026-05-18, vence=2026-05-18, total="100.00"},
+  {numero="E001-511", cliente="Álvaro Rentería Puma", doc="99561923", emision=2026-05-19, vence=2026-05-19, total="100.00"},
+  {numero="E001-512", cliente="Zoila Ampuero Cáceres", doc="99175280", emision=2026-05-21, vence=2026-05-21, total="100.00"},
+  {numero="E001-513", cliente="Melissa Quiroz Ayala", doc="99850637", emision=2026-05-22, vence=2026-05-22, total="100.00"},
+  {numero="E001-514", cliente="Renato Iturregui Solís", doc="99628514", emision=2026-05-27, vence=2026-05-27, total="380.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-05-02, hora=11:20:16, texto="Yape Zoila Amp", importe="100.00"},
+  {id="b2", fecha=2026-05-04, hora=18:05:43, texto="Yape Renato Itu", importe="380.00"},
+  {id="b3", fecha=2026-05-05, hora=19:31:09, texto="Yape Melissa Qui", importe="100.00"},
+  {id="b4", fecha=2026-05-07, hora=09:14:52, texto="Yape Hector Luj", importe="100.00"},
+  {id="b5", fecha=2026-05-12, hora=20:22:34, texto="Yape Zoila Amp", importe="100.00"},
+  {id="b6", fecha=2026-05-13, hora=10:47:20, texto="Yape Carolina Mes", importe="300.00"},
+  {id="b7", fecha=2026-05-15, hora=08:36:05, texto="Yape Hector Luj", importe="100.00"},
+  {id="b8", fecha=2026-05-18, hora=21:02:58, texto="Yape Johana Pac", importe="100.00"},
+  {id="b9", fecha=2026-05-19, hora=12:30:44, texto="PAGO TARJETA", importe="-315.80"},
+  {id="b10", fecha=2026-05-20, hora=17:15:27, texto="Yape Carolina Mes", importe="300.00"},
+  {id="b11", fecha=2026-05-21, hora=20:10:39, texto="Yape Zoila Amp", importe="100.00"},
+  {id="b12", fecha=2026-05-22, hora=13:28:02, texto="Yape Alvaro Ren", importe="200.00"},
+  {id="b13", fecha=2026-05-25, hora=10:06:12, texto="DE CENTRO EDUCATIV", importe="1748.00"},
+  {id="b14", fecha=2026-05-28, hora=14:40:30, texto="Yape Luz Ven", importe="45.00"},
+  {id="b15", fecha=2026-05-29, hora=19:55:48, texto="Yape Luis Cam", importe="100.00"},
+  {id="b16", fecha=2026-05-31, hora=09:00:00, texto="MANT. CUENTA MAY26", importe="-12.00"},
+]
+
+yape = [
+  {id="y1", fecha=2026-05-02, hora=11:20:15, origen="Zoila Amp*", mensaje="terapia", importe="100.00"},
+  {id="y2", fecha=2026-05-04, hora=18:05:42, origen="Renato Itu*", mensaje="paquete 4 sesiones", importe="380.00"},
+  {id="y3", fecha=2026-05-05, hora=19:31:08, origen="Melissa Qui*", mensaje="", importe="100.00"},
+  {id="y4", fecha=2026-05-07, hora=09:14:50, origen="Hector Luj*", mensaje="sesion de mi mama", importe="100.00"},
+  {id="y5", fecha=2026-05-12, hora=20:22:33, origen="Zoila Amp*", mensaje="terapia martes", importe="100.00"},
+  {id="y6", fecha=2026-05-13, hora=10:47:19, origen="Carolina Mes*", mensaje="evaluacion de mi hijo 1ra parte", importe="300.00"},
+  {id="y7", fecha=2026-05-15, hora=08:36:04, origen="Hector Luj*", mensaje="", importe="100.00"},
+  {id="y8", fecha=2026-05-18, hora=21:02:57, origen="Johana Pac*", mensaje="la del 22 de abril, disculpe la demora", importe="100.00"},
+  {id="y9", fecha=2026-05-20, hora=17:15:26, origen="Carolina Mes*", mensaje="segunda parte", importe="300.00"},
+  {id="y10", fecha=2026-05-21, hora=20:10:38, origen="Zoila Amp*", mensaje="terapia", importe="100.00"},
+  {id="y11", fecha=2026-05-22, hora=13:28:01, origen="Alvaro Ren*", mensaje="las 2 sesiones", importe="200.00"},
+  {id="y12", fecha=2026-05-28, hora=14:40:29, origen="Luz Ven*", mensaje="lo del almuerzo del sabado", importe="45.00"},
+  {id="y13", fecha=2026-05-29, hora=19:55:47, origen="Luis Cam*", mensaje="", importe="100.00"},
+]
+
+conocido = [
+  {texto="Hector Luj*", doc="99297401"},
+]
+
+pago = [
+  {filas=["b1", "y1"], paga={"E001-501"="100.00"}},
+  {filas=["b2", "y2"], paga={"E001-502"="380.00"}},
+  {filas=["b3", "y3"], paga={"E001-503"="100.00"}},
+  {filas=["b4", "y4"], paga={"E001-504"="100.00"}},
+  {filas=["b5", "y5"], paga={"E001-507"="100.00"}},
+  {filas=["b6", "y6"], paga={"E001-508"="300.00"}},
+  {filas=["b7", "y7"], paga={"E001-509"="100.00"}},
+  {filas=["b8", "y8"], paga={"E001-495"="100.00"}},
+  {filas=["b10", "y9"], paga={"E001-508"="300.00"}},
+  {filas=["b11", "y10"], paga={"E001-512"="100.00"}},
+  {filas=["b12", "y11"], paga={"E001-505"="100.00", "E001-511"="100.00"}},
+  {filas=["b13"], paga={"E001-506"="1748.00"}},
+  {filas=["b14", "y12"], paga={}, que_es="ajeno"},
+  {filas=["b15", "y13"], paga={"E001-513"="100.00"}, ambiguo=true},
+]

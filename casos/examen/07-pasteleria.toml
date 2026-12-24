@@ -1,0 +1,61 @@
+titulo = "Febrero de una pastelería que trabaja por encargo y cobra casi todo por Yape"
+corte = 2026-02-28
+
+factura = [
+  {numero="B001-511", cliente="Claudia Pasache Inga", doc="99327715", emision=2026-02-03, vence=2026-02-03, total="85.00"},
+  {numero="B001-512", cliente="Rodrigo Tello Cam", doc="99461083", emision=2026-02-05, vence=2026-02-05, total="140.00"},
+  {numero="B001-513", cliente="Anabel Tumba Rivas", doc="99750629", emision=2026-02-07, vence=2026-02-07, total="65.00"},
+  {numero="B001-514", cliente="Yadira Cuestas Olaya", doc="99118347", emision=2026-02-10, vence=2026-02-10, total="180.00"},
+  {numero="B001-515", cliente="Miluska Guzmán Prado", doc="99583904", emision=2026-02-12, vence=2026-02-12, total="75.00"},
+  {numero="B001-516", cliente="Sandro Ipanaqué Chero", doc="99206158", emision=2026-02-13, vence=2026-02-13, total="75.00"},
+  {numero="B001-517", cliente="Elvis Quintanilla Roa", doc="99874416", emision=2026-02-13, vence=2026-02-13, total="75.00"},
+  {numero="B001-518", cliente="Tomás Aliaga Bernuy", doc="99039772", emision=2026-02-13, vence=2026-02-13, total="75.00"},
+  {numero="B001-519", cliente="Patricia Noriega Luque", doc="99642501", emision=2026-02-14, vence=2026-02-14, total="120.00"},
+  {numero="B001-520", cliente="Katherine Solano Zuta", doc="99395860", emision=2026-02-14, vence=2026-02-14, total="75.00"},
+  {numero="B001-521", cliente="Ingrid Bocanegra Sáenz", doc="99517234", emision=2026-02-17, vence=2026-02-17, total="230.00"},
+  {numero="F001-88", cliente="Eventos Luna Llena E.I.R.L.", doc="20996235186", emision=2026-02-18, vence=2026-02-25, total="649.00"},
+  {numero="B001-522", cliente="Yamilet Ccoyllo Paz", doc="99780943", emision=2026-02-20, vence=2026-02-20, total="98.00"},
+  {numero="B001-523", cliente="Ronald Vidaurre Lint", doc="99164207", emision=2026-02-21, vence=2026-02-21, total="110.00", anulada=true},
+  {numero="B001-524", cliente="Rodrigo Tello Cam", doc="99461083", emision=2026-02-24, vence=2026-02-24, total="140.00"},
+  {numero="B001-525", cliente="Betsy Urrunaga Vela", doc="99931658", emision=2026-02-26, vence=2026-02-26, total="160.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-02-20, hora=11:18:20, texto="DE EVENTOS LUNA LLENA", importe="649.00"},
+  {id="b2", fecha=2026-02-27, hora=09:30:00, texto="TRAN.CTAS.TERC.BM", importe="-430.00"},
+]
+
+yape = [
+  {id="y1", fecha=2026-02-03, hora=10:12:44, origen="Claudia Pas*", mensaje="torta de lucuma mas 5 del delivery", importe="90.00"},
+  {id="y2", fecha=2026-02-05, hora=17:40:19, origen="Rodrigo Tel*", mensaje="", importe="140.00"},
+  {id="y3", fecha=2026-02-07, hora=09:05:37, origen="Luis Tum*", mensaje="pago de Anabel", importe="65.00"},
+  {id="y4", fecha=2026-02-08, hora=20:31:02, origen="Yadira Cue*", mensaje="adelanto torta de 2 pisos", importe="90.00"},
+  {id="y5", fecha=2026-02-12, hora=12:15:50, origen="Miluska Guz*", mensaje="", importe="75.00"},
+  {id="y6", fecha=2026-02-13, hora=08:20:11, origen="Sandro Ipa*", mensaje="corazon rojo", importe="75.00"},
+  {id="y7", fecha=2026-02-13, hora=08:22:46, origen="Joselyn Arc*", mensaje="torta corazon", importe="75.00"},
+  {id="y8", fecha=2026-02-14, hora=09:47:28, origen="Patricia Nor*", mensaje="boleta 519", importe="120.00"},
+  {id="y9", fecha=2026-02-14, hora=11:03:05, origen="Katherine Sol*", mensaje="feliz san valentin", importe="75.00"},
+  {id="y10", fecha=2026-02-15, hora=18:20:33, origen="Yadira Cue*", mensaje="saldo", importe="90.00"},
+  {id="y11", fecha=2026-02-17, hora=13:36:57, origen="Ingrid Boc*", mensaje="torta bautizo y bocaditos", importe="200.00"},
+  {id="y12", fecha=2026-02-20, hora=16:02:09, origen="Yamilet Cco*", mensaje="boleta 512", importe="98.00"},
+  {id="y13", fecha=2026-02-22, hora=19:55:41, origen="Norma Vel*", mensaje="para el gas hijita", importe="50.00"},
+  {id="y14", fecha=2026-02-24, hora=10:28:14, origen="Rodrigo Tel*", mensaje="otra vez la de chocolate", importe="140.00"},
+]
+
+pago = [
+  {filas=["y1"], paga={"B001-511"="85.00"}},
+  {filas=["y2"], paga={"B001-512"="140.00"}},
+  {filas=["y3"], paga={"B001-513"="65.00"}},
+  {filas=["y4"], paga={"B001-514"="90.00"}},
+  {filas=["y5"], paga={"B001-515"="75.00"}},
+  {filas=["y6"], paga={"B001-516"="75.00"}},
+  {filas=["y7"], paga={"B001-517"="75.00"}, ambiguo=true},
+  {filas=["y8"], paga={"B001-519"="120.00"}},
+  {filas=["y9"], paga={"B001-520"="75.00"}},
+  {filas=["y10"], paga={"B001-514"="90.00"}},
+  {filas=["y11"], paga={"B001-521"="200.00"}},
+  {filas=["b1"], paga={"F001-88"="649.00"}},
+  {filas=["y12"], paga={"B001-522"="98.00"}},
+  {filas=["y13"], paga={}, que_es="ajeno"},
+  {filas=["y14"], paga={"B001-524"="140.00"}},
+]

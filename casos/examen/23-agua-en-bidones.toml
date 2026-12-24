@@ -1,0 +1,64 @@
+titulo = "Febrero de una distribuidora de agua que reparte cada semana lo mismo a las mismas oficinas"
+corte = 2026-02-28
+
+factura = [
+  {numero="F001-7701", cliente="Call Center Voz Clara S.A.C.", doc="20996182057", emision=2026-02-02, vence=2026-02-09, total="168.00"},
+  {numero="F001-7702", cliente="Centro Médico Vida Plena S.A.C.", doc="20992709461", emision=2026-02-02, vence=2026-02-17, total="210.00"},
+  {numero="F001-7703", cliente="Gráfica Tinta Viva S.A.C.", doc="20998543170", emision=2026-02-02, vence=2026-02-09, total="84.00"},
+  {numero="B001-2210", cliente="Socorro Alvites Luna", doc="99316590", emision=2026-02-03, vence=2026-02-03, total="28.00"},
+  {numero="F001-7704", cliente="Peluquería Canina Pelusa E.I.R.L.", doc="20997951323", emision=2026-02-03, vence=2026-02-10, total="42.00"},
+  {numero="F001-7706", cliente="Berríos Cano Augusto", doc="10996408728", emision=2026-02-04, vence=2026-02-11, total="112.00"},
+  {numero="F001-7708", cliente="Call Center Voz Clara S.A.C.", doc="20996182057", emision=2026-02-09, vence=2026-02-16, total="168.00"},
+  {numero="F001-7709", cliente="Centro Médico Vida Plena S.A.C.", doc="20992709461", emision=2026-02-09, vence=2026-02-24, total="210.00"},
+  {numero="F001-7710", cliente="Zapatería Don Goyo E.I.R.L.", doc="20991246082", emision=2026-02-10, vence=2026-02-17, total="98.00"},
+  {numero="F001-7711", cliente="Taller Textil Hilos de Oro E.I.R.L.", doc="20994395600", emision=2026-02-10, vence=2026-02-17, total="112.00"},
+  {numero="F001-7713", cliente="Gráfica Tinta Viva S.A.C.", doc="20998543170", emision=2026-02-11, vence=2026-02-18, total="84.00"},
+  {numero="F001-7714", cliente="Call Center Voz Clara S.A.C.", doc="20996182057", emision=2026-02-16, vence=2026-02-23, total="168.00"},
+  {numero="F001-7715", cliente="Centro Médico Vida Plena S.A.C.", doc="20992709461", emision=2026-02-16, vence=2026-03-03, total="210.00"},
+  {numero="F001-7716", cliente="Estudio Fotográfico Luz Natural S.A.C.", doc="20995083474", emision=2026-02-17, vence=2026-02-24, total="70.00"},
+  {numero="B001-2214", cliente="Socorro Alvites Luna", doc="99316590", emision=2026-02-17, vence=2026-02-17, total="28.00"},
+  {numero="F001-7718", cliente="Berríos Cano Augusto", doc="10996408728", emision=2026-02-18, vence=2026-02-25, total="140.00"},
+  {numero="F001-7720", cliente="Call Center Voz Clara S.A.C.", doc="20996182057", emision=2026-02-23, vence=2026-03-02, total="168.00"},
+  {numero="F001-7721", cliente="Centro Médico Vida Plena S.A.C.", doc="20992709461", emision=2026-02-23, vence=2026-03-10, total="210.00"},
+  {numero="F001-7722", cliente="Taller Textil Hilos de Oro E.I.R.L.", doc="20994395600", emision=2026-02-24, vence=2026-03-03, total="112.00"},
+  {numero="F001-7723", cliente="Gráfica Tinta Viva S.A.C.", doc="20998543170", emision=2026-02-25, vence=2026-03-04, total="84.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-02-06, hora=10:12:31, texto="DE CALL CENTER VOZ CLA", importe="168.00"},
+  {id="b2", fecha=2026-02-07, hora=09:30:48, texto="Pago YAPE de 19158", importe="28.00"},
+  {id="b3", fecha=2026-02-09, hora=12:50:21, texto="EFECTIVO        PELUSA", importe="42.00"},
+  {id="b4", fecha=2026-02-10, hora=16:24:05, texto="EFECTIVO    TINTA VIVA", importe="84.00"},
+  {id="b5", fecha=2026-02-12, hora=08:40:00, texto="PROV TLC", importe="-780.00"},
+  {id="b6", fecha=2026-02-13, hora=17:41:08, texto="EFECTIVO00020991246082", importe="98.00"},
+  {id="b7", fecha=2026-02-16, hora=10:03:22, texto="EFECTIVO00020996182057", importe="168.00"},
+  {id="b8", fecha=2026-02-17, hora=12:35:39, texto="EFECTIVO00020992709461", importe="420.00"},
+  {id="b9", fecha=2026-02-20, hora=09:41:17, texto="DE CALL CENTER VOZ CLA", importe="168.00"},
+  {id="b10", fecha=2026-02-20, hora=15:19:54, texto="EFECTIVONORMA CASTILLA", importe="112.00"},
+  {id="b11", fecha=2026-02-23, hora=10:26:08, texto="EFECTIVO00020998543170", importe="84.00"},
+  {id="b12", fecha=2026-02-24, hora=11:15:34, texto="EFECTIVO  ADRIANA TIPE", importe="70.00"},
+  {id="b13", fecha=2026-02-24, hora=19:08:43, texto="Pago YAPE de 19158", importe="28.00"},
+  {id="b14", fecha=2026-02-25, hora=12:30:26, texto="TRANSF.BCO.INTERBANK", importe="168.00"},
+  {id="b15", fecha=2026-02-26, hora=10:57:12, texto="DE ENVASES Y TAPAS MAN", importe="90.00"},
+  {id="b16", fecha=2026-02-27, hora=11:11:35, texto="EFECTIVO00020992709461", importe="210.00"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F001-7701"="168.00"}},
+  {filas=["b2"], paga={"B001-2210"="28.00"}},
+  {filas=["b3"], paga={"F001-7704"="42.00"}},
+  {filas=["b4"], paga={"F001-7703"="84.00"}},
+  {filas=["b6"], paga={"F001-7710"="98.00"}},
+  {filas=["b7"], paga={"F001-7708"="168.00"}},
+  {filas=["b8"], paga={"F001-7702"="210.00", "F001-7709"="210.00"}},
+  {filas=["b9"], paga={"F001-7714"="168.00"}},
+  {filas=["b10"], paga={"F001-7711"="112.00"}, ambiguo=true},
+  {filas=["b11"], paga={"F001-7713"="84.00"}},
+  {filas=["b12"], paga={"F001-7716"="70.00"}},
+  {filas=["b13"], paga={"B001-2214"="28.00"}},
+  {filas=["b14"], paga={"F001-7720"="168.00"}},
+  {filas=["b15"], paga={}, que_es="ajeno"},
+  {filas=["b16"], paga={"F001-7715"="210.00"}},
+]

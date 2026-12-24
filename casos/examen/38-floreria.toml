@@ -1,0 +1,29 @@
+titulo = "La dueña de una florería paga también lo de la empresa de su familia"
+corte = 2026-05-31
+
+factura = [
+  {numero="F001-20", cliente="Cáceda Ulloa Marisol", doc="10993720460", emision=2026-05-04, vence=2026-05-11, total="354.00"},
+  {numero="F001-22", cliente="Eventos Cáceda Hermanos S.A.C.", doc="20995276183", emision=2026-05-06, vence=2026-05-13, total="920.40"},
+  {numero="F001-25", cliente="Restaurante Huerto Escondido S.A.C.", doc="20998903452", emision=2026-05-08, vence=2026-05-15, total="354.00"},
+  {numero="F001-27", cliente="Eventos Cáceda Hermanos S.A.C.", doc="20995276183", emision=2026-05-18, vence=2026-05-25, total="531.00"},
+]
+
+banco = [
+  {id="b1", fecha=2026-05-09, hora=08:12:51, texto="Pago YAPE de 19357", importe="920.40"},
+  {id="b2", fecha=2026-05-11, hora=21:06:18, texto="Pago YAPE de 19357", importe="354.00"},
+  {id="b3", fecha=2026-05-15, hora=16:00:29, texto="TRANSF.BCO.BBVA", importe="354.00"},
+  {id="b4", fecha=2026-05-25, hora=19:33:43, texto="Pago YAPE de 19357", importe="300.00"},
+]
+
+yape = [
+  {id="y1", fecha=2026-05-09, hora=08:12:50, origen="Marisol Cac*", mensaje="flores del evento", importe="920.40"},
+  {id="y2", fecha=2026-05-11, hora=21:06:17, origen="Marisol Cac*", mensaje="", importe="354.00"},
+  {id="y3", fecha=2026-05-25, hora=19:33:42, origen="Marisol Cac*", mensaje="a cuenta de la factura 27", importe="300.00"},
+]
+
+pago = [
+  {filas=["b1", "y1"], paga={"F001-22"="920.40"}},
+  {filas=["b2", "y2"], paga={"F001-20"="354.00"}},
+  {filas=["b3"], paga={"F001-25"="354.00"}},
+  {filas=["b4", "y3"], paga={"F001-27"="300.00"}},
+]

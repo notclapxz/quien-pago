@@ -1,0 +1,53 @@
+titulo = "Octubre de una importadora de equipos dentales que factura en dólares"
+corte = 2026-10-31
+
+factura = [
+  {numero="F001-695", cliente="Rayos X Dentales Nítida S.A.C.", doc="20994188762", emision=2026-08-27, vence=2026-09-26, total="483.80", moneda="USD"},
+  {numero="F001-702", cliente="Centro Odontológico Integral Misti S.A.C.", doc="20996814274", emision=2026-09-10, vence=2026-10-10, total="2183.00", moneda="USD"},
+  {numero="F001-703", cliente="Ortodoncia Avanzada del Centro E.I.R.L.", doc="20992749038", emision=2026-09-15, vence=2026-10-15, total="755.20", moneda="USD"},
+  {numero="F001-705", cliente="Instituto de Formación Dental Santa Apolonia S.A.C.", doc="20998361501", emision=2026-09-21, vence=2026-12-21, total="6372.00", moneda="USD", cuotas=[{vence=2026-10-21, importe="2124.00"}, {vence=2026-11-21, importe="2124.00"}, {vence=2026-12-21, importe="2124.00"}]},
+  {numero="F001-706", cliente="Clínica Dental Familiar Buen Diente S.R.L.", doc="20991957623", emision=2026-09-25, vence=2026-10-09, total="368.75", moneda="USD"},
+  {numero="F001-708", cliente="Depósito Dental Norteño S.A.C.", doc="20995423893", emision=2026-10-01, vence=2026-10-31, total="3492.80", moneda="USD", retencion=3},
+  {numero="F001-709", cliente="Valdivia Rospigliosi Úrsula", doc="10992851373", emision=2026-10-05, vence=2026-10-05, total="218.30", moneda="USD"},
+  {numero="F001-710", cliente="Grupo Dental Cordillera Sur S.A.C.", doc="20997602143", emision=2026-10-06, vence=2026-11-05, total="1321.60", moneda="USD"},
+  {numero="F001-711", cliente="Rayos X Dentales Nítida S.A.C.", doc="20994188762", emision=2026-10-09, vence=2026-11-08, total="9204.00", moneda="USD"},
+  {numero="F001-713", cliente="Centro Odontológico Integral Misti S.A.C.", doc="20996814274", emision=2026-10-14, vence=2026-11-13, total="507.40", moneda="USD"},
+  {numero="F001-714", cliente="Clínica Dental Familiar Buen Diente S.R.L.", doc="20991957623", emision=2026-10-16, vence=2026-10-30, total="316.24"},
+  {numero="F001-716", cliente="Ortodoncia Avanzada del Centro E.I.R.L.", doc="20992749038", emision=2026-10-20, vence=2026-11-19, total="755.20", moneda="USD"},
+  {numero="F001-717", cliente="Depósito Dental Norteño S.A.C.", doc="20995423893", emision=2026-10-22, vence=2026-11-21, total="1740.50", moneda="USD", retencion=3},
+]
+
+banco = [
+  {id="b1", fecha=2026-10-06, hora=10:12:09, texto="DE CLINICA DENTAL FAMI", importe="368.75", moneda="USD"},
+  {id="b2", fecha=2026-10-07, hora=11:20:33, texto="TRANSF.BCO.SCOTIABANK", importe="218.30", moneda="USD"},
+  {id="b3", fecha=2026-10-09, hora=15:44:50, texto="DE CTRO ODONTOLOGICO I", importe="2183.00", moneda="USD"},
+  {id="b4", fecha=2026-10-13, hora=10:05:12, texto="TRANFERENCIA CCE", importe="-5000.00", moneda="USD"},
+  {id="b5", fecha=2026-10-13, hora=10:31:47, texto="DE CAMBIO EXPRESO DIGI", importe="17190.00"},
+  {id="b6", fecha=2026-10-15, hora=12:08:26, texto="DE ORTODONCIA AVANZADA", importe="2591.85"},
+  {id="b7", fecha=2026-10-19, hora=10:02:15, texto="DE RAYOS X DENTALES NI", importe="483.80", moneda="USD"},
+  {id="b8", fecha=2026-10-20, hora=08:45:00, texto="EXTORNO TRANSFERENCIA", importe="-483.80", moneda="USD"},
+  {id="b9", fecha=2026-10-21, hora=09:37:58, texto="DE INSTITUTO DE FORMAC", importe="2124.00", moneda="USD"},
+  {id="b10", fecha=2026-10-22, hora=16:00:41, texto="TRANSF.BCO.BBVA", importe="316.24"},
+  {id="b11", fecha=2026-10-23, hora=11:26:03, texto="DE GRUPO DENTAL CORDIL", importe="1000.00", moneda="USD"},
+  {id="b12", fecha=2026-10-27, hora=10:49:35, texto="DE GRUPO DENTAL CORDIL", importe="321.60", moneda="USD"},
+  {id="b13", fecha=2026-10-28, hora=17:02:14, texto="DE DEPOSITO DENTAL NOR", importe="3388.02", moneda="USD"},
+  {id="b14", fecha=2026-10-29, hora=09:15:22, texto="DE NINAHUANCA SOTO ERI", importe="507.40", moneda="USD"},
+  {id="b15", fecha=2026-10-30, hora=12:40:00, texto="TRANFERENCIA CCE", importe="-3105.60"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F001-706"="368.75"}},
+  {filas=["b2"], paga={"F001-709"="218.30"}},
+  {filas=["b3"], paga={"F001-702"="2183.00"}},
+  {filas=["b5"], paga={}, que_es="ajeno"},
+  {filas=["b6"], paga={"F001-703"="2591.85"}},
+  {filas=["b7", "b8"], paga={}, que_es="devuelto"},
+  {filas=["b9"], paga={"F001-705"="2124.00"}},
+  {filas=["b10"], paga={"F001-714"="316.24"}},
+  {filas=["b11"], paga={"F001-710"="1000.00"}},
+  {filas=["b12"], paga={"F001-710"="321.60"}},
+  {filas=["b13"], paga={"F001-708"="3388.02"}},
+  {filas=["b14"], paga={"F001-713"="507.40"}},
+]
