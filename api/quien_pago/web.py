@@ -44,7 +44,7 @@ def _direccion() -> str:
 
 
 @cache
-def _ejemplo() -> LibroVista:
+def ejemplo_cruzado() -> LibroVista:
     caso = leer(EJEMPLO)
     resultado = cruzar(caso.facturas, caso.abonos, caso.corte, caso.conocidos)
     numeros = {d.pago.id: i for i, d in enumerate(resultado.pagos, 1)}
@@ -80,7 +80,7 @@ class PagoNuevo(BaseModel):
 def ejemplo(respuesta: Response) -> LibroVista:
     """El mes inventado, ya cruzado. Es igual para todos y no toca la base."""
     respuesta.headers["Cache-Control"] = "public, max-age=300, s-maxage=86400"
-    return _ejemplo()
+    return ejemplo_cruzado()
 
 
 @app.post("/api/libros", status_code=201)

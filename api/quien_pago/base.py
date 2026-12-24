@@ -5,6 +5,7 @@ algo se vuelve a correr el motor con lo que dijo la persona, y solo se escribe l
 deshace, no se borra.
 """
 
+import os
 from collections.abc import Callable, Iterable
 from datetime import date
 from pathlib import Path
@@ -333,3 +334,8 @@ class Libro:
         self.conexion.execute(
             "update pago set descarte = null, a_mano = true where libro = %s and id = %s", (self.id, pago)
         )
+
+
+if __name__ == "__main__":  # python -m quien_pago.base: crea las tablas en una base vacía
+    with conectar(os.environ["DATABASE_URL"]) as abierta:
+        crear_tablas(abierta)

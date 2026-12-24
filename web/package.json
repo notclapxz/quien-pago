@@ -3,6 +3,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && bun guiones/prerender.tsx",
+    "preview": "vite preview",
+    "test": "bun test"
+  },
   "dependencies": {
     "react": "19.3.1",
     "react-dom": "19.3.1"

@@ -1,0 +1,1107 @@
+{
+ "id": null,
+ "nombre": "Noviembre de una imprenta inventada",
+ "corte": "2026-11-30",
+ "cuentas": {
+  "pagos": 30,
+  "cuadran": 22,
+  "decides": 4,
+  "no_cuadran": 4,
+  "facturas_sin_pagar": 2
+ },
+ "pagos": [
+  {
+   "id": 1,
+   "fecha": "2026-11-04",
+   "texto": "Milagros Sot*",
+   "mensaje": "volantes",
+   "donde": "Yape y banco",
+   "importe": 23600,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "B001-87",
+     "cliente": "Milagros Soto Ramírez",
+     "total": 23600,
+     "moneda": "PEN",
+     "pone": 23600,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 2,
+   "fecha": "2026-11-06",
+   "texto": "DE ESTUDIO CONTABLE PA",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 29500,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "F001-221",
+     "cliente": "Estudio Contable Paz Rivas S.A.C.",
+     "total": 29500,
+     "moneda": "PEN",
+     "pone": 29500,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 3,
+   "fecha": "2026-11-06",
+   "texto": "ABON PLIN-LUCIA CAMPOS",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 18000,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "B001-88",
+     "cliente": "Lucía Campos Vera",
+     "total": 18000,
+     "moneda": "PEN",
+     "pone": 18000,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 4,
+   "fecha": "2026-11-07",
+   "texto": "DE TRANSPORTES CERRO B",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 103840,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "Pagó una cuota; faltan S/ 2,076.80.",
+   "partes": [
+    {
+     "factura": "F001-222",
+     "cliente": "Transportes Cerro Blanco S.A.C.",
+     "total": 354000,
+     "moneda": "PEN",
+     "pone": 103840,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 5,
+   "fecha": "2026-11-09",
+   "texto": "EFECTIVO00020999000154",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 88500,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "F001-235",
+     "cliente": "Librería Papel y Luna S.A.C.",
+     "total": 88500,
+     "moneda": "PEN",
+     "pone": 88500,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 6,
+   "fecha": "2026-11-09",
+   "texto": "Pedro Roj*",
+   "mensaje": "fact 89 gracias",
+   "donde": "Yape y banco",
+   "importe": 32000,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "factura_citada",
+   "frase": "Nombró la factura y el importe es exacto.",
+   "partes": [
+    {
+     "factura": "B001-89",
+     "cliente": "Pedro Rojas Luna",
+     "total": 32000,
+     "moneda": "PEN",
+     "pone": 32000,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 7,
+   "fecha": "2026-11-10",
+   "texto": "DE PANADERIA LA ESPIGA",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 84370,
+   "moneda": "PEN",
+   "grupo": "no_cuadra",
+   "regla": "devuelto",
+   "frase": "El banco lo echó atrás el 11 de noviembre: no cuenta como pago.",
+   "partes": [],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 8,
+   "fecha": "2026-11-12",
+   "texto": "DE PANADERIA LA ESPIGA",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 84370,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "F001-238",
+     "cliente": "Panadería La Espiga S.A.C.",
+     "total": 84370,
+     "moneda": "PEN",
+     "pone": 84370,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 9,
+   "fecha": "2026-11-12",
+   "texto": "DE BOTICA SAN GABRIEL",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 47200,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "F001-234",
+     "cliente": "Botica San Gabriel E.I.R.L.",
+     "total": 47200,
+     "moneda": "PEN",
+     "pone": 47200,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 10,
+   "fecha": "2026-11-13",
+   "texto": "Julio Men*",
+   "mensaje": "tarjetas",
+   "donde": "Yape y banco",
+   "importe": 9500,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "B001-91",
+     "cliente": "Julio Mendoza Ríos",
+     "total": 9500,
+     "moneda": "PEN",
+     "pone": 9500,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 11,
+   "fecha": "2026-11-14",
+   "texto": "DE BOTICA SAN GABRIEL",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 47200,
+   "moneda": "PEN",
+   "grupo": "no_cuadra",
+   "regla": "repetido",
+   "frase": "Mira si pagó dos veces: la F001-234 ya la había pagado el 12 de noviembre, por el mismo importe.",
+   "partes": [],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 12,
+   "fecha": "2026-11-14",
+   "texto": "EFECTIVOANA TORRES VEG",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 41300,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "B001-90",
+     "cliente": "Ana Torres Vega",
+     "total": 41300,
+     "moneda": "PEN",
+     "pone": 41300,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 13,
+   "fecha": "2026-11-16",
+   "texto": "DE GIMNASIO PUNTO FUER",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 50000,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "en_partes",
+   "frase": "Con 2 pagos completó la F001-239.",
+   "partes": [
+    {
+     "factura": "F001-239",
+     "cliente": "Gimnasio Punto Fuerte S.A.C.",
+     "total": 118000,
+     "moneda": "PEN",
+     "pone": 50000,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 14,
+   "fecha": "2026-11-16",
+   "texto": "DE IZIPAY SAC",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 120431,
+   "moneda": "PEN",
+   "grupo": "aparte",
+   "regla": "no_es_cobro",
+   "frase": "Es lo que liquida Izipay por ventas con tarjeta, no el pago de una factura.",
+   "partes": [],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 15,
+   "fecha": "2026-11-17",
+   "texto": "Karina Sal*",
+   "mensaje": "",
+   "donde": "Yape y banco",
+   "importe": 14850,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "B001-92",
+     "cliente": "Karina Salas Ponce",
+     "total": 14850,
+     "moneda": "PEN",
+     "pone": 14850,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 16,
+   "fecha": "2026-11-18",
+   "texto": "TRANSF.BCO.BBVA",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 76700,
+   "moneda": "PEN",
+   "grupo": "decide",
+   "regla": "sin_nombre",
+   "frase": "El banco no dice quién pagó, y el importe es justo el de una factura.",
+   "partes": [],
+   "opciones": [
+    {
+     "clave": "F001-245:76700:0",
+     "facturas": [
+      "F001-245"
+     ],
+     "cliente": "Veterinaria Patitas S.A.C.",
+     "nota": "",
+     "total": 76700,
+     "moneda": "PEN"
+    }
+   ],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 17,
+   "fecha": "2026-11-19",
+   "texto": "Rosa Qui*",
+   "mensaje": "gracias",
+   "donde": "Yape y banco",
+   "importe": 35000,
+   "moneda": "PEN",
+   "grupo": "no_cuadra",
+   "regla": "sin_pistas",
+   "frase": "«Rosa Qui» no es ninguno de tus clientes, y no encontré una factura de ese importe.",
+   "partes": [],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 18,
+   "fecha": "2026-11-20",
+   "texto": "DE SUPERMERCADOS TRES",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 343380,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto, menos S/ 106.20 de retención.",
+   "partes": [
+    {
+     "factura": "F001-237",
+     "cliente": "Supermercados Tres Esquinas S.A.",
+     "total": 354000,
+     "moneda": "PEN",
+     "pone": 343380,
+     "descontado": 10620
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 19,
+   "fecha": "2026-11-20",
+   "texto": "Diego Hua*",
+   "mensaje": "sellos",
+   "donde": "Yape y banco",
+   "importe": 26000,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "B001-93",
+     "cliente": "Diego Huamán Cruz",
+     "total": 26000,
+     "moneda": "PEN",
+     "pone": 26000,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 20,
+   "fecha": "2026-11-21",
+   "texto": "Juan Per*",
+   "mensaje": "",
+   "donde": "Yape y banco",
+   "importe": 59000,
+   "moneda": "PEN",
+   "grupo": "decide",
+   "regla": "sin_nombre",
+   "frase": "«Juan Per» no es ninguno de tus clientes, y el importe es justo el de 2 facturas.",
+   "partes": [],
+   "opciones": [
+    {
+     "clave": "F001-233:59000:0",
+     "facturas": [
+      "F001-233"
+     ],
+     "cliente": "Restaurante El Farol S.A.C.",
+     "nota": "",
+     "total": 59000,
+     "moneda": "PEN"
+    },
+    {
+     "clave": "F001-241:59000:0",
+     "facturas": [
+      "F001-241"
+     ],
+     "cliente": "Taller Mecánico Ochoa E.I.R.L.",
+     "nota": "",
+     "total": 59000,
+     "moneda": "PEN"
+    }
+   ],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 21,
+   "fecha": "2026-11-22",
+   "texto": "DE TRANSPORTES CERRO B",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 103840,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "Pagó una cuota; faltan S/ 1,038.40.",
+   "partes": [
+    {
+     "factura": "F001-222",
+     "cliente": "Transportes Cerro Blanco S.A.C.",
+     "total": 354000,
+     "moneda": "PEN",
+     "pone": 103840,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 22,
+   "fecha": "2026-11-23",
+   "texto": "TRANSF.BCO.INTERBANK",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 141600,
+   "moneda": "PEN",
+   "grupo": "decide",
+   "regla": "sin_nombre",
+   "frase": "El banco no dice quién pagó, y el importe es justo el de una factura.",
+   "partes": [],
+   "opciones": [
+    {
+     "clave": "F001-246:141600:0",
+     "facturas": [
+      "F001-246"
+     ],
+     "cliente": "Café Tostado Lento S.A.C.",
+     "nota": "",
+     "total": 141600,
+     "moneda": "PEN"
+    }
+   ],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 23,
+   "fecha": "2026-11-23",
+   "texto": "DE EDITORIAL PATA DE G",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 42000,
+   "moneda": "USD",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "F001-243",
+     "cliente": "Editorial Pata de Gallo S.A.C.",
+     "total": 42000,
+     "moneda": "USD",
+     "pone": 42000,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 24,
+   "fecha": "2026-11-24",
+   "texto": "DE CLINICA SANTA EMILI",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 97000,
+   "moneda": "PEN",
+   "grupo": "decide",
+   "regla": "no_completa",
+   "frase": "Es de Clínica Santa Emilia S.A.C., y el importe no cierra.",
+   "partes": [],
+   "opciones": [
+    {
+     "clave": "F001-242:97000:3000",
+     "facturas": [
+      "F001-242"
+     ],
+     "cliente": "Clínica Santa Emilia S.A.C.",
+     "nota": "parece que descontó 3 % de retención",
+     "total": 100000,
+     "moneda": "PEN"
+    },
+    {
+     "clave": "F001-242:97000:0",
+     "facturas": [
+      "F001-242"
+     ],
+     "cliente": "Clínica Santa Emilia S.A.C.",
+     "nota": "a cuenta",
+     "total": 100000,
+     "moneda": "PEN"
+    }
+   ],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 25,
+   "fecha": "2026-11-24",
+   "texto": "Elena Par*",
+   "mensaje": "",
+   "donde": "Yape y banco",
+   "importe": 7500,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "B001-94",
+     "cliente": "Elena Paredes Gil",
+     "total": 7500,
+     "moneda": "PEN",
+     "pone": 7500,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 26,
+   "fecha": "2026-11-25",
+   "texto": "DE HOTEL MIRADOR DEL S",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 230100,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "Pagó 2 facturas juntas.",
+   "partes": [
+    {
+     "factura": "F001-232",
+     "cliente": "Hotel Mirador del Sur S.R.L.",
+     "total": 64900,
+     "moneda": "PEN",
+     "pone": 64900,
+     "descontado": 0
+    },
+    {
+     "factura": "F001-244",
+     "cliente": "Hotel Mirador del Sur S.R.L.",
+     "total": 165200,
+     "moneda": "PEN",
+     "pone": 165200,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 27,
+   "fecha": "2026-11-26",
+   "texto": "DE GIMNASIO PUNTO FUER",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 68000,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "en_partes",
+   "frase": "Con 2 pagos completó la F001-239.",
+   "partes": [
+    {
+     "factura": "F001-239",
+     "cliente": "Gimnasio Punto Fuerte S.A.C.",
+     "total": 118000,
+     "moneda": "PEN",
+     "pone": 68000,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 28,
+   "fecha": "2026-11-26",
+   "texto": "TRANSF.BCO.SCOTIABANK",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 64000,
+   "moneda": "PEN",
+   "grupo": "no_cuadra",
+   "regla": "sin_pistas",
+   "frase": "El banco no dice quién pagó, y no encontré una factura de ese importe.",
+   "partes": [],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 29,
+   "fecha": "2026-11-27",
+   "texto": "DE OPTICA BUENA VISTA",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 47200,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto.",
+   "partes": [
+    {
+     "factura": "F001-248",
+     "cliente": "Óptica Buena Vista E.I.R.L.",
+     "total": 47200,
+     "moneda": "PEN",
+     "pone": 47200,
+     "descontado": 0
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 30,
+   "fecha": "2026-11-27",
+   "texto": "DE INVERSIONES DINAMAR",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 218100,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto, menos S/ 297.00 de detracción.",
+   "partes": [
+    {
+     "factura": "F001-247",
+     "cliente": "Inversiones Dinamarca S.A.C.",
+     "total": 247800,
+     "moneda": "PEN",
+     "pone": 218100,
+     "descontado": 29700
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 31,
+   "fecha": "2026-11-28",
+   "texto": "DE CONSTRUCTORA LOS AL",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 415400,
+   "moneda": "PEN",
+   "grupo": "cuadra",
+   "regla": "unica",
+   "frase": "El importe es exacto, menos S/ 566.00 de detracción.",
+   "partes": [
+    {
+     "factura": "F001-231",
+     "cliente": "Constructora Los Álamos S.A.C.",
+     "total": 472000,
+     "moneda": "PEN",
+     "pone": 415400,
+     "descontado": 56600
+    }
+   ],
+   "opciones": [],
+   "decidido_por_ti": false
+  },
+  {
+   "id": 32,
+   "fecha": "2026-11-30",
+   "texto": "INTERES GANADO",
+   "mensaje": "",
+   "donde": "banco",
+   "importe": 42,
+   "moneda": "PEN",
+   "grupo": "aparte",
+   "regla": "no_es_cobro",
+   "frase": "Es un movimiento del banco, no el pago de una factura.",
+   "partes": [],
+   "opciones": [],
+   "decidido_por_ti": false
+  }
+ ],
+ "facturas": [
+  {
+   "numero": "F001-221",
+   "cliente": "Estudio Contable Paz Rivas S.A.C.",
+   "emision": "2026-10-05",
+   "vence": "2026-10-20",
+   "total": 29500,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "B001-87",
+   "cliente": "Milagros Soto Ramírez",
+   "emision": "2026-11-04",
+   "vence": "2026-11-04",
+   "total": 23600,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "B001-88",
+   "cliente": "Lucía Campos Vera",
+   "emision": "2026-11-06",
+   "vence": "2026-11-06",
+   "total": 18000,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "B001-89",
+   "cliente": "Pedro Rojas Luna",
+   "emision": "2026-11-09",
+   "vence": "2026-11-09",
+   "total": 32000,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "B001-90",
+   "cliente": "Ana Torres Vega",
+   "emision": "2026-11-11",
+   "vence": "2026-11-11",
+   "total": 41300,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "F001-238",
+   "cliente": "Panadería La Espiga S.A.C.",
+   "emision": "2026-11-05",
+   "vence": "2026-11-12",
+   "total": 84370,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "B001-91",
+   "cliente": "Julio Mendoza Ríos",
+   "emision": "2026-11-13",
+   "vence": "2026-11-13",
+   "total": 9500,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "F001-236",
+   "cliente": "Colegio Los Nogales S.A.C.",
+   "emision": "2026-11-05",
+   "vence": "2026-11-15",
+   "total": 118000,
+   "moneda": "PEN",
+   "falta": 118000,
+   "grupo": "sin_pagar",
+   "frase": "Venció hace 15 días y no encontré su pago. Antes de reclamarle, aclara el dinero sin dueño."
+  },
+  {
+   "numero": "F001-232",
+   "cliente": "Hotel Mirador del Sur S.R.L.",
+   "emision": "2026-11-02",
+   "vence": "2026-11-17",
+   "total": 64900,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "B001-92",
+   "cliente": "Karina Salas Ponce",
+   "emision": "2026-11-17",
+   "vence": "2026-11-17",
+   "total": 14850,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "F001-233",
+   "cliente": "Restaurante El Farol S.A.C.",
+   "emision": "2026-11-03",
+   "vence": "2026-11-18",
+   "total": 59000,
+   "moneda": "PEN",
+   "falta": 59000,
+   "grupo": "en_pregunta",
+   "frase": "Hay un pago por aclarar que podría ser suyo."
+  },
+  {
+   "numero": "F001-234",
+   "cliente": "Botica San Gabriel E.I.R.L.",
+   "emision": "2026-11-03",
+   "vence": "2026-11-18",
+   "total": 47200,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "F001-235",
+   "cliente": "Librería Papel y Luna S.A.C.",
+   "emision": "2026-11-04",
+   "vence": "2026-11-19",
+   "total": 88500,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "B001-93",
+   "cliente": "Diego Huamán Cruz",
+   "emision": "2026-11-19",
+   "vence": "2026-11-19",
+   "total": 26000,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "F001-240",
+   "cliente": "Estudio Contable Paz Rivas S.A.C.",
+   "emision": "2026-11-06",
+   "vence": "2026-11-21",
+   "total": 29500,
+   "moneda": "PEN",
+   "falta": 29500,
+   "grupo": "sin_pagar",
+   "frase": "Venció hace 9 días y no encontré su pago."
+  },
+  {
+   "numero": "F001-241",
+   "cliente": "Taller Mecánico Ochoa E.I.R.L.",
+   "emision": "2026-11-07",
+   "vence": "2026-11-22",
+   "total": 59000,
+   "moneda": "PEN",
+   "falta": 59000,
+   "grupo": "en_pregunta",
+   "frase": "Hay un pago por aclarar que podría ser suyo."
+  },
+  {
+   "numero": "B001-94",
+   "cliente": "Elena Paredes Gil",
+   "emision": "2026-11-23",
+   "vence": "2026-11-23",
+   "total": 7500,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "F001-242",
+   "cliente": "Clínica Santa Emilia S.A.C.",
+   "emision": "2026-11-09",
+   "vence": "2026-11-24",
+   "total": 100000,
+   "moneda": "PEN",
+   "falta": 100000,
+   "grupo": "en_pregunta",
+   "frase": "Hay un pago por aclarar que podría ser suyo."
+  },
+  {
+   "numero": "F001-243",
+   "cliente": "Editorial Pata de Gallo S.A.C.",
+   "emision": "2026-11-09",
+   "vence": "2026-11-24",
+   "total": 42000,
+   "moneda": "USD",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "F001-244",
+   "cliente": "Hotel Mirador del Sur S.R.L.",
+   "emision": "2026-11-10",
+   "vence": "2026-11-25",
+   "total": 165200,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "F001-245",
+   "cliente": "Veterinaria Patitas S.A.C.",
+   "emision": "2026-11-10",
+   "vence": "2026-11-25",
+   "total": 76700,
+   "moneda": "PEN",
+   "falta": 76700,
+   "grupo": "en_pregunta",
+   "frase": "Hay un pago por aclarar que podría ser suyo."
+  },
+  {
+   "numero": "F001-239",
+   "cliente": "Gimnasio Punto Fuerte S.A.C.",
+   "emision": "2026-11-06",
+   "vence": "2026-11-26",
+   "total": 118000,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "F001-246",
+   "cliente": "Café Tostado Lento S.A.C.",
+   "emision": "2026-11-11",
+   "vence": "2026-11-26",
+   "total": 141600,
+   "moneda": "PEN",
+   "falta": 141600,
+   "grupo": "en_pregunta",
+   "frase": "Hay un pago por aclarar que podría ser suyo."
+  },
+  {
+   "numero": "F001-248",
+   "cliente": "Óptica Buena Vista E.I.R.L.",
+   "emision": "2026-11-13",
+   "vence": "2026-11-28",
+   "total": 47200,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada."
+  },
+  {
+   "numero": "F001-231",
+   "cliente": "Constructora Los Álamos S.A.C.",
+   "emision": "2026-11-02",
+   "vence": "2026-12-02",
+   "total": 472000,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada, menos S/ 566.00 de detracción."
+  },
+  {
+   "numero": "F001-250",
+   "cliente": "Restaurante El Farol S.A.C.",
+   "emision": "2026-11-17",
+   "vence": "2026-12-02",
+   "total": 35400,
+   "moneda": "PEN",
+   "falta": 35400,
+   "grupo": "por_vencer",
+   "frase": "Vence el 2 de diciembre y no encontré su pago. Antes de reclamarle, aclara el dinero sin dueño."
+  },
+  {
+   "numero": "F001-251",
+   "cliente": "Clínica Santa Emilia S.A.C.",
+   "emision": "2026-11-18",
+   "vence": "2026-12-03",
+   "total": 70800,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "anulada",
+   "frase": "Está anulada: no se cobra."
+  },
+  {
+   "numero": "F001-237",
+   "cliente": "Supermercados Tres Esquinas S.A.",
+   "emision": "2026-11-05",
+   "vence": "2026-12-05",
+   "total": 354000,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada, menos S/ 106.20 de retención."
+  },
+  {
+   "numero": "F001-222",
+   "cliente": "Transportes Cerro Blanco S.A.C.",
+   "emision": "2026-10-08",
+   "vence": "2026-12-07",
+   "total": 354000,
+   "moneda": "PEN",
+   "falta": 103840,
+   "grupo": "por_vencer",
+   "frase": "Faltan S/ 1,038.40. Vence el 7 de diciembre. Antes de reclamarle, aclara el dinero sin dueño."
+  },
+  {
+   "numero": "F001-247",
+   "cliente": "Inversiones Dinamarca S.A.C.",
+   "emision": "2026-11-12",
+   "vence": "2026-12-12",
+   "total": 247800,
+   "moneda": "PEN",
+   "falta": 0,
+   "grupo": "pagada",
+   "frase": "Pagada, menos S/ 297.00 de detracción."
+  },
+  {
+   "numero": "F001-249",
+   "cliente": "Constructora Los Álamos S.A.C.",
+   "emision": "2026-11-16",
+   "vence": "2026-12-16",
+   "total": 236000,
+   "moneda": "PEN",
+   "falta": 207680,
+   "grupo": "por_vencer",
+   "frase": "Vence el 16 de diciembre y no encontré su pago. Antes de reclamarle, aclara el dinero sin dueño."
+  }
+ ]
+}
