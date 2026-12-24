@@ -31,7 +31,7 @@
       "root": "api/",
       "entrypoint": "quien_pago/web.py",
       "functions": {
-        "quien_pago/web.py": { "maxDuration": 20, "excludeFiles": "{pruebas/**,sql/**,.venv/**}" }
+        "quien_pago/web.py": { "maxDuration": 20 }
       }
     }
   },

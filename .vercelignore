@@ -1,0 +1,6 @@
+casos/
+.github/
+api/pruebas/
+api/.venv/
+web/node_modules/
+web/dist/
