@@ -3,6 +3,10 @@
 Junta lo que entró al banco y al Yape con las facturas de una empresa peruana, dice qué pago paga qué factura y señala lo que no cuadra:
 la que nadie pagó, la que pagaron dos veces, el dinero que no es de ninguna.
 
+![Llegaron 30 pagos: 22 cuadran, 4 los decides tú y 4 no. Debajo, cada pago junto a la factura que podría ser suya](captura.jpg)
+
+La captura es de la demo: la imprenta, sus clientes y los importes son inventados.
+
 Python (FastAPI), PostgreSQL y React con TypeScript. Sin inteligencia artificial: son reglas, y cada cruce dice por qué se hizo.
 
 ## Por qué no basta con buscar el mismo importe
@@ -78,6 +82,11 @@ prueba con miles de entradas al azar.
 ```sh
 cd api && DATABASE_URL_PRUEBAS=$DATABASE_URL uv run pytest
 ```
+
+## La demo
+
+Cada visita trabaja sobre su copia, que se borra al día, y la portada se lee aunque la base esté caída. Como la abre cualquiera, tiene topes:
+30 copias y 300 peticiones por visitante cada 10 minutos, y 100 cambios por copia ([pruebas](api/pruebas/test_bordes.py)).
 
 ## Lo que no hace
 
