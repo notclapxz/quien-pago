@@ -153,7 +153,7 @@ export function App() {
           {[
             ...pagos('no_cuadra').map((p) => (
               <Fila key={p.id} izq={<Llego pago={p} />} marca={<Circulo />} porque={p.frase}>
-                {p.regla === 'sin_pistas' ? (
+                {p.regla === 'sin_pistas' || p.regla === 'sin_deuda' ? (
                   <Asignar pago={p} facturas={libro.facturas} ocupado={ocupado} decidir={decidir} />
                 ) : (
                   <div className="vacio">Ninguna factura</div>

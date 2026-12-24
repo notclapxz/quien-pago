@@ -15,6 +15,7 @@ def test_no_afirma_nada_falso(ruta: Path) -> None:
 
 # Lo que cruza solo en cada caso. Si baja, el motor se volvió más miedoso; si sube, hay que mirar por qué.
 SOLOS = {
+    "a-medio-pagar-no-es-igual": 1,
     "cuotas": 2,
     "detraccion-en-soles-enteros": 2,
     "dolares-pagados-en-soles": 1,
@@ -22,12 +23,15 @@ SOLOS = {
     "dos-facturas-iguales": 2,
     "el-banco-lo-echa-atras": 1,
     "en-partes": 3,
+    "justo-la-mitad-de-otra": 0,
     "lo-que-no-es-de-una-factura": 0,
     "no-se-sabe-quien": 0,
+    "otro-con-parte-del-nombre": 0,
     "paga-de-menos": 1,
     "paga-dos-veces": 1,
     "retenciones": 2,
     "suma-por-casualidad": 0,
+    "un-pago-sin-nombre-llego-antes": 0,
     "ya-lo-conoce": 1,
     "yape-en-los-dos-archivos": 2,
 }

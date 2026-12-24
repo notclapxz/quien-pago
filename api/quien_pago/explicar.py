@@ -33,7 +33,8 @@ def poco_comun(importe: int) -> bool:
 
 def _iguales(cuenta: Cuenta) -> tuple[object, ...]:
     """Dos facturas con la misma huella son intercambiables: mismo cliente y mismos importes posibles."""
-    return cuenta.factura.doc, cuenta.factura.moneda, cuenta.pendiente, cuenta.netos
+    # Una a medio pagar no es igual que una entera, aunque ahora les falte lo mismo.
+    return cuenta.factura.doc, cuenta.factura.moneda, cuenta.cobrado > 0, cuenta.pendiente, cuenta.netos
 
 
 def _parte(cuenta: Cuenta, neto: Neto) -> Parte:

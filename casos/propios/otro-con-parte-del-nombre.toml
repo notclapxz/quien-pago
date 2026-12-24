@@ -1,0 +1,7 @@
+titulo = "Juan Soto no es Lucía Juan Soto: comparte palabras y no es ella"
+corte = 2026-11-30
+factura = [
+  {numero="F001-150", cliente="Lucía Juan Soto Mendoza", doc="99000006", emision=2026-11-02, vence=2026-11-10, total="431.70"},
+]
+banco = [{id="b1", fecha=2026-11-12, texto="DE JUAN SOTO", importe="431.70"}]
+pago = [{filas=["b1"], que_es="ajeno"}]

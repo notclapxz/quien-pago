@@ -5,8 +5,9 @@ from collections.abc import Iterable, Sequence
 from dataclasses import replace
 from decimal import Decimal
 
+from quien_pago.cruces import otra_lectura
 from quien_pago.dinero import SIMBOLO, escribir, porcentaje
-from quien_pago.esperado import Cuenta
+from quien_pago.esperado import CASI, NO_DECLARADOS, Cuenta
 from quien_pago.explicar import explicaciones, poco_comun
 from quien_pago.mesa import Mesa, apto
 from quien_pago.modelo import (
@@ -21,11 +22,7 @@ from quien_pago.textos import dia
 
 DIAS_REPETIDO = 10
 OPCIONES = 6
-CASI = 100  # céntimos: hasta un sol de diferencia se propone, y se dice
 CAMBIO = (Decimal("3.0"), Decimal("4.5"))  # soles por dólar que se dan por posibles al proponer
-# Descuentos que un cliente hace aunque la factura no los declare. Solo sirven para proponer.
-NO_DECLARADOS = ((Decimal(3), "retención"), (Decimal(8), "retención"), (Decimal(12), "detracción"),
-                 (Decimal(10), "detracción"), (Decimal(4), "detracción"))  # fmt: skip
 
 
 def _opcion(partes: Sequence[Parte], nota: str = "") -> Opcion:
@@ -101,22 +98,22 @@ def _antes_de_emitir(mesa: Mesa, pago: Pago, clientes: Iterable[str] | None) -> 
     ]
 
 
-def _opciones(mesa: Mesa, pago: Pago) -> tuple[list[Opcion], int]:
-    """Lo que podría ser, de lo más a lo menos probable, y cuántas de esas opciones son exactas."""
+def _opciones(mesa: Mesa, pago: Pago, de: frozenset[str]) -> tuple[list[Opcion], int]:
+    """Lo que podría ser, de lo más a lo menos probable, y cuántas son exactas. «de» son los clientes; vacío, todos."""
     q = mesa.quienes[pago.id]
-    grupos = [[d] for d in sorted(q.clientes)] or [[d] for d in sorted({f.doc for f in mesa.facturas.values()})]
-    clientes = q.clientes or None
+    grupos = [[d] for d in sorted(de)] or [[d] for d in sorted({f.doc for f in mesa.facturas.values()})]
+    clientes = de or None
     exactas: list[Opcion] = []
     for doc in grupos:
         for e in explicaciones(pago.importe, pago.fecha, mesa.abiertas(pago, doc)):
             # Sin saber quién paga, una suma cualquiera es casualidad.
-            if q.clientes or len(e.partes) == 1 or (e.con_sentido and poco_comun(pago.importe)):
+            if de or len(e.partes) == 1 or (e.con_sentido and poco_comun(pago.importe)):
                 exactas.append(_opcion(e.partes))
     exactas.sort(key=lambda o: (not {p.factura for p in o.partes} & q.citadas, len(o.partes)))
     resto = _antes_de_emitir(mesa, pago, clientes)
     abiertas = mesa.abiertas(pago, clientes)
     resto += _casi(mesa, pago, abiertas) + _otra_moneda(mesa, pago, clientes)
-    if q.clientes and not exactas:
+    if de and not exactas:
         citadas = [c for c in abiertas if c.factura.numero in q.citadas]
         resto += _parciales(mesa, pago, citadas) if citadas else []
         for doc in grupos:
@@ -165,6 +162,8 @@ def marcar_repetidos(mesa: Mesa) -> None:
         anterior = _anterior_igual(mesa, pago, mesa.quienes[pago.id].clientes)
         if anterior is None or anterior.regla == "persona" or not _es_repetido(mesa, pago, anterior):
             continue
+        if not mesa.quienes[pago.id].citadas and _opciones(mesa, pago, frozenset())[1]:
+            continue  # el importe es justo el de una factura de otro cliente: quizá pagó por él
         repetido = pago
         if pago.cuando < anterior.pago.cuando:
             # El que sobra es el segundo, aunque el primero no dijera qué pagaba.
@@ -186,7 +185,10 @@ def preguntar(mesa: Mesa, pago: Pago) -> DecisionPago:
         que = f"Es lo que liquida {q.pasarela} por ventas con tarjeta" if q.pasarela else "Es un movimiento del banco"
         return DecisionPago(pago, Veredicto.SIN_FACTURA, f"{que}, no el pago de una factura.", "no_es_cobro")
 
-    opciones, exactas = _opciones(mesa, pago)
+    opciones, exactas = _opciones(mesa, pago, q.clientes)
+    sin_deuda = q.seguro and not opciones
+    if sin_deuda:
+        opciones, exactas = _opciones(mesa, pago, frozenset())
     igual = _anterior_igual(mesa, pago, q.clientes or None)
     cola = f" Ojo: el {dia(igual.pago.fecha)} llegó otro pago igual." if igual else ""
 
@@ -207,16 +209,18 @@ def preguntar(mesa: Mesa, pago: Pago) -> DecisionPago:
         return decide(Veredicto.PREGUNTA, "Nombra una factura que no encuentro en la lista.", "cita_perdida")
     if q.seguro:
         cliente = next(f.cliente for f in mesa.facturas.values() if f.doc in q.clientes)
+        if sin_deuda:
+            frase = f"Parece de {cliente}, que no tenía nada por pagar."
+            if opciones:
+                frase += " Quizá pagó por otro." if exactas else " Lo que más se acerca es esto."
+            return decide(Veredicto.PREGUNTA, frase, "sin_deuda")
         if exactas:
-            frase = (
-                "El importe calza de más de una manera."
-                if exactas > 1
-                else "El importe calza, pero puede ser casualidad."
-            )
+            frase = "El importe calza de más de una manera."
+            if exactas == 1:
+                numeros = frozenset(p.factura for p in opciones[0].partes)
+                frase = otra_lectura(mesa, pago, numeros) or "El importe calza, pero puede ser casualidad."
             return decide(Veredicto.PREGUNTA, frase, "varias")
-        if opciones:
-            return decide(Veredicto.NO_COMPLETA, f"Es de {cliente}, y el importe no cierra.", "no_completa")
-        return decide(Veredicto.SIN_FACTURA, f"Es de {cliente}, que no tenía nada por pagar.", "sin_deuda")
+        return decide(Veredicto.NO_COMPLETA, f"Es de {cliente}, y el importe no cierra.", "no_completa")
     if q.clientes:
         return decide(Veredicto.PREGUNTA, "El nombre puede ser de más de un cliente.", "varios_clientes")
     de = f"«{q.nombre.title()}» no es ninguno de tus clientes" if q.nombre else "El banco no dice quién pagó"
@@ -235,7 +239,7 @@ def cruzar_sin_nombre(mesa: Mesa) -> None:
         dudoso = pago.devuelto or pago.quiza_devuelto or pago.quiza_repetida or pago.id in mesa.a_mano
         if dudoso or q != Quien() or not poco_comun(pago.importe):
             continue
-        opciones, exactas = _opciones(mesa, pago)
+        opciones, exactas = _opciones(mesa, pago, frozenset())
         if exactas == 1 == len(opciones) and _anterior_igual(mesa, pago, None) is None:
             for parte in opciones[0].partes:
                 quieren[parte.factura].append((pago, opciones[0]))

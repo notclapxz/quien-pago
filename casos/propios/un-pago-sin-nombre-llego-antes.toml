@@ -1,0 +1,13 @@
+titulo = "Antes de su pago llegó otro igual sin nombre: el segundo puede ser un repetido, así que se pregunta"
+corte = 2026-11-30
+factura = [
+  {numero="F001-140", cliente="Karina Salas Díaz", doc="99000005", emision=2026-11-02, vence=2026-11-10, total="885.00"},
+]
+banco = [
+  {id="b1", fecha=2026-11-12, hora=10:00:00, texto="TRANSF.BCO.INTERBANK", importe="885.00"},
+  {id="b2", fecha=2026-11-14, hora=10:00:00, texto="DE KARINA SALAS DIAZ", importe="885.00"},
+]
+pago = [
+  {filas=["b1"], paga={"F001-140"="885.00"}, ambiguo=true},
+  {filas=["b2"], que_es="repetido", ambiguo=true},
+]

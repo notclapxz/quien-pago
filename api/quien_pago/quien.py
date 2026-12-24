@@ -67,7 +67,7 @@ class Nombre:
     palabras: tuple[str, ...]
     cortado: bool  # la última palabra puede estar a medias
 
-    def cabe_en(self, cliente: str) -> bool:
+    def cabe_en(self, cliente: str, persona: bool = False) -> bool:
         """Cada palabra es una palabra distinta del cliente; la última, si está cortada, el comienzo de una."""
         suyas = normalizar(cliente).split()
         libres = [p for p in suyas if p not in ENLACES]
@@ -89,10 +89,24 @@ class Nombre:
                 coinciden.append(ultima)
             elif not any(p.startswith(ultima) for p in suyas if p in ENLACES):
                 return False
+        if persona and not self._en_orden([p for p in suyas if p not in ENLACES]):
+            return False
         # «CONSTRUCTORA L» cabe en muchas; «JUAN», también. Hacen falta tres letras propias, y dos palabras o el nombre
         # entero. Los enlaces cuentan: «LOS AL» distingue más que «AL».
         propias = sum(len(p) for p in self.palabras if p not in GENERICAS)
         return propias >= 3 and (len(coinciden) >= 2 or all(p in GENERICAS for p in libres))
+
+    def _en_orden(self, suyas: list[str]) -> bool:
+        """Una persona empieza por su primer nombre o por su primer apellido, y no se salta el comienzo.
+
+        «Juan Soto» no es «Lucía Juan Soto». El registro y el banco pueden poner los apellidos delante o detrás.
+        """
+        mias = [p for p in self.palabras if p not in ENLACES]
+        for orden in (suyas, suyas[2:] + suyas[:2], suyas[-2:] + suyas[:-2]):
+            quedan = iter(orden)
+            if mias and orden[0].startswith(mias[0]) and all(any(s.startswith(m) for s in quedan) for m in mias):
+                return True
+        return False
 
 
 def nombre_en(fila: Abono) -> Nombre | None:
@@ -162,6 +176,10 @@ def _mismo_documento(doc: str, cliente: str) -> bool:
     return len(dni) == 8 and len(ruc) == 11 and ruc.startswith("10") and ruc[2:10] == dni
 
 
+def _es_persona(doc: str) -> bool:
+    return len(doc) == 8 or not doc.startswith("20")
+
+
 def se_puede_recordar(fila: Abono) -> bool:
     """Una glosa sin nombre, o «Pago YAPE de 19345», la comparten muchos: no sirve para la próxima vez."""
     return nombre_en(fila) is not None
@@ -189,7 +207,7 @@ def quien(pago: Pago, facturas: Sequence[Factura], conocidos: Iterable[Conocido]
         if leido is None:
             continue
         nombre = nombre or " ".join(leido.palabras)
-        suyos = {doc for doc, cliente in clientes.items() if leido.cabe_en(cliente)}
+        suyos = {doc for doc, cliente in clientes.items() if leido.cabe_en(cliente, _es_persona(doc))}
         suyos |= aprendido.get(normalizar(fila.texto), set()) & clientes.keys()
         if suyos:
             senales.append(frozenset(suyos))

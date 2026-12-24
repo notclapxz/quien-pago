@@ -1,0 +1,8 @@
+titulo = "El importe es el de una factura y también el adelanto de la mitad de otra"
+corte = 2026-11-30
+factura = [
+  {numero="F001-160", cliente="Diego Mendoza Díaz", doc="99000007", emision=2026-11-02, vence=2026-11-10, total="3540.00"},
+  {numero="F001-161", cliente="Diego Mendoza Díaz", doc="99000007", emision=2026-11-12, vence=2026-12-12, total="1770.00"},
+]
+banco = [{id="b1", fecha=2026-11-14, texto="DE DIEGO MENDOZA DIAZ", importe="1770.00"}]
+pago = [{filas=["b1"], paga={"F001-160"="1770.00"}, ambiguo=true}]

@@ -20,7 +20,8 @@ def _cabria(mesa: Mesa, decision: DecisionPago, cuenta: Cuenta) -> bool:
     if f.emision > pago.fecha or f.moneda != pago.moneda:
         return False
     clientes = mesa.quienes[pago.id].clientes
-    return f.doc in clientes if clientes else pago.importe <= cuenta.pendiente
+    # Sin saber quién paga puede ser suyo entero, una parte o junto con otras. Y hay quien paga por otro.
+    return not clientes or f.doc in clientes or any(n.importe == pago.importe for n in cuenta.netos)
 
 
 def _plazo(corte: date, factura: Factura) -> str:

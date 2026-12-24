@@ -2,10 +2,16 @@
 
 from collections.abc import Iterator
 from dataclasses import dataclass
+from decimal import Decimal
 from enum import StrEnum
 
 from quien_pago.dinero import porcentaje, porcentaje_en_soles_enteros
 from quien_pago.modelo import Factura
+
+CASI = 100  # céntimos: hasta un sol de diferencia se propone, y se dice
+# Descuentos que un cliente hace aunque la factura no los declare. Solo sirven para proponer.
+NO_DECLARADOS = ((Decimal(3), "retención"), (Decimal(8), "retención"), (Decimal(12), "detracción"),
+                 (Decimal(10), "detracción"), (Decimal(4), "detracción"))  # fmt: skip
 
 
 class Estilo(StrEnum):
@@ -82,6 +88,12 @@ class Cuenta:
             if neto.estilo == estilo:
                 return neto
         return Neto(self.pendiente - self.descuento, self.descuento, Estilo.NETO)
+
+    def se_parece(self, importe: int) -> bool:
+        """Si ese importe podría pagar esta factura: entera, por céntimos o con un descuento sin declarar."""
+        if any(abs(n.importe - importe) <= CASI for n in self.netos):
+            return True
+        return any(self.pendiente - porcentaje(self.pendiente, pct) == importe for pct, _ in NO_DECLARADOS)
 
     def aplicar(self, a_la_factura: int, descontado: int) -> "Cuenta":
         return Cuenta(self.factura, self.cobrado + a_la_factura, self.descontado + descontado)
