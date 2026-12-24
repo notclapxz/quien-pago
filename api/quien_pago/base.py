@@ -131,7 +131,8 @@ def borrar_viejos(conexion: Conexion) -> None:
 def hacer_sitio(conexion: Conexion, tope: int) -> bool:
     """Si cabe otra copia. Si no, se va la que lleva más tiempo sin usarse, siempre que nadie la toque hace una hora.
 
-    De una en una: sin el cerrojo, muchas visitas a la vez contarían lo mismo y todas creerían que caben.
+    De una en una: sin el cerrojo, muchas visitas a la vez contarían lo mismo y todas creerían que caben. Y una copia
+    bloqueada se salta: alguien la está cambiando ahora mismo, aunque su «usado» todavía diga otra cosa.
     """
     conexion.execute("select pg_advisory_xact_lock(hashtext('quien_pago.copias'))")
     borrar_viejos(conexion)
@@ -141,7 +142,8 @@ def hacer_sitio(conexion: Conexion, tope: int) -> bool:
     return bool(
         conexion.execute(
             """delete from libro where id = (
-                 select id from libro where not propio and usado < now() - interval '1 hour' order by usado limit 1)"""
+                 select id from libro where not propio and usado < now() - interval '1 hour'
+                  order by usado limit 1 for update skip locked)"""
         ).rowcount
     )
 
@@ -377,9 +379,13 @@ class Libro:
         return (Parte(f.factura.numero, pone, pone),)
 
     def deshacer(self, pago: int) -> None:
-        """Quita lo decidido sobre un pago, lo hiciera quien lo hiciera. El programa no lo vuelve a decidir solo."""
-        if pago not in self._pagos():
-            raise NoExiste("Ese pago no está en esta copia")
+        """Quita lo decidido sobre un pago, lo hiciera quien lo hiciera. El programa no lo vuelve a decidir solo.
+
+        Deshacer dos veces deja lo mismo que una: así un doble clic no da error.
+        """
+        d = self._decision(pago)
+        if d.veredicto not in (Veredicto.CRUZA, Veredicto.REPETIDO) and d.regla not in ("persona", "a_mano"):
+            raise NoSePuede("En ese pago no hay nada que deshacer")
         self._deshacer_aplicaciones([a["id"] for a in self._vigentes() if a["pago"] == pago])
         self.conexion.execute(
             "update pago set descarte = null, a_mano = true where libro = %s and id = %s", (self.id, pago)

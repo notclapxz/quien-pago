@@ -4,14 +4,16 @@ import sys
 from collections.abc import Iterator
 from subprocess import run
 from threading import Thread
+from time import sleep
 from typing import Any
+from uuid import UUID
 
 import pytest
 from fastapi import Request
 from fastapi.testclient import TestClient
 
 from quien_pago import web as modulo
-from quien_pago.base import conectar
+from quien_pago.base import Libro, conectar
 from quien_pago.web import app, visitante
 
 
@@ -108,6 +110,9 @@ def test_la_direccion_inventada_no_sirve_fuera_de_vercel(monkeypatch: pytest.Mon
     assert visitante(peticion("9.9.9.9", x_forwarded_for="1.1.1.1")) == visitante(peticion("9.9.9.9"))
     assert visitante(peticion("2001:db8::1")) == visitante(peticion("2001:db8::ffff"))
     assert visitante(peticion("2001:db8::1")) != visitante(peticion("2001:db8:0:1::1"))
+    # Una IPv4 escrita como IPv6 es esa IPv4, no la red que todas comparten.
+    assert visitante(peticion("::ffff:1.2.3.4")) == visitante(peticion("1.2.3.4"))
+    assert visitante(peticion("::ffff:1.2.3.4")) != visitante(peticion("::ffff:1.2.3.5"))
 
 
 def test_la_base_no_guarda_direcciones(web: TestClient, direccion: str) -> None:
@@ -136,6 +141,69 @@ def test_un_error_no_previsto_no_ensena_el_codigo(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setattr(modulo, "ejemplo_cruzado", rompe)
     r = TestClient(app, raise_server_exceptions=False).get("/api/ejemplo")
     assert (r.status_code, r.text) == (500, "Internal Server Error")
+
+
+@pytest.mark.parametrize(
+    "cuerpo",
+    [
+        rb'{"nombre":"\ud800","importe":5}',
+        b'{"nombre":"Ana","importe":NaN}',
+        b'{"nombre":"Ana","importe":-Infinity}',
+        b'{"nombre":"Ana","importe":1e400}',
+        b"[" * 1000 + b"]" * 1000,
+        b"[" * 2000 + b"]" * 2000,
+        b'{"nombre":"\xff","importe":5}',
+        b"{",
+        b"",
+    ],
+)
+@pytest.mark.parametrize("tipo", ["application/json", "text/plain"])
+def test_un_cuerpo_roto_se_rechaza_sin_repetirlo(cuerpo: bytes, tipo: str) -> None:
+    ruta = "/api/libros/00000000-0000-0000-0000-000000000000/pagos"
+    cliente = TestClient(app, raise_server_exceptions=False)
+    r = cliente.post(ruta, content=cuerpo, headers={"Content-Type": tipo})
+    assert r.status_code in (400, 422)
+    assert isinstance(r.json()["detail"], str)  # la pantalla lo enseña tal cual
+
+
+@pytest.mark.parametrize("metodo", ["_pagos", "_vigentes", "numeros"])
+@pytest.mark.parametrize("que", ["borrar", "cambiar"])
+def test_leer_una_copia_mientras_otro_la_cambia_da_la_de_antes(
+    web: TestClient, direccion: str, monkeypatch: pytest.MonkeyPatch, metodo: str, que: str
+) -> None:
+    libro = web.post("/api/libros").json()
+    ruta = f"/api/libros/{libro['id']}"
+    original = getattr(Libro, metodo)
+
+    def con_otro_en_medio(abierto: Libro) -> object:
+        monkeypatch.setattr(Libro, metodo, original)
+        if que == "borrar":
+            orden(direccion, "delete from libro where id = %s", libro["id"])
+        else:
+            assert web.post(f"{ruta}/pagos", json={"nombre": "Juan Pérez", "importe": 59000}).status_code == 201
+            assert web.post(f"{ruta}/pagos/1/deshacer").status_code == 200
+        return original(abierto)
+
+    monkeypatch.setattr(Libro, metodo, con_otro_en_medio)
+    r = TestClient(app, raise_server_exceptions=False).get(ruta)
+    assert (r.status_code, r.json()) == (200, libro)
+
+
+def test_no_se_echa_una_copia_que_alguien_esta_cambiando(
+    web: TestClient, direccion: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(modulo, "TOPE_COPIAS", 1)
+    libro = web.post("/api/libros").json()["id"]
+    orden(direccion, "update libro set usado = now() - interval '2 hours' where id = %s", libro)
+    codigos: list[int] = []
+    otra = Thread(target=lambda: codigos.append(web.post("/api/libros").status_code))
+    with conectar(direccion) as cambio:
+        Libro(cambio, UUID(libro)).anotar_cambio(100)
+        otra.start()
+        sleep(0.7)  # que la otra llegue a buscar a quién echar mientras este cambio sigue abierto
+    otra.join()
+    assert web.get(f"/api/libros/{libro}").status_code == 200
+    assert codigos == [503]
 
 
 def test_no_hay_donde_subir_un_archivo() -> None:

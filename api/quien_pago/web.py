@@ -13,6 +13,7 @@ from uuid import UUID
 
 import psycopg
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
@@ -66,6 +67,12 @@ def _no_se_puede(_: Request, error: Exception) -> JSONResponse:
     return JSONResponse({"detail": str(error)}, status_code=409)
 
 
+@app.exception_handler(RequestValidationError)
+def _no_se_entiende(_: Request, __: Exception) -> JSONResponse:
+    # La respuesta de fábrica repite lo que llegó, y hay cosas que llegan y no se pueden volver a escribir (NaN).
+    return JSONResponse({"detail": "No entendí esos datos. Revísalos y vuelve a intentarlo."}, status_code=422)
+
+
 @app.exception_handler(psycopg.Error)
 def _falla_la_base(_: Request, error: Exception) -> JSONResponse:
     # El mensaje de la base puede llevar su dirección o lo que escribió la persona: se anota solo la clase.
@@ -90,6 +97,7 @@ def visitante(peticion: Request) -> str:
         texto = peticion.headers.get("x-vercel-forwarded-for", texto).partition(",")[0].strip()
     try:
         ip = ip_address(texto)
+        ip = getattr(ip, "ipv4_mapped", None) or ip  # ::ffff:1.2.3.4 es 1.2.3.4
         # Una casa tiene millones de direcciones IPv6: se cuenta su red.
         texto = str(ip_network(f"{ip}/64", strict=False)) if ip.version == 6 else str(ip)
     except ValueError:
@@ -97,7 +105,9 @@ def visitante(peticion: Request) -> str:
     return sha256(texto.encode()).hexdigest()[:32]
 
 
-def _operar(peticion: Request, que: str, hacer: Callable[[Conexion], LibroVista]) -> LibroVista:
+def _operar(
+    peticion: Request, que: str, hacer: Callable[[Conexion], LibroVista], *, solo_leer: bool = False
+) -> LibroVista:
     """Cuenta la petición, y si no pasa del tope, la hace en una transacción."""
     quien_es = visitante(peticion)
     contada = False
@@ -110,6 +120,9 @@ def _operar(peticion: Request, que: str, hacer: Callable[[Conexion], LibroVista]
             contada = True
             if veces > TOPES[que]:
                 raise HTTPException(429, f"Van demasiados cambios seguidos. Espera {VENTANA} minutos.")
+        if solo_leer:
+            # Leer no bloquea: todas sus consultas ven el mismo instante, aunque otro cambie o borre la copia.
+            conexion.isolation_level = psycopg.IsolationLevel.REPEATABLE_READ
         conexion.execute("set local statement_timeout = '8s'")
         conexion.execute("set local lock_timeout = '5s'")
         return hacer(conexion)
@@ -182,7 +195,7 @@ def ver_libro(peticion: Request, libro: UUID) -> LibroVista:
             str(libro), abierto.nombre, abierto.corte, abierto.correr(), abierto.numeros(), propio=abierto.propio
         )
 
-    return _operar(peticion, "peticion", hacer)
+    return _operar(peticion, "peticion", hacer, solo_leer=True)
 
 
 @app.post("/api/libros/{libro}/pagos/{pago}/decidir")

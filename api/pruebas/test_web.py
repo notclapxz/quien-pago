@@ -97,6 +97,23 @@ def test_deshacer_un_cruce_del_programa_pregunta_y_no_vuelve_a_cruzar(web: TestC
     assert web.get(f"/api/libros/{libro['id']}").json() == vista
 
 
+@pytest.mark.parametrize("regla", ["devuelto", "no_es_cobro", "sin_nombre", "sin_pistas"])
+def test_deshacer_lo_que_nadie_decidio_lo_dice(web: TestClient, libro: Vista, regla: str) -> None:
+    p = next(p for p in libro["pagos"] if p["regla"] == regla)
+    r = web.post(f"/api/libros/{libro['id']}/pagos/{p['id']}/deshacer")
+    assert (r.status_code, r.json()) == (409, {"detail": "En ese pago no hay nada que deshacer"})
+    assert web.get(f"/api/libros/{libro['id']}").json() == libro
+
+
+def test_deshacer_un_repetido_y_un_doble_clic(web: TestClient, libro: Vista) -> None:
+    p = next(p for p in libro["pagos"] if p["regla"] == "repetido")
+    ruta = f"/api/libros/{libro['id']}/pagos/{p['id']}/deshacer"
+    primera, segunda = web.post(ruta), web.post(ruta)
+    assert (primera.status_code, segunda.status_code) == (200, 200)
+    assert next(q for q in primera.json()["pagos"] if q["id"] == p["id"])["regla"] == "a_mano"
+    assert segunda.json() == primera.json()
+
+
 def test_recuerda_quien_paga_por_quien_y_lo_olvida_si_se_deshace(web: TestClient, libro: Vista) -> None:
     """Se dice una vez que Juan Pérez paga por el restaurante; su siguiente pago ya no se pregunta."""
     ruta = f"/api/libros/{libro['id']}/pagos"
