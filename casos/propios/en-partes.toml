@@ -1,0 +1,16 @@
+titulo = "Dos pagos completan una factura con detracción; otro cliente nombra la suya y paga solo una parte"
+corte = 2026-11-30
+factura = [
+  {numero="F001-60", cliente="Constructora Los Álamos S.A.C.", doc="20999000012", emision=2026-11-03, vence=2026-12-03, total="1180.00", detraccion=12},
+  {numero="F001-61", cliente="Julio Mendoza Ríos", doc="99000004", emision=2026-11-03, vence=2026-12-03, total="800.00"},
+]
+banco = [
+  {id="b1", fecha=2026-11-10, texto="DE CONSTRUCTORA LOS AL", importe="500.00"},
+  {id="b2", fecha=2026-11-24, texto="DE CONSTRUCTORA LOS AL", importe="538.40"},
+]
+yape = [{id="y1", fecha=2026-11-24, hora=11:00:00, origen="Julio Men*", mensaje="adelanto factura 61", importe="300.00"}]
+pago = [
+  {filas=["b1"], paga={"F001-60"="500.00"}},
+  {filas=["b2"], paga={"F001-60"="538.40"}},
+  {filas=["y1"], paga={"F001-61"="300.00"}},
+]

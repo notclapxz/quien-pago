@@ -1,0 +1,14 @@
+titulo = "Un depósito se extorna y el cliente vuelve a pagar"
+corte = 2026-11-30
+factura = [
+  {numero="F001-100", cliente="Panadería La Espiga S.A.C.", doc="20999000111", emision=2026-11-01, vence=2026-11-10, total="843.70"},
+]
+banco = [
+  {id="b1", fecha=2026-11-10, texto="DE PANADERIA LA ESPIGA", importe="843.70", op="00111222"},
+  {id="b2", fecha=2026-11-11, texto="EXTORNO DE PANADERIA L", importe="-843.70", op="00111222"},
+  {id="b3", fecha=2026-11-12, texto="DE PANADERIA LA ESPIGA", importe="843.70", op="00111333"},
+]
+pago = [
+  {filas=["b1", "b2"], que_es="devuelto"},
+  {filas=["b3"], paga={"F001-100"="843.70"}},
+]

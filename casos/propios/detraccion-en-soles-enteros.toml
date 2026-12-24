@@ -1,0 +1,14 @@
+titulo = "La detracción se depositó sin decimales: 566.40 pasa a 566"
+corte = 2026-11-30
+factura = [
+  {numero="F001-10", cliente="Constructora Los Álamos S.A.C.", doc="20999000012", emision=2026-11-03, vence=2026-12-03, total="4720.00", detraccion=12},
+  {numero="F001-11", cliente="Hotel Mirador del Sur S.R.L.", doc="20999000021", emision=2026-11-04, vence=2026-12-04, total="1770.00", detraccion=12},
+]
+banco = [
+  {id="b1", fecha=2026-11-12, texto="DE CONSTRUCTORA LOS AL", importe="4154.00"},
+  {id="b2", fecha=2026-11-13, texto="DE HOTEL MIRADOR DEL S", importe="1770.00"},
+]
+pago = [
+  {filas=["b1"], paga={"F001-10"="4154.00"}},
+  {filas=["b2"], paga={"F001-11"="1770.00"}},
+]

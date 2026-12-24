@@ -1,0 +1,14 @@
+titulo = "Un agente de retención paga menos 3 %, y un recibo por honorarios llega menos 8 %"
+corte = 2026-11-30
+factura = [
+  {numero="F001-20", cliente="Supermercados Tres Esquinas S.A.", doc="20999000031", emision=2026-11-02, vence=2026-11-20, total="2360.00", retencion=3},
+  {numero="E001-21", cliente="Colegio Los Nogales S.A.C.", doc="20999000041", emision=2026-11-02, vence=2026-11-20, total="2000.00", retencion=8},
+]
+banco = [
+  {id="b1", fecha=2026-11-20, texto="DE SUPERMERCADOS TRES", importe="2289.20"},
+  {id="b2", fecha=2026-11-20, texto="EFECTIVO00020999000041", importe="1840.00"},
+]
+pago = [
+  {filas=["b1"], paga={"F001-20"="2289.20"}},
+  {filas=["b2"], paga={"E001-21"="1840.00"}},
+]

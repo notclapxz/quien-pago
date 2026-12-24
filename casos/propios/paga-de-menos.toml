@@ -1,0 +1,17 @@
+titulo = "Paga menos sin decir por qué: se propone, no se afirma"
+corte = 2026-11-30
+factura = [
+  {numero="F001-130", cliente="Clínica Santa Emilia S.A.C.", doc="20999000141", emision=2026-11-01, vence=2026-11-20, total="1000.00"},
+  {numero="F001-131", cliente="Hotel Mirador del Sur S.R.L.", doc="20999000021", emision=2026-11-01, vence=2026-11-20, total="1180.00"},
+  {numero="F001-132", cliente="Gimnasio Punto Fuerte S.A.C.", doc="20999000061", emision=2026-11-01, vence=2026-11-20, total="350.00", nota_credito="50.00"},
+]
+banco = [
+  {id="b1", fecha=2026-11-15, texto="DE CLINICA SANTA EMILI", importe="970.00"},
+  {id="b2", fecha=2026-11-15, texto="DE HOTEL MIRADOR DEL S", importe="1179.50"},
+  {id="b3", fecha=2026-11-15, texto="DE GIMNASIO PUNTO FUER", importe="300.00"},
+]
+pago = [
+  {filas=["b1"], paga={"F001-130"="970.00"}},
+  {filas=["b2"], paga={"F001-131"="1179.50"}},
+  {filas=["b3"], paga={"F001-132"="300.00"}},
+]

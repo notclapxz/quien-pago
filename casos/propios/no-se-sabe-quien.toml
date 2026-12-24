@@ -1,0 +1,13 @@
+titulo = "El banco no dice quién pagó y el importe encaja con dos clientes; otro paga por un cliente y nadie lo conoce"
+corte = 2026-11-30
+factura = [
+  {numero="F001-80", cliente="Restaurante El Farol S.A.C.", doc="20999000081", emision=2026-11-05, vence=2026-11-20, total="590.00"},
+  {numero="F001-81", cliente="Taller Mecánico Ochoa E.I.R.L.", doc="20999000091", emision=2026-11-05, vence=2026-11-20, total="590.00"},
+  {numero="F001-82", cliente="Colegio Los Nogales S.A.C.", doc="20999000041", emision=2026-11-05, vence=2026-11-20, total="1416.00"},
+]
+banco = [{id="b1", fecha=2026-11-21, texto="TRANSF.BCO.INTERBANK", importe="590.00"}]
+yape = [{id="y1", fecha=2026-11-21, hora=10:00:00, origen="Juan Per*", mensaje="", importe="1416.00"}]
+pago = [
+  {filas=["b1"], paga={"F001-80"="590.00"}, ambiguo=true},
+  {filas=["y1"], paga={"F001-82"="1416.00"}, ambiguo=true},
+]

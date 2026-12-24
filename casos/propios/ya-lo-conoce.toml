@@ -1,0 +1,8 @@
+titulo = "Una persona ya confirmó que Juan Per* paga por el colegio"
+corte = 2026-11-30
+factura = [
+  {numero="F001-82", cliente="Colegio Los Nogales S.A.C.", doc="20999000041", emision=2026-11-05, vence=2026-11-20, total="1416.00"},
+]
+yape = [{id="y1", fecha=2026-11-21, hora=10:00:00, origen="Juan Per*", mensaje="", importe="1416.00"}]
+conocido = [{texto="Juan Per*", doc="20999000041"}]
+pago = [{filas=["y1"], paga={"F001-82"="1416.00"}}]

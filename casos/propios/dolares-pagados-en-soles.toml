@@ -1,0 +1,14 @@
+titulo = "Una factura en dólares pagada en dólares cruza; pagada en soles se propone con el cambio que saldría"
+corte = 2026-11-30
+factura = [
+  {numero="F001-120", cliente="Minera Alto Verde S.A.C.", doc="20999000121", emision=2026-11-01, vence=2026-11-20, total="1180.00", moneda="USD"},
+  {numero="F001-121", cliente="Editorial Pata de Gallo S.A.C.", doc="20999000131", emision=2026-11-01, vence=2026-11-20, total="236.00", moneda="USD"},
+]
+banco = [
+  {id="b1", fecha=2026-11-15, texto="DE MINERA ALTO VERDE S", importe="1180.00", moneda="USD"},
+  {id="b2", fecha=2026-11-15, texto="DE EDITORIAL PATA DE G", importe="802.40"},
+]
+pago = [
+  {filas=["b1"], paga={"F001-120"="1180.00"}},
+  {filas=["b2"], paga={"F001-121"="802.40"}},
+]

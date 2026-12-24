@@ -1,0 +1,13 @@
+titulo = "Pagó dos veces la misma factura con dos días de diferencia"
+corte = 2026-11-30
+factura = [
+  {numero="F001-40", cliente="Botica San Gabriel E.I.R.L.", doc="20999000051", emision=2026-11-05, vence=2026-11-20, total="472.00"},
+]
+banco = [
+  {id="b1", fecha=2026-11-12, texto="DE BOTICA SAN GABRIEL", importe="472.00"},
+  {id="b2", fecha=2026-11-14, texto="DE BOTICA SAN GABRIEL", importe="472.00"},
+]
+pago = [
+  {filas=["b1"], paga={"F001-40"="472.00"}},
+  {filas=["b2"], que_es="repetido"},
+]

@@ -1,0 +1,18 @@
+titulo = "Un Yape sale en su reporte y en el banco: es un solo pago, y el nombre solo está en Yape"
+corte = 2026-11-30
+factura = [
+  {numero="B001-30", cliente="Milagros Soto Ramírez", doc="99000001", emision=2026-11-10, vence=2026-11-10, total="236.00"},
+  {numero="B001-31", cliente="Pedro Rojas Luna", doc="99000002", emision=2026-11-10, vence=2026-11-10, total="236.00"},
+]
+yape = [
+  {id="y1", fecha=2026-11-14, hora=20:15:10, origen="Milagros Sot*", mensaje="volantes", importe="236.00"},
+  {id="y2", fecha=2026-11-14, hora=20:16:40, origen="Pedro Roj*", mensaje="", importe="236.00"},
+]
+banco = [
+  {id="b1", fecha=2026-11-16, hora=20:15:12, texto="Pago YAPE de 19345", importe="236.00"},
+  {id="b2", fecha=2026-11-16, hora=20:16:41, texto="Pago YAPE de 19102", importe="236.00"},
+]
+pago = [
+  {filas=["y1", "b1"], paga={"B001-30"="236.00"}},
+  {filas=["y2", "b2"], paga={"B001-31"="236.00"}},
+]

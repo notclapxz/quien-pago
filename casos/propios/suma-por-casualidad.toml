@@ -1,0 +1,9 @@
+titulo = "S/ 500 puede ser una factura o la suma de otras dos: se pregunta"
+corte = 2026-11-30
+factura = [
+  {numero="F001-90", cliente="Ferretería Don Lucho E.I.R.L.", doc="20999000102", emision=2026-11-01, vence=2026-11-10, total="200.00"},
+  {numero="F001-91", cliente="Ferretería Don Lucho E.I.R.L.", doc="20999000102", emision=2026-11-02, vence=2026-11-11, total="500.00"},
+  {numero="F001-92", cliente="Ferretería Don Lucho E.I.R.L.", doc="20999000102", emision=2026-11-03, vence=2026-11-12, total="300.00"},
+]
+banco = [{id="b1", fecha=2026-11-15, texto="DE FERRETERIA DON LUCH", importe="500.00"}]
+pago = [{filas=["b1"], paga={"F001-91"="500.00"}, ambiguo=true}]

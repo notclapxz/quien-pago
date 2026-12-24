@@ -58,6 +58,24 @@ class Conocido:
     doc: str
 
 
+@dataclass(frozen=True, slots=True)
+class Hecha:
+    """Lo ya decidido sobre un pago, por una persona o en otra corrida. No se vuelve a discutir."""
+
+    pago: str
+    partes: tuple["Parte", ...] = ()  # vacío: no paga ninguna factura
+    frase: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class Ajustes:
+    """Lo que decide quien usa el programa. De fábrica, lo prudente: ante la duda, preguntar."""
+
+    sin_nombre_si_solo_encaja_una: bool = False
+    centimos_de_tolerancia: int = 0
+    entre_iguales_la_mas_antigua: bool = True
+
+
 # ── Sale ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 
@@ -68,6 +86,7 @@ class Pago:
     filas: tuple[Abono, ...]
     devuelto: Abono | None = None  # la fila con la que el banco lo echó atrás
     quiza_repetida: bool = False  # puede ser la misma plata que otra fila, y no se sabe cuál
+    quiza_devuelto: bool = False  # el banco echó atrás uno de varios pagos iguales, y no dice cuál
 
     @property
     def id(self) -> str:

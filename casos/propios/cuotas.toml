@@ -1,0 +1,13 @@
+titulo = "Una factura en tres cuotas: paga la primera, y después las otras dos juntas"
+corte = 2026-11-30
+factura = [
+  {numero="F001-70", cliente="Transportes Cerro Blanco S.A.C.", doc="20999000072", emision=2026-09-01, vence=2026-11-30, total="3540.00", detraccion=12, cuotas=[{vence=2026-09-30, importe="1038.40"}, {vence=2026-10-30, importe="1038.40"}, {vence=2026-11-30, importe="1038.40"}]},
+]
+banco = [
+  {id="b1", fecha=2026-09-30, texto="DE TRANSPORTES CERRO B", importe="1038.40"},
+  {id="b2", fecha=2026-11-28, texto="DE TRANSPORTES CERRO B", importe="2076.80"},
+]
+pago = [
+  {filas=["b1"], paga={"F001-70"="1038.40"}},
+  {filas=["b2"], paga={"F001-70"="2076.80"}},
+]
