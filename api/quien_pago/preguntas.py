@@ -28,10 +28,8 @@ NO_DECLARADOS = ((Decimal(3), "retención"), (Decimal(8), "retención"), (Decima
                  (Decimal(10), "detracción"), (Decimal(4), "detracción"))  # fmt: skip
 
 
-def _opcion(mesa: Mesa, partes: Sequence[Parte], nota: str = "") -> Opcion:
-    clientes = dict.fromkeys(mesa.facturas[p.factura].cliente for p in partes)
-    numeros = " y ".join(p.factura for p in partes) if len(partes) < 4 else f"{len(partes)} facturas"
-    return Opcion(tuple(partes), f"{', '.join(clientes)} · {numeros}{f' · {nota}' if nota else ''}")
+def _opcion(partes: Sequence[Parte], nota: str = "") -> Opcion:
+    return Opcion(tuple(partes), nota)
 
 
 def _parciales(mesa: Mesa, pago: Pago, cuentas: Sequence[Cuenta]) -> list[Opcion]:
@@ -49,11 +47,11 @@ def _parciales(mesa: Mesa, pago: Pago, cuentas: Sequence[Cuenta]) -> list[Opcion
         queda -= pone
     if partes:
         nota = f"sobran {escribir(queda, pago.moneda)}" if queda else "empezando por la más antigua"
-        salen.append(_opcion(mesa, partes, nota if queda or len(partes) > 1 or len(cuentas) > 1 else "a cuenta"))
+        salen.append(_opcion(partes, nota if queda or len(partes) > 1 or len(cuentas) > 1 else "a cuenta"))
     for c in cuentas:
         if pago.importe < c.por_llegar:
             falta = escribir(c.por_llegar - pago.importe, pago.moneda)
-            salen.append(_opcion(mesa, [Parte(c.factura.numero, pago.importe, pago.importe)], f"faltarían {falta}"))
+            salen.append(_opcion([Parte(c.factura.numero, pago.importe, pago.importe)], f"faltarían {falta}"))
     return salen
 
 
@@ -69,13 +67,13 @@ def _casi(mesa: Mesa, pago: Pago, cuentas: Sequence[Cuenta]) -> list[Opcion]:
                 nota = f"{'faltan' if pago.importe < neto.importe else 'sobran'} " + escribir(
                     abs(neto.importe - pago.importe), pago.moneda
                 )
-                salen.append(_opcion(mesa, [Parte(numero, pone, pone, neto.descontado)], nota))
+                salen.append(_opcion([Parte(numero, pone, pone, neto.descontado)], nota))
                 break
         if not c.descuento and not c.descontado:
             for pct, nombre in NO_DECLARADOS:
                 if debe - porcentaje(debe, pct) == pago.importe:
                     parte = Parte(numero, pago.importe, pago.importe, debe - pago.importe)
-                    salen.append(_opcion(mesa, [parte], f"parece que descontó {pct} % de {nombre}"))
+                    salen.append(_opcion([parte], f"parece que descontó {pct} % de {nombre}"))
     return salen
 
 
@@ -86,14 +84,14 @@ def _otra_moneda(mesa: Mesa, pago: Pago, clientes: Iterable[str] | None) -> list
         soles, dolares = (pago.importe, c.por_llegar) if otra == "USD" else (c.por_llegar, pago.importe)
         if dolares and CAMBIO[0] <= (cambio := Decimal(soles) / dolares) <= CAMBIO[1]:
             parte = Parte(c.factura.numero, pago.importe, c.por_llegar, c.descuento)
-            salen.append(_opcion(mesa, [parte], f"está en {SIMBOLO[otra]}; saldría a un cambio de {cambio:.3f}"))
+            salen.append(_opcion([parte], f"está en {SIMBOLO[otra]}; saldría a un cambio de {cambio:.3f}"))
     return salen
 
 
 def _antes_de_emitir(mesa: Mesa, pago: Pago, clientes: Iterable[str] | None) -> list[Opcion]:
     suyas = None if clientes is None else set(clientes)
     return [
-        _opcion(mesa, [Parte(c.factura.numero, n.importe, n.importe, n.descontado)], "pagó antes de que la emitieras")
+        _opcion([Parte(c.factura.numero, n.importe, n.importe, n.descontado)], "pagó antes de que la emitieras")
         for c in mesa.cuentas.values()
         if c.factura.emision > pago.fecha
         and c.factura.moneda == pago.moneda
@@ -113,7 +111,7 @@ def _opciones(mesa: Mesa, pago: Pago) -> tuple[list[Opcion], int]:
         for e in explicaciones(pago.importe, pago.fecha, mesa.abiertas(pago, doc)):
             # Sin saber quién paga, una suma cualquiera es casualidad.
             if q.clientes or len(e.partes) == 1 or (e.con_sentido and poco_comun(pago.importe)):
-                exactas.append(_opcion(mesa, e.partes))
+                exactas.append(_opcion(e.partes))
     exactas.sort(key=lambda o: (not {p.factura for p in o.partes} & q.citadas, len(o.partes)))
     resto = _antes_de_emitir(mesa, pago, clientes)
     abiertas = mesa.abiertas(pago, clientes)
@@ -195,6 +193,8 @@ def preguntar(mesa: Mesa, pago: Pago) -> DecisionPago:
     def decide(veredicto: Veredicto, frase: str, regla: str) -> DecisionPago:
         return DecisionPago(pago, veredicto, frase + cola, regla, opciones=tuple(opciones))
 
+    if pago.id in mesa.a_mano:
+        return decide(Veredicto.PREGUNTA, "Lo deshiciste: di tú qué pagó.", "a_mano")
     if pago.quiza_repetida:
         return decide(Veredicto.PREGUNTA, "Puede ser el mismo dinero que otra fila del otro archivo.", "quiza_repetida")
     if pago.quiza_devuelto:
@@ -222,7 +222,8 @@ def preguntar(mesa: Mesa, pago: Pago) -> DecisionPago:
     de = f"«{q.nombre.title()}» no es ninguno de tus clientes" if q.nombre else "El banco no dice quién pagó"
     if opciones:
         cuantas = "una factura" if len(opciones) == 1 else f"{len(opciones)} facturas"
-        return decide(Veredicto.PREGUNTA, f"{de}, y el importe se parece al de {cuantas}.", "sin_nombre")
+        importe = "el importe es justo el de" if exactas else "el importe se parece al de"
+        return decide(Veredicto.PREGUNTA, f"{de}, y {importe} {cuantas}.", "sin_nombre")
     return decide(Veredicto.PREGUNTA, f"{de}, y no encontré una factura de ese importe.", "sin_pistas")
 
 
@@ -231,7 +232,8 @@ def cruzar_sin_nombre(mesa: Mesa) -> None:
     quieren: dict[str, list[tuple[Pago, Opcion]]] = defaultdict(list)
     for pago in mesa.sueltos:
         q = mesa.quienes[pago.id]
-        if pago.devuelto or pago.quiza_devuelto or pago.quiza_repetida or q != Quien() or not poco_comun(pago.importe):
+        dudoso = pago.devuelto or pago.quiza_devuelto or pago.quiza_repetida or pago.id in mesa.a_mano
+        if dudoso or q != Quien() or not poco_comun(pago.importe):
             continue
         opciones, exactas = _opciones(mesa, pago)
         if exactas == 1 == len(opciones) and _anterior_igual(mesa, pago, None) is None:

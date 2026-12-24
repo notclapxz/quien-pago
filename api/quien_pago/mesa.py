@@ -17,6 +17,7 @@ class Mesa:
     quienes: dict[str, Quien]
     ajustes: Ajustes
     corte: date
+    a_mano: frozenset[str] = frozenset()  # una persona deshizo lo que decidió el programa: ahora decide ella
     hecho: dict[str, DecisionPago] = field(default_factory=dict)
 
     @property
@@ -50,7 +51,9 @@ class Mesa:
 
 
 def apto(mesa: Mesa, pago: Pago) -> bool:
-    return not (pago.devuelto or pago.quiza_devuelto or pago.quiza_repetida) and mesa.quienes[pago.id].seguro
+    """Si el programa puede decidirlo solo."""
+    dudoso = pago.devuelto or pago.quiza_devuelto or pago.quiza_repetida or pago.id in mesa.a_mano
+    return not dudoso and mesa.quienes[pago.id].seguro
 
 
 def descuento(factura: Factura) -> str:

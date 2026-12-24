@@ -65,6 +65,7 @@ create table pago (
   importe   bigint not null check (importe > 0),
   aplicado  bigint not null default 0 check (aplicado >= 0),
   descarte  text check (descarte in ('ajeno', 'repetido', 'devuelto')),  -- por qué no paga ninguna factura
+  a_mano    boolean not null default false,   -- una persona deshizo lo que decidió el programa: ahora decide ella
   primary key (libro, id),
   constraint pago_no_se_aplica_dos_veces check (aplicado <= importe),
   constraint pago_descartado_no_paga check (descarte is null or aplicado = 0)

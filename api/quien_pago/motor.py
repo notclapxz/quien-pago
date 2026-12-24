@@ -23,6 +23,7 @@ def cruzar(
     corte: date,
     conocidos: Iterable[Conocido] = (),
     hechas: Iterable[Hecha] = (),
+    a_mano: Iterable[str] = (),
     ajustes: Ajustes | None = None,
 ) -> Resultado:
     lista = sorted(facturas, key=lambda f: (f.vence, f.emision, f.numero))
@@ -35,6 +36,7 @@ def cruzar(
         quienes={p.id: quien(p, lista, conocidos) for p in pagos},
         ajustes=ajustes or Ajustes(),
         corte=corte,
+        a_mano=frozenset(a_mano),
     )
     por_id = {p.id: p for p in pagos}
     for h in hechas:

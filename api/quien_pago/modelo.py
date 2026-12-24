@@ -123,7 +123,12 @@ class Parte:
 @dataclass(frozen=True, slots=True)
 class Opcion:
     partes: tuple[Parte, ...]
-    frase: str
+    nota: str = ""  # lo que hay que saber antes de elegirla
+
+    @property
+    def clave(self) -> str:
+        """La misma opción se llama igual aunque se vuelva a calcular: así la pantalla puede elegirla."""
+        return "+".join(f"{p.factura}:{p.del_pago}:{p.descontado}" for p in self.partes)
 
 
 class Veredicto(StrEnum):
