@@ -214,12 +214,17 @@ def preguntar(mesa: Mesa, pago: Pago) -> DecisionPago:
             if opciones:
                 frase += " Quizá pagó por otro." if exactas else " Lo que más se acerca es esto."
             return decide(Veredicto.PREGUNTA, frase, "sin_deuda")
+        cerradas = [n for n in sorted(q.citadas) if mesa.cuentas[n].pendiente == 0]
+        if cerradas:
+            return decide(Veredicto.PREGUNTA, f"Nombra la {cerradas[0]}, que ya no debe nada.", "citada_cerrada")
         if exactas:
             frase = "El importe calza de más de una manera."
             if exactas == 1:
                 numeros = frozenset(p.factura for p in opciones[0].partes)
                 frase = otra_lectura(mesa, pago, numeros) or "El importe calza, pero puede ser casualidad."
             return decide(Veredicto.PREGUNTA, frase, "varias")
+        if _antes_de_emitir(mesa, pago, q.clientes):
+            return decide(Veredicto.PREGUNTA, f"Es de {cliente}, y pagó antes de que emitieras la factura.", "antes")
         return decide(Veredicto.NO_COMPLETA, f"Es de {cliente}, y el importe no cierra.", "no_completa")
     if q.clientes:
         return decide(Veredicto.PREGUNTA, "El nombre puede ser de más de un cliente.", "varios_clientes")

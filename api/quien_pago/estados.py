@@ -36,6 +36,8 @@ def estado_de(mesa: Mesa, cuenta: Cuenta, dudas: Sequence[DecisionPago]) -> Deci
     f = cuenta.factura
     if f.anulada:
         return DecisionFactura(f, Estado.ANULADA, 0, "Está anulada: no se cobra.")
+    if cuenta.debe == 0:
+        return DecisionFactura(f, Estado.PAGADA, 0, "La nota de crédito la dejó en cero.")
     if cuenta.pendiente == 0:
         menos = f", menos {escribir(cuenta.descontado, f.moneda)} de {descuento(f)}" if cuenta.descontado else ""
         return DecisionFactura(f, Estado.PAGADA, 0, f"Pagada{menos}.")
