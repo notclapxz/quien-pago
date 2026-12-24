@@ -5,6 +5,7 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
+from quien_pago import web as modulo
 from quien_pago.web import app
 
 Vista = dict[str, Any]
@@ -13,6 +14,7 @@ Vista = dict[str, Any]
 @pytest.fixture
 def web(direccion: str, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     monkeypatch.setenv("DATABASE_URL", direccion)
+    monkeypatch.setattr(modulo, "TOPES", {"copia": 10_000, "peticion": 10_000})  # se prueban en test_bordes
     with TestClient(app) as cliente:
         yield cliente
 

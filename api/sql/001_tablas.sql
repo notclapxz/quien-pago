@@ -5,7 +5,18 @@ create table libro (
   nombre  text not null,
   corte   date not null,                      -- hasta qué día llegan los archivos; nadie mira el reloj
   propio  boolean not null default false,     -- de quien lo usa en su computadora: no se borra solo
-  creado  timestamptz not null default now()
+  cambios integer not null default 0,         -- cuántas veces se tocó: una copia de la demo tiene tope
+  creado  timestamptz not null default now(),
+  usado   timestamptz not null default now()
+);
+
+-- Cuánto pidió cada visitante en los últimos minutos. Guarda una huella, no la dirección, y se borra a la hora.
+create table visita (
+  quien  text not null,
+  que    text not null check (que in ('copia', 'peticion')),
+  desde  timestamptz not null default now(),
+  veces  integer not null default 1,
+  primary key (quien, que)
 );
 
 create table factura (

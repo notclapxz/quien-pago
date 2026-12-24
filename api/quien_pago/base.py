@@ -7,7 +7,7 @@ deshace, no se borra.
 
 import os
 from collections.abc import Callable, Iterable
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from uuid import UUID
@@ -46,7 +46,8 @@ class NoSePuede(ValueError):
 
 
 def conectar(direccion: str) -> Conexion:
-    return psycopg.connect(direccion, row_factory=dict_row, connect_timeout=10)
+    # Sin sentencias preparadas: la base publicada va detrás de un repartidor de conexiones.
+    return psycopg.connect(direccion, row_factory=dict_row, connect_timeout=10, prepare_threshold=None)
 
 
 def crear_tablas(conexion: Conexion) -> None:
@@ -124,6 +125,42 @@ def guardar_abonos(conexion: Conexion, libro: UUID, abonos: Iterable[Abono]) -> 
 
 def borrar_viejos(conexion: Conexion) -> None:
     conexion.execute("delete from libro where not propio and creado < now() - interval '1 day'")
+    conexion.execute("delete from visita where desde < now() - interval '1 hour'")
+
+
+def hacer_sitio(conexion: Conexion, tope: int) -> bool:
+    """Si cabe otra copia. Si no, se va la que lleva más tiempo sin usarse, siempre que nadie la toque hace una hora.
+
+    De una en una: sin el cerrojo, muchas visitas a la vez contarían lo mismo y todas creerían que caben.
+    """
+    conexion.execute("select pg_advisory_xact_lock(hashtext('quien_pago.copias'))")
+    borrar_viejos(conexion)
+    fila = conexion.execute("select count(*) as n from libro where not propio").fetchone()
+    if fila is None or fila["n"] < tope:
+        return True
+    return bool(
+        conexion.execute(
+            """delete from libro where id = (
+                 select id from libro where not propio and usado < now() - interval '1 hour' order by usado limit 1)"""
+        ).rowcount
+    )
+
+
+def contar_visita(conexion: Conexion, quien: str, que: str, minutos: int) -> int:
+    """Suma una petición de ese visitante y dice cuántas lleva en esta ventana de tiempo."""
+    fila = conexion.execute(
+        """insert into visita (quien, que) values (%(quien)s, %(que)s)
+           on conflict (quien, que) do update set
+             veces = case when visita.desde < %(corte)s then 1 else visita.veces + 1 end,
+             desde = case when visita.desde < %(corte)s then now() else visita.desde end
+           returning veces""",
+        {"quien": quien, "que": que, "corte": datetime.now(UTC) - timedelta(minutes=minutos)},
+    ).fetchone()
+    return int(fila["veces"]) if fila else 0
+
+
+# Una copia de más de un día ya no existe, aunque nadie haya venido a borrarla.
+VIVO = "(propio or creado > now() - interval '1 day')"
 
 
 class Libro:
@@ -133,7 +170,7 @@ class Libro:
         self.conexion, self.id = conexion, libro
         cerrojo = " for update" if para_cambiar else ""
         cabeza = conexion.execute(
-            f"select nombre, corte, propio from libro where id = %s{cerrojo}", (libro,)
+            f"select nombre, corte, propio from libro where id = %s and {VIVO}{cerrojo}", (libro,)
         ).fetchone()
         if cabeza is None:
             raise NoExiste("Esta copia ya no existe: se borran al día")
@@ -285,6 +322,14 @@ class Libro:
             "update aplicacion set deshecha = now() where libro = %s and id = any(%s) and deshecha is null",
             (self.id, ids),
         )
+
+    def anotar_cambio(self, tope: int) -> None:
+        """Deshacer no borra, así que decidir y deshacer sin parar llenaría la base."""
+        fila = self.conexion.execute(
+            "update libro set cambios = cambios + 1, usado = now() where id = %s returning cambios", (self.id,)
+        ).fetchone()
+        if fila and fila["cambios"] > tope and not self.propio:
+            raise NoSePuede("Ya hiciste muchos cambios en esta copia. Pulsa «Empezar de nuevo».")
 
     def numeros(self) -> dict[str, int]:
         return {p["clave"]: n for n, p in self._pagos().items()}
