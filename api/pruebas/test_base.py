@@ -8,7 +8,7 @@ from uuid import UUID
 import pytest
 from psycopg import errors
 
-from quien_pago.base import Conexion, conectar, crear, reintentar
+from quien_pago.base import Conexion, Libro, conectar, crear, reintentar
 from quien_pago.modelo import Abono, Factura
 
 DIA = date(2026, 11, 10)
@@ -86,6 +86,16 @@ def test_deshacer_a_la_vez_devuelve_el_dinero_una_sola_vez(direccion: str, libro
     errores = a_la_vez(direccion, lambda c: c.execute(quitar, (libro,)), lambda c: c.execute(quitar, (libro,)))
     assert sum(e is None for e in errores) == 1
     assert aplicado(direccion, libro) == ([0, 0], [0, 0])
+
+
+def test_abrir_un_libro_para_cambiarlo_hace_esperar_al_siguiente(direccion: str, libro: UUID) -> None:
+    with conectar(direccion) as uno, conectar(direccion) as otro:
+        Libro(uno, libro)
+        otro.execute("set local lock_timeout = '100ms'")
+        Libro(otro, libro, para_cambiar=False)  # leer no espera
+        with pytest.raises(errors.LockNotAvailable):
+            Libro(otro, libro)
+        otro.rollback()
 
 
 def test_un_interbloqueo_se_reintenta(direccion: str, libro: UUID) -> None:

@@ -88,6 +88,8 @@ def test_ninguna(web: TestClient, libro: Vista) -> None:
     vista = web.post(f"/api/libros/{libro['id']}/pagos/{p['id']}/decidir", json={}).json()
     assert pago(vista, "Rosa Qui*")["decidido_por_ti"]
     assert pago(vista, "Rosa Qui*")["grupo"] == "no_cuadra"
+    vuelta = web.post(f"/api/libros/{libro['id']}/pagos/{p['id']}/deshacer").json()
+    assert not pago(vuelta, "Rosa Qui*")["decidido_por_ti"]
 
 
 def test_deshacer_un_cruce_del_programa_pregunta_y_no_vuelve_a_cruzar(web: TestClient, libro: Vista) -> None:

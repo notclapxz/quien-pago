@@ -63,6 +63,36 @@ def test_si_esta_llena_se_va_la_que_nadie_usa_y_nunca_un_libro_propio(
     assert web.post("/api/libros").status_code == 503  # las dos que quedan se acaban de usar
 
 
+def test_se_va_la_que_lleva_mas_tiempo_sin_usarse_y_un_cambio_cuenta_como_uso(
+    web: TestClient, direccion: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(modulo, "TOPE_COPIAS", 3)
+    usada, vieja, media = (web.post("/api/libros").json()["id"] for _ in range(3))
+    for libro, horas in ((usada, 5), (vieja, 4), (media, 3)):
+        orden(direccion, "update libro set usado = now() - make_interval(hours => %s) where id = %s", horas, libro)
+    assert web.post(f"/api/libros/{usada}/pagos/1/deshacer").status_code == 200
+    assert web.post("/api/libros").status_code == 201
+    assert [web.get(f"/api/libros/{x}").status_code for x in (usada, vieja, media)] == [200, 404, 200]
+
+
+def test_el_borrado_diario_no_toca_un_libro_propio_y_se_lleva_las_huellas(web: TestClient, direccion: str) -> None:
+    propio = web.post("/api/libros").json()["id"]
+    orden(direccion, "update libro set propio = true, creado = now() - interval '40 days' where id = %s", propio)
+    orden(direccion, "insert into visita (quien, que, desde) values ('otro', 'copia', now() - interval '61 minutes')")
+    web.post("/api/libros")
+    assert web.get(f"/api/libros/{propio}").status_code == 200
+    assert orden(direccion, "select quien from visita where quien = 'otro'") == []
+
+
+def test_los_pagos_por_copia_tienen_tope(web: TestClient, direccion: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    libro = web.post("/api/libros").json()
+    ruta = f"/api/libros/{libro['id']}/pagos"
+    (antes,) = orden(direccion, "select count(*) as n from abono where libro = %s", libro["id"])
+    monkeypatch.setattr(modulo, "TOPE_ABONOS", antes["n"] + 2)
+    codigos = [web.post(ruta, json={"nombre": "Ana", "importe": 5}).status_code for _ in range(4)]
+    assert codigos == [201, 201, 409, 409]
+
+
 def test_una_copia_de_ayer_ya_no_existe_aunque_nadie_la_borrara(web: TestClient, direccion: str) -> None:
     libro = web.post("/api/libros").json()["id"]
     orden(direccion, "update libro set creado = now() - interval '25 hours' where id = %s", libro)
@@ -131,6 +161,7 @@ def test_sin_base_dice_algo_util_y_no_ensena_nada(
     assert r.json() == {"detail": "Ahora mismo no puedo guardar cambios. El ejemplo se puede leer igual."}
     assert "falla la base" in caplog.text
     assert "clave-secreta" not in caplog.text + r.text
+    assert "127.0.0.1" not in caplog.text
     assert "127.0.0.1" not in r.text
 
 
