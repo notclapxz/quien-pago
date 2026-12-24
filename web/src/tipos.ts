@@ -27,6 +27,7 @@ export interface FacturaVista {
 
 export interface LibroVista {
   id: string | null
+  propio: boolean
   nombre: string
   corte: string
   cuentas: Cuentas

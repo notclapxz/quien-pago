@@ -37,12 +37,13 @@ def _exactas(mesa: Mesa, pago: Pago) -> list[Explicacion]:
 def _pudo_pagarla(mesa: Mesa, otro: Pago, cuenta: Cuenta, hay_gemela: bool) -> bool:
     """Si un pago sin aclarar pudo ir a esa factura: entera o, si es del mismo cliente, una parte."""
     q = mesa.quienes[otro.id]
-    if q.citadas:
+    if any(mesa.cuentas[n].pendiente for n in q.citadas):
         return cuenta.factura.numero in q.citadas
-    if apto(mesa, otro) and _exactas(mesa, otro):
+    # El que nombra una factura anulada o ya pagada se queda sin aclarar aunque su importe calce con otra.
+    if apto(mesa, otro) and _exactas(mesa, otro) and not q.citadas:
         return False
     if q.clientes == {cuenta.factura.doc}:
-        return otro.importe < cuenta.pendiente
+        return otro.importe <= cuenta.pendiente
     # Aunque el nombre sea de otro cliente: hay quien paga por otro.
     return cuenta.se_parece(otro.importe) or (hay_gemela and abs(cuenta.por_llegar - 2 * otro.importe) <= CASI)
 

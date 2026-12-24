@@ -26,6 +26,7 @@ SOLOS = {
     "justo-la-mitad-de-otra": 0,
     "lo-que-no-es-de-una-factura": 0,
     "no-se-sabe-quien": 0,
+    "nombra-una-anulada": 0,
     "otro-con-parte-del-nombre": 0,
     "paga-de-menos": 1,
     "paga-dos-veces": 1,

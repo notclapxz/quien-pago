@@ -1,0 +1,12 @@
+titulo = "Otro paga y nombra la factura anulada; después paga el cliente la que la reemplazó: hay dos pagos para una"
+corte = 2026-11-30
+factura = [
+  {numero="F001-180", cliente="Colegio Los Nogales S.A.C.", doc="20999000041", emision=2026-11-02, vence=2026-11-17, total="1593.00", detraccion=10, anulada=true},
+  {numero="F001-181", cliente="Colegio Los Nogales S.A.C.", doc="20999000041", emision=2026-11-04, vence=2026-11-19, total="1593.00", detraccion=10},
+]
+yape = [{id="y1", fecha=2026-11-10, hora=18:37:21, origen="Edith Tam*", mensaje="factura 180", importe="1434.00"}]
+banco = [{id="b1", fecha=2026-11-27, hora=15:44:02, texto="DE COLEGIO LOS NOGALES", importe="1433.70"}]
+pago = [
+  {filas=["y1"], paga={"F001-181"="1434.00"}, ambiguo=true},
+  {filas=["b1"], que_es="repetido", ambiguo=true},
+]

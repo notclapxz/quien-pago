@@ -4,6 +4,7 @@ create table libro (
   id      uuid primary key default gen_random_uuid(),
   nombre  text not null,
   corte   date not null,                      -- hasta qué día llegan los archivos; nadie mira el reloj
+  propio  boolean not null default false,     -- de quien lo usa en su computadora: no se borra solo
   creado  timestamptz not null default now()
 );
 

@@ -70,6 +70,7 @@ class Cuentas(BaseModel):
 
 class LibroVista(BaseModel):
     id: str | None
+    propio: bool  # de quien lo usa en su computadora, no el ejemplo
     nombre: str
     corte: date
     cuentas: Cuentas
@@ -148,7 +149,15 @@ def _pago(d: DecisionPago, numero: int, facturas: Mapping[str, DecisionFactura])
     )
 
 
-def ver(libro: str | None, nombre: str, corte: date, resultado: Resultado, numeros: Mapping[str, int]) -> LibroVista:
+def ver(
+    libro: str | None,
+    nombre: str,
+    corte: date,
+    resultado: Resultado,
+    numeros: Mapping[str, int],
+    *,
+    propio: bool = False,
+) -> LibroVista:
     facturas = {f.factura.numero: f for f in resultado.facturas}
     pagos = [_pago(d, numeros[d.pago.id], facturas) for d in resultado.pagos]
     en_pregunta = {n for p in pagos if p.grupo == "decide" for o in p.opciones for n in o.facturas}
@@ -169,6 +178,7 @@ def ver(libro: str | None, nombre: str, corte: date, resultado: Resultado, numer
     cuantos = {g: sum(p.grupo == g for p in pagos) for g in ("cuadra", "decide", "no_cuadra")}
     return LibroVista(
         id=libro,
+        propio=propio,
         nombre=nombre,
         corte=corte,
         cuentas=Cuentas(

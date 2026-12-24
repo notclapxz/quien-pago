@@ -76,9 +76,11 @@ def crear(
     facturas: Iterable[Factura],
     abonos: Iterable[Abono],
     conocidos: Iterable[Conocido] = (),
+    *,
+    propio: bool = False,
 ) -> UUID:
     fila = conexion.execute(
-        "insert into libro (nombre, corte) values (%s, %s) returning id", (nombre, corte)
+        "insert into libro (nombre, corte, propio) values (%s, %s, %s) returning id", (nombre, corte, propio)
     ).fetchone()
     assert fila is not None
     libro: UUID = fila["id"]
@@ -121,7 +123,7 @@ def guardar_abonos(conexion: Conexion, libro: UUID, abonos: Iterable[Abono]) -> 
 
 
 def borrar_viejos(conexion: Conexion) -> None:
-    conexion.execute("delete from libro where creado < now() - interval '1 day'")
+    conexion.execute("delete from libro where not propio and creado < now() - interval '1 day'")
 
 
 class Libro:
@@ -130,11 +132,14 @@ class Libro:
     def __init__(self, conexion: Conexion, libro: UUID, *, para_cambiar: bool = True) -> None:
         self.conexion, self.id = conexion, libro
         cerrojo = " for update" if para_cambiar else ""
-        cabeza = conexion.execute(f"select nombre, corte from libro where id = %s{cerrojo}", (libro,)).fetchone()
+        cabeza = conexion.execute(
+            f"select nombre, corte, propio from libro where id = %s{cerrojo}", (libro,)
+        ).fetchone()
         if cabeza is None:
             raise NoExiste("Esta copia ya no existe: se borran al día")
         self.nombre: str = cabeza["nombre"]
         self.corte: date = cabeza["corte"]
+        self.propio: bool = cabeza["propio"]
 
         cuotas: dict[str, list[Cuota]] = {}
         for c in self._filas("select factura, vence, importe from cuota where libro = %s order by factura, orden"):

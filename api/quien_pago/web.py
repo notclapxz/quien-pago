@@ -59,7 +59,7 @@ def _cambiar(libro: UUID, cambio: Callable[[Libro], None]) -> LibroVista:
         cambio(abierto)
         abierto = Libro(conexion, libro)
         resultado = abierto.poner_al_dia()
-        return ver(str(libro), abierto.nombre, abierto.corte, resultado, abierto.numeros())
+        return ver(str(libro), abierto.nombre, abierto.corte, resultado, abierto.numeros(), propio=abierto.propio)
 
     return reintentar(_direccion(), hacer)
 
@@ -96,7 +96,7 @@ def nuevo_libro() -> LibroVista:
         libro = crear(conexion, caso.titulo, caso.corte, caso.facturas, caso.abonos, caso.conocidos)
         abierto = Libro(conexion, libro)
         resultado = abierto.poner_al_dia()
-        return ver(str(libro), abierto.nombre, abierto.corte, resultado, abierto.numeros())
+        return ver(str(libro), abierto.nombre, abierto.corte, resultado, abierto.numeros(), propio=abierto.propio)
 
     return reintentar(_direccion(), hacer)
 
@@ -105,7 +105,9 @@ def nuevo_libro() -> LibroVista:
 def ver_libro(libro: UUID) -> LibroVista:
     def hacer(conexion: Conexion) -> LibroVista:
         abierto = Libro(conexion, libro, para_cambiar=False)
-        return ver(str(libro), abierto.nombre, abierto.corte, abierto.correr(), abierto.numeros())
+        return ver(
+            str(libro), abierto.nombre, abierto.corte, abierto.correr(), abierto.numeros(), propio=abierto.propio
+        )
 
     return reintentar(_direccion(), hacer)
 

@@ -22,6 +22,9 @@ export function App() {
   const enCurso = useRef(false)
 
   useEffect(() => {
+    // Un libro propio llega en la dirección: lo imprime la orden que leyó tus archivos.
+    const propio = new URLSearchParams(location.search).get('libro')
+    if (propio) localStorage.setItem(GUARDADO, propio)
     const id = localStorage.getItem(GUARDADO)
     if (!id) return
     api.ver(id).then(setLibro, (error: unknown) => {
@@ -92,7 +95,7 @@ export function App() {
     <div className="hoja" aria-busy={ocupado}>
       <header className="barra">
         <b>Quién pagó</b>
-        {libro.id && (
+        {libro.id && !libro.propio && (
           <button type="button" className="suelto" onClick={empezarDeNuevo} disabled={ocupado}>
             Empezar de nuevo
           </button>
@@ -113,7 +116,9 @@ export function App() {
           .
         </h1>
         <p className="nota">
-          Es el noviembre de una imprenta inventada: lo que entró a su banco y a su Yape, contra las facturas que emitió.{' '}
+          {libro.propio
+            ? `Son tus archivos de «${libro.nombre}», hasta el ${dia(libro.corte)}.`
+            : 'Es el noviembre de una imprenta inventada: lo que entró a su banco y a su Yape, contra las facturas que emitió.'}{' '}
           {cuentas.facturas_sin_pagar > 0 && (
             <>
               Además, {cuantos(cuentas.facturas_sin_pagar, 'factura venció', 'facturas vencieron')} y no{' '}
@@ -169,7 +174,9 @@ export function App() {
           ]}
         </Grupo>
 
-        <Prueba ocupado={ocupado} llega={(nuevo, contar) => cambiar((id) => api.llega(id, nuevo), contar)} />
+        {!libro.propio && (
+          <Prueba ocupado={ocupado} llega={(nuevo, contar) => cambiar((id) => api.llega(id, nuevo), contar)} />
+        )}
 
         <Grupo titulo="Cuadran" clase="azul">
           {pagos('cuadra').map((p) => (
@@ -223,7 +230,11 @@ export function App() {
           </p>
         </section>
       </main>
-      <footer>Todo es inventado: la imprenta, los clientes y los importes. Tu copia se borra al día.</footer>
+      <footer>
+        {libro.propio
+          ? 'Tus datos están solo en esta computadora.'
+          : 'Todo es inventado: la imprenta, los clientes y los importes. Tu copia se borra al día.'}
+      </footer>
       <Barra aviso={aviso} ocupado={ocupado} deshacer={deshacer} cerrar={() => setAviso(null)} />
     </div>
   )
