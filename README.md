@@ -1,5 +1,86 @@
 # Quién pagó
 
-Cruza los pagos que llegan al banco y a Yape con las facturas de una empresa peruana, y señala lo que no cuadra.
+Junta lo que entró al banco y al Yape con las facturas de una empresa peruana, dice qué pago paga qué factura y señala lo que no cuadra:
+la que nadie pagó, la que pagaron dos veces, el dinero que no es de ninguna.
 
-En construcción. Lo primero que existe es el [banco de casos](casos/README.md): la respuesta se escribe antes que el programa.
+Python (FastAPI), PostgreSQL y React con TypeScript. Sin inteligencia artificial: son reglas, y cada cruce dice por qué se hizo.
+
+## Por qué no basta con buscar el mismo importe
+
+- **No llega el total.** Con detracción, el cliente deposita una parte en el Banco de la Nación; con retención, se la queda. De una factura de
+  S/ 4,720.00 llegan S/ 4,153.60, o S/ 4,154.00 si redondeó el depósito, que también vale.
+- **El banco casi no dice quién paga.** Recorta el nombre a 22 letras, o pone solo «TRANSF.BCO.INTERBANK».
+- **Un Yape sale dos veces**, en su reporte y en el banco. Es un solo pago.
+- **Un pago puede ser de varias facturas, y varios de una.** Con precios redondos, muchas sumas cuadran por casualidad.
+
+El programa cruza solo si sabe quién paga, el importe es exacto al céntimo y no hay otra explicación. Si caben dos, pregunta.
+
+## Cuánto acierta
+
+El examen son 40 casos inventados con su respuesta, escritos aparte y guardados [antes que el motor](casos/README.md). Se corrió una vez:
+
+| 447 pagos | Cruza solo y bien | Afirma algo falso | Deja a la persona |
+|---|---|---|---|
+| **Quién pagó** | 200 (45 %) | **1** | 237 (53 %) |
+| Mismo importe y 2 días de diferencia | 119 (27 %) | 21 | el resto |
+| Mismo importe, la factura más antigua | 169 (38 %) | 54 | el resto |
+
+La meta era cero y salió uno: un cliente nombró una factura anulada y el programa dejó de contar ese pago como posible. Está corregido, con
+[su caso](casos/propios/nombra-una-anulada.toml), y la cifra de arriba sigue siendo la de esa primera vez.
+
+También hay un simulador de tres meses de trabajo (`python -m medicion.simular 300 2026`). En 18 124 pagos cruza solo el 46 % y falla en 4.
+Lo que queda es sobre todo lo que nadie vería en estos archivos: alguien que se llama como otro de tus clientes y paga justo lo que ese debe.
+
+**Lo que estas cifras no dicen**: los casos son inventados, así que no garantizan nada en un negocio de verdad.
+
+## Que un pago no se aplique dos veces
+
+Lo impide PostgreSQL, no el programa: lo aplicado se acumula en la fila del pago y en la de la factura, con un `CHECK` que le pone tope
+([`002_guardas.sql`](api/sql/002_guardas.sql)). Si dos personas confirman a la vez, la segunda espera y pierde. Hay
+[pruebas con dos conexiones](api/pruebas/test_base.py). Nada se borra: se deshace, y queda escrito.
+
+## Usarlo con tus archivos
+
+En tu computadora; la demo no recibe archivos de nadie. Hacen falta PostgreSQL 17, [uv](https://docs.astral.sh/uv/) y [Bun](https://bun.sh).
+
+```sh
+export DATABASE_URL=postgresql://localhost/quien_pago   # una base vacía
+cd api
+uv sync --locked
+uv run python -m quien_pago.base                        # crea las tablas, una vez
+uv run python -m quien_pago.mio ~/mi-carpeta            # lee la carpeta y dice qué dirección abrir
+uv run uvicorn quien_pago.web:app --port 8417
+
+cd ../web && bun install --frozen-lockfile && bun run dev
+```
+
+En la carpeta van los Excel de movimientos del BCP y de Yape, los XML de tus facturas y notas de crédito, o una tabla `.csv` con las columnas
+`numero, cliente, doc, emision, vence, total` y, si quieres, `moneda, detraccion, retencion, nota_credito`.
+
+Las columnas del BCP y de Yape salen de lo que esperan otros programas públicos. **Todavía no se han probado con un archivo real.**
+
+## Cómo está hecho
+
+| | |
+|---|---|
+| `api/quien_pago/unir.py` | de filas de dos archivos a dinero que entró una vez |
+| `api/quien_pago/quien.py` | quién paga, con nombres recortados. No mide parecido: «Jose Luis Torres» y «Jose Luis Flores» son dos personas |
+| `api/quien_pago/esperado.py` | cuánto debía llegar por cada factura |
+| `api/quien_pago/explicar.py` · `cruces.py` | qué facturas explican un importe, y cuándo eso basta |
+| `api/quien_pago/preguntas.py` | qué se le pregunta a la persona, y con qué opciones |
+| `api/quien_pago/base.py` · `sql/` | guardar, deshacer y prohibir |
+| `api/medicion/` | los casos, la nota y el simulador |
+| `web/` | la pantalla |
+
+El motor es una función sin base ni reloj: entran facturas y abonos, salen decisiones. El orden de los archivos no cambia el resultado, y eso se
+prueba con miles de entradas al azar.
+
+```sh
+cd api && DATABASE_URL_PRUEBAS=$DATABASE_URL uv run pytest
+```
+
+## Lo que no hace
+
+No se conecta al banco ni a SUNAT, no lee vouchers en foto o PDF, y el depósito de la detracción en el Banco de la Nación no lo ve.
+
+MIT. La letra es [Chivo](web/public/fuentes/OFL.txt), de Omnibus-Type.
