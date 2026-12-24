@@ -6,7 +6,7 @@ recibe todo menos la última parte. La respuesta se escribe antes de correrlo y 
 Ninguna empresa ni persona existe: los RUC fallan a propósito su dígito de control y los DNI empiezan por 99.
 
 - `propios/`: con los que se programó.
-- `examen/`: los escribió otro autor, sin ver el programa, antes de que el programa existiera. Se corren al final.
+- `examen/`: escritos aparte, sin ver el programa y antes de que existiera. Se corren al final, una sola vez.
 
 ## Un caso
 
