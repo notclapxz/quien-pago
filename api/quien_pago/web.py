@@ -129,7 +129,7 @@ def llega_un_pago(libro: UUID, nuevo: PagoNuevo) -> LibroVista:
     def cambio(abierto: Libro) -> None:
         if len(abierto.abonos) >= TOPE_ABONOS:
             raise NoSePuede("Ya añadiste bastantes pagos a esta copia")
-        nombre = re.sub(r"\b(YAPE|PLIN)\b", "", normalizar(nuevo.nombre)).strip()
+        nombre = re.sub(r"\b(YAPE|PLIN)\b", "", normalizar(nuevo.nombre).replace("*", " ")).strip()
         if not nombre:
             raise NoSePuede("Escribe quién paga")
         fila = Abono(f"t{len(abierto.abonos) + 1}", "banco", abierto.corte, nuevo.importe, f"DE {nombre}"[:22].rstrip())
