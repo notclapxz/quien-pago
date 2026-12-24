@@ -2,6 +2,7 @@
 
 import sys
 from collections.abc import Iterator
+from hashlib import sha256
 from subprocess import run
 from threading import Thread
 from time import sleep
@@ -150,6 +151,7 @@ def test_la_base_no_guarda_direcciones(web: TestClient, direccion: str) -> None:
     (fila,) = orden(direccion, "select quien from visita")
     assert len(fila["quien"]) == 32
     assert "testclient" not in fila["quien"]
+    assert fila["quien"] != sha256(b"testclient").hexdigest()[:32]  # adivinable probando todas las direcciones
 
 
 def test_sin_base_dice_algo_util_y_no_ensena_nada(

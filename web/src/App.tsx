@@ -233,7 +233,7 @@ export function App() {
       <footer>
         {libro.propio
           ? 'Tus datos están solo en esta computadora.'
-          : 'Todo es inventado: la imprenta, los clientes y los importes. Tu copia se borra al día.'}
+          : 'Todo es inventado: la imprenta, los clientes y los importes. Tu copia se borra al día. Para que nadie sature la demo cuento las visitas con una huella cifrada, sin guardar tu dirección de internet.'}
       </footer>
       <Barra aviso={aviso} ocupado={ocupado} deshacer={deshacer} cerrar={() => setAviso(null)} />
     </div>

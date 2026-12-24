@@ -1,11 +1,11 @@
 """La API. Cada visita trabaja sobre su copia del ejemplo, que se borra al día."""
 
+import hmac
 import logging
 import os
 import re
 from collections.abc import Awaitable, Callable
 from functools import cache
-from hashlib import sha256
 from ipaddress import ip_address, ip_network
 from pathlib import Path
 from typing import Annotated
@@ -102,7 +102,9 @@ def visitante(peticion: Request) -> str:
         texto = str(ip_network(f"{ip}/64", strict=False)) if ip.version == 6 else str(ip)
     except ValueError:
         pass
-    return sha256(texto.encode()).hexdigest()[:32]
+    # Con clave: sin ella, probar todas las direcciones IPv4 diría de quién es cada huella.
+    clave = os.environ.get("DATABASE_URL", "")
+    return hmac.digest(clave.encode(), texto.encode(), "sha256").hex()[:32]
 
 
 def _operar(
