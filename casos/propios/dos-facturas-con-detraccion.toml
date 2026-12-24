@@ -1,0 +1,17 @@
+titulo = "Paga dos facturas juntas, cada una menos su detracción"
+corte = 2026-11-30            # hasta qué día llegan los archivos; el programa nunca mira el reloj
+
+factura = [
+  {numero="F001-231", cliente="Constructora Los Álamos S.A.C.", doc="20999000012", emision=2026-11-03, vence=2026-12-03, total="4720.00", detraccion=12},
+  {numero="F001-232", cliente="Constructora Los Álamos S.A.C.", doc="20999000012", emision=2026-11-05, vence=2026-12-05, total="1180.00", detraccion=12},
+]
+
+banco = [
+  {id="b1", fecha=2026-11-28, hora=10:14:05, texto="DE CONSTRUCTORA LOS AL", importe="5192.00"},
+]
+
+yape = []
+
+pago = [
+  {filas=["b1"], paga={"F001-231"="4153.60", "F001-232"="1038.40"}},
+]

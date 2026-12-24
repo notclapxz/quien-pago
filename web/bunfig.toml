@@ -1,0 +1,3 @@
+[install]
+# Nada publicado hace menos de 7 días, tampoco lo que arrastren las directas.
+minimumReleaseAge = 604800
