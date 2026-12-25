@@ -29,6 +29,9 @@ El examen son 40 casos inventados con su respuesta, escritos aparte y guardados 
 | Mismo importe y 2 días de diferencia | 119 (27 %) | 21 | el resto |
 | Mismo importe, la factura más antigua | 169 (38 %) | 54 | el resto |
 
+De los 9 que faltan para sumar 447, en 8 avisó bien de un pago repetido, devuelto o que no era de una factura, y en el otro preguntó si dos
+filas eran el mismo dinero.
+
 La meta era cero y salió uno: un cliente nombró una factura anulada y el programa dejó de contar ese pago como posible. Está corregido, con
 [su caso](casos/propios/nombra-una-anulada.toml), y la cifra de arriba sigue siendo la de esa primera vez.
 
@@ -65,16 +68,15 @@ Las columnas del BCP y de Yape salen de lo que esperan otros programas públicos
 
 ## Cómo está hecho
 
-| | |
-|---|---|
-| `api/quien_pago/unir.py` | de filas de dos archivos a dinero que entró una vez |
-| `api/quien_pago/quien.py` | quién paga, con nombres recortados. No mide parecido: «Jose Luis Torres» y «Jose Luis Flores» son dos personas |
-| `api/quien_pago/esperado.py` | cuánto debía llegar por cada factura |
-| `api/quien_pago/explicar.py` · `cruces.py` | qué facturas explican un importe, y cuándo eso basta |
-| `api/quien_pago/preguntas.py` | qué se le pregunta a la persona, y con qué opciones |
-| `api/quien_pago/base.py` · `sql/` | guardar, deshacer y prohibir |
-| `api/medicion/` | los casos, la nota y el simulador |
-| `web/` | la pantalla |
+- [`unir.py`](api/quien_pago/unir.py): de filas de dos archivos a dinero que entró una vez.
+- [`quien.py`](api/quien_pago/quien.py): quién paga, con nombres recortados. No mide parecido: «Jose Luis Torres» y «Jose Luis Flores» son dos
+  personas.
+- [`esperado.py`](api/quien_pago/esperado.py): cuánto debía llegar por cada factura.
+- [`explicar.py`](api/quien_pago/explicar.py) y [`cruces.py`](api/quien_pago/cruces.py): qué facturas explican un importe, y cuándo eso basta.
+- [`preguntas.py`](api/quien_pago/preguntas.py): qué se le pregunta a la persona, y con qué opciones.
+- [`base.py`](api/quien_pago/base.py) y [`sql/`](api/sql): guardar, deshacer y prohibir.
+- [`medicion/`](api/medicion): los casos, la nota y el simulador.
+- [`web/`](web): la pantalla.
 
 El motor es una función sin base ni reloj: entran facturas y abonos, salen decisiones. El orden de los archivos no cambia el resultado, y eso se
 prueba con miles de entradas al azar.
