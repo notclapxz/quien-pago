@@ -255,6 +255,12 @@ export function App() {
           : DEMO
             ? 'Todo es inventado: la imprenta, los clientes y los importes. Lo que haces aquí no se guarda en ningún sitio.'
             : 'Todo es inventado: la imprenta, los clientes y los importes. Tu copia se borra al día. Para que nadie sature la demo cuento las visitas con una huella cifrada, sin guardar tu dirección de internet.'}
+        {DEMO && (
+          <p className="autor">
+            <span>Sebastian Risco</span>
+            <a href="https://github.com/notclapxz/quien-pago">Ver el código en GitHub</a>
+          </p>
+        )}
       </footer>
       <Barra aviso={aviso} ocupado={ocupado} deshacer={deshacer} cerrar={() => setAviso(null)} />
     </div>
