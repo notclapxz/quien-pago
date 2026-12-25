@@ -31,7 +31,11 @@ async function pedir(ruta: string, cuerpo?: object): Promise<LibroVista> {
   if (respuesta.ok) return datos as LibroVista
   const detalle = (datos as { detail?: unknown } | null)?.detail
   throw new Fallo(
-    typeof detalle === 'string' ? detalle : 'El servidor no pudo hacerlo. Vuelve a intentarlo.',
+    typeof detalle === 'string'
+      ? detalle
+      : respuesta.status === 429 // lo corta Vercel antes de llegar a la API, y responde en inglés
+        ? 'Van muchos cambios seguidos. Espera un minuto y vuelve a intentarlo.'
+        : 'El servidor no pudo hacerlo. Vuelve a intentarlo.',
     respuesta.status,
   )
 }
