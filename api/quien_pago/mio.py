@@ -1,6 +1,6 @@
 """Tus archivos, en tu computadora: python -m quien_pago.mio carpeta/
 
-Lee la carpeta, guarda el libro en tu base y dice dónde abrirlo. La demo pública no recibe archivos de nadie.
+Lee la carpeta, guarda el libro en tu base y dice dónde abrirlo. Por internet no se reciben archivos de nadie.
 """
 
 import os

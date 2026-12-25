@@ -5,7 +5,7 @@ la que nadie pagó, la que pagaron dos veces, el dinero que no es de ninguna.
 
 ![Llegaron 30 pagos: 22 cuadran, 4 los decides tú y 4 no. Debajo, cada pago junto a la factura que podría ser suya](captura.jpg)
 
-La captura es de la demo: la imprenta, sus clientes y los importes son inventados.
+La captura es del mes de ejemplo que trae el programa: la imprenta, sus clientes y los importes son inventados.
 
 Python (FastAPI), PostgreSQL y React con TypeScript. Sin inteligencia artificial: son reglas, y cada cruce dice por qué se hizo.
 
@@ -45,7 +45,7 @@ Lo impide PostgreSQL, no el programa: lo aplicado se acumula en la fila del pago
 
 ## Usarlo con tus archivos
 
-En tu computadora; la demo no recibe archivos de nadie. Hacen falta PostgreSQL 17, [uv](https://docs.astral.sh/uv/) y [Bun](https://bun.sh).
+En tu computadora: por internet no recibe archivos de nadie. Hacen falta PostgreSQL 17, [uv](https://docs.astral.sh/uv/) y [Bun](https://bun.sh).
 
 ```sh
 export DATABASE_URL=postgresql://localhost/quien_pago   # una base vacía
@@ -83,10 +83,10 @@ prueba con miles de entradas al azar.
 cd api && DATABASE_URL_PRUEBAS=$DATABASE_URL uv run pytest
 ```
 
-## La demo
+## Si se abre a cualquiera
 
-Cada visita trabaja sobre su copia, que se borra al día, y la portada se lee aunque la base esté caída. Como la abre cualquiera, tiene topes:
-30 copias y 300 peticiones por visitante cada 10 minutos, y 100 cambios por copia ([pruebas](api/pruebas/test_bordes.py)).
+El mes de ejemplo se puede poner en internet sin cuentas ni contraseñas. Cada visita trabaja sobre su copia, que se borra al día, y la portada se
+lee aunque la base esté caída. Para que nadie la sature hay topes: 30 copias y 300 peticiones por visitante cada 10 minutos, y 100 cambios por copia ([pruebas](api/pruebas/test_bordes.py)).
 
 ## Lo que no hace
 
