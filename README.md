@@ -3,9 +3,11 @@
 Junta lo que entró al banco y al Yape con las facturas de una empresa peruana, dice qué pago paga qué factura y señala lo que no cuadra:
 la que nadie pagó, la que pagaron dos veces, el dinero que no es de ninguna.
 
+**Pruébalo: [quien-pago.vercel.app](https://quien-pago.vercel.app)**. La demo no guarda nada: al recargar empieza de nuevo.
+
 ![Llegaron 30 pagos: 22 cuadran, 4 los decides tú y 4 no. Debajo, cada pago junto a la factura que podría ser suya](captura.jpg)
 
-La captura es del mes de ejemplo que trae el programa: la imprenta, sus clientes y los importes son inventados.
+La captura es de la demo: la imprenta, sus clientes y los importes son inventados.
 
 Python (FastAPI), PostgreSQL y React con TypeScript. Sin inteligencia artificial: son reglas, y cada cruce dice por qué se hizo.
 
@@ -48,7 +50,7 @@ Lo impide PostgreSQL, no el programa: lo aplicado se acumula en la fila del pago
 
 ## Usarlo con tus archivos
 
-En tu computadora: por internet no recibe archivos de nadie. Hacen falta PostgreSQL 17, [uv](https://docs.astral.sh/uv/) y [Bun](https://bun.sh).
+En tu computadora: la demo no recibe archivos de nadie. Hacen falta PostgreSQL 17, [uv](https://docs.astral.sh/uv/) y [Bun](https://bun.sh).
 
 ```sh
 export DATABASE_URL=postgresql://localhost/quien_pago   # una base vacía
@@ -73,6 +75,7 @@ Las columnas del BCP y de Yape salen de lo que esperan otros programas públicos
   personas.
 - [`esperado.py`](api/quien_pago/esperado.py): cuánto debía llegar por cada factura.
 - [`explicar.py`](api/quien_pago/explicar.py) y [`cruces.py`](api/quien_pago/cruces.py): qué facturas explican un importe, y cuándo eso basta.
+- [`decisiones.py`](api/quien_pago/decisiones.py): lo que puede decir una persona, se guarde o no.
 - [`preguntas.py`](api/quien_pago/preguntas.py): qué se le pregunta a la persona, y con qué opciones.
 - [`base.py`](api/quien_pago/base.py) y [`sql/`](api/sql): guardar, deshacer y prohibir.
 - [`medicion/`](api/medicion): los casos, la nota y el simulador.
@@ -85,10 +88,14 @@ prueba con miles de entradas al azar.
 cd api && DATABASE_URL_PRUEBAS=$DATABASE_URL uv run pytest
 ```
 
-## Si se abre a cualquiera
+## La demo
 
-El mes de ejemplo se puede poner en internet sin cuentas ni contraseñas. Cada visita trabaja sobre su copia, que se borra al día, y la portada se
-lee aunque la base esté caída. Para que nadie la sature hay topes: 30 copias y 300 peticiones por visitante cada 10 minutos, y 100 cambios por copia ([pruebas](api/pruebas/test_bordes.py)).
+Lo que haces vive en tu pestaña. La pantalla manda la lista de lo que hiciste y la API la repite sobre el mes de ejemplo, con el mismo motor
+([`demo.py`](api/quien_pago/demo.py)). Da lo mismo que guardándolo en PostgreSQL: se comprueba con [recorridos al azar](api/pruebas/test_demo.py)
+hechos de las dos maneras. Admite 30 pasos por visita y 100 peticiones por minuto desde una misma dirección. La portada se lee aunque la API esté
+caída.
+
+Con una base, cada visita tiene su copia, que se borra al día, con [sus topes](api/pruebas/test_bordes.py).
 
 ## Lo que no hace
 
