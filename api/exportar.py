@@ -18,12 +18,15 @@ SIMPLES = {"string": "string", "integer": "number", "number": "number", "boolean
 def tipo(esquema: dict[str, Any]) -> str:
     if "$ref" in esquema:
         return str(esquema["$ref"]).rpartition("/")[2]
+    if "const" in esquema:
+        return json.dumps(esquema["const"], ensure_ascii=False)
     if "enum" in esquema:
         return " | ".join(json.dumps(v, ensure_ascii=False) for v in esquema["enum"])
-    if "anyOf" in esquema:
-        return " | ".join(tipo(e) for e in esquema["anyOf"])
+    if varios := esquema.get("anyOf") or esquema.get("oneOf"):
+        return " | ".join(tipo(e) for e in varios)
     if esquema.get("type") == "array":
-        return f"{tipo(esquema['items'])}[]"
+        cosa = tipo(esquema["items"])
+        return f"({cosa})[]" if " | " in cosa else f"{cosa}[]"
     return SIMPLES[esquema["type"]]
 
 

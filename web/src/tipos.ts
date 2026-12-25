@@ -8,9 +8,21 @@ export interface Cuentas {
   facturas_sin_pagar: number
 }
 
+export interface Decide {
+  opcion?: string | null
+  factura?: string | null
+  que: "decidir"
+  pago: number
+}
+
 export interface Decision {
   opcion?: string | null
   factura?: string | null
+}
+
+export interface Deshace {
+  que: "deshacer"
+  pago: number
 }
 
 export interface FacturaVista {
@@ -33,6 +45,12 @@ export interface LibroVista {
   cuentas: Cuentas
   pagos: PagoVista[]
   facturas: FacturaVista[]
+}
+
+export interface Llega {
+  nombre: string
+  importe: number
+  que: "llega"
 }
 
 export interface OpcionVista {
@@ -72,4 +90,8 @@ export interface ParteVista {
   moneda: string
   pone: number
   descontado: number
+}
+
+export interface Pasos {
+  pasos: (Decide | Deshace | Llega)[]
 }

@@ -243,6 +243,7 @@ def test_no_hay_donde_subir_un_archivo() -> None:
     rutas = {(m, r.path) for r in app.routes for m in getattr(r, "methods", ()) if m != "HEAD"}  # type: ignore[attr-defined]
     assert rutas == {
         ("GET", "/api/ejemplo"),
+        ("POST", "/api/demo"),
         ("POST", "/api/libros"),
         ("GET", "/api/libros/{libro}"),
         ("POST", "/api/libros/{libro}/pagos"),

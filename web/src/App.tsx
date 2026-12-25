@@ -1,5 +1,5 @@
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react'
-import { api, Fallo } from './api.ts'
+import { api, Fallo, type Paso } from './api.ts'
 import ejemplo from './ejemplo.json'
 import { cuantos, dia, leerPlata, plata } from './escribir.ts'
 import { Circulo, Pregunta, Subrayado, Visto } from './marcas.tsx'
@@ -7,8 +7,10 @@ import type { Decision, FacturaVista, LibroVista, PagoVista } from './tipos.ts'
 
 const GUARDADO = 'quien-pago.libro'
 const EJEMPLO = ejemplo as LibroVista
+/** La publicada no guarda nada: lo que haces vive en esta pestaña. Se decide al compilar, para que el HTML ya lo diga. */
+const DEMO = import.meta.env.VITE_DEMO === '1'
+const HECHO = DEMO ? 'Hecho' : 'Guardado'
 
-type Cambio = (libro: string) => Promise<LibroVista>
 interface Aviso {
   texto: string
   malo?: boolean
@@ -20,8 +22,10 @@ export function App() {
   const [ocupado, setOcupado] = useState(false)
   const [aviso, setAviso] = useState<Aviso | null>(null)
   const enCurso = useRef(false)
+  const [pasos, setPasos] = useState<Paso[]>([]) // solo en la demo
 
   useEffect(() => {
+    if (DEMO) return
     // Un libro propio llega en la dirección: lo imprime la orden que leyó tus archivos.
     const propio = new URLSearchParams(location.search).get('libro')
     if (propio) localStorage.setItem(GUARDADO, propio)
@@ -32,23 +36,36 @@ export function App() {
     })
   }, [])
 
-  /** La copia de esta visita nace con su primer cambio. Lo que se enseña es lo que devolvió la base. */
-  async function cambiar(hacer: Cambio, contar: (despues: LibroVista) => Aviso | null): Promise<LibroVista | null> {
+  /** La copia de esta visita nace con su primer cambio. */
+  async function guardar(paso: Paso): Promise<LibroVista> {
+    let id = libro.id ?? localStorage.getItem(GUARDADO)
+    if (!id) {
+      id = (await api.nuevo()).id as string
+      localStorage.setItem(GUARDADO, id)
+    }
+    return api.guardar(id, paso)
+  }
+
+  /** Un paso que falla no se apunta: el siguiente sale de donde estaba. */
+  async function repetir(paso: Paso): Promise<LibroVista> {
+    const todos = [...pasos, paso]
+    const despues = await api.repetir(todos)
+    setPasos(todos)
+    return despues
+  }
+
+  /** Lo que se enseña es siempre lo que devolvió la API. */
+  async function cambiar(paso: Paso, contar: (despues: LibroVista) => Aviso | null): Promise<LibroVista | null> {
     if (enCurso.current) return null
     enCurso.current = true
     setOcupado(true)
     try {
-      let id = libro.id ?? localStorage.getItem(GUARDADO)
-      if (!id) {
-        id = (await api.nuevo()).id as string
-        localStorage.setItem(GUARDADO, id)
-      }
-      const despues = await hacer(id)
+      const despues = await (DEMO ? repetir(paso) : guardar(paso))
       setLibro(despues)
       setAviso(contar(despues))
       return despues
     } catch (error) {
-      if (error instanceof Fallo && error.estado === 404) {
+      if (!DEMO && error instanceof Fallo && error.estado === 404) {
         localStorage.removeItem(GUARDADO)
         setLibro(EJEMPLO)
         setAviso({ texto: 'Tu copia ya se había borrado. Este es el ejemplo desde el principio.', malo: true })
@@ -64,25 +81,26 @@ export function App() {
 
   const decidir = (pago: PagoVista, decision: Decision) =>
     cambiar(
-      (id) => api.decidir(id, pago.id, decision),
+      { que: 'decidir', pago: pago.id, ...decision },
       (despues) => {
         const partes = despues.pagos.find((p) => p.id === pago.id)?.partes ?? []
         const cuales = partes.map((p) => p.factura).join(' y ')
         const solos = despues.cuentas.cuadran - libro.cuentas.cuadran - 1
         const extra = partes.length > 0 && solos > 0 ? ` Con eso cuadró ${cuantos(solos, 'pago', 'pagos')} más.` : ''
         return {
-          texto: partes.length ? `Guardado: ${pago.texto} pagó la ${cuales}.${extra}` : 'Guardado: no paga ninguna factura.',
+          texto: partes.length ? `${HECHO}: ${pago.texto} pagó la ${cuales}.${extra}` : `${HECHO}: no paga ninguna factura.`,
           deshacer: pago.id,
         }
       },
     )
   const deshacer = (id: number) =>
     cambiar(
-      (copia) => api.deshacer(copia, id),
+      { que: 'deshacer', pago: id },
       () => ({ texto: 'Deshecho. Ahora ese pago lo decides tú.' }),
     )
   const empezarDeNuevo = () => {
-    localStorage.removeItem(GUARDADO)
+    if (DEMO) setPasos([])
+    else localStorage.removeItem(GUARDADO)
     setLibro(EJEMPLO)
     setAviso({ texto: 'Este es el ejemplo desde el principio.' })
   }
@@ -95,7 +113,7 @@ export function App() {
     <div className="hoja" aria-busy={ocupado}>
       <header className="barra">
         <b>Quién pagó</b>
-        {libro.id && !libro.propio && (
+        {(pasos.length > 0 || (libro.id && !libro.propio)) && (
           <button type="button" className="suelto" onClick={empezarDeNuevo} disabled={ocupado}>
             Empezar de nuevo
           </button>
@@ -126,6 +144,7 @@ export function App() {
             </>
           )}
         </p>
+        {DEMO && <p className="demo">Pruébalo: decide, deshaz, haz que llegue un pago. Nada se guarda, y al recargar empieza de nuevo.</p>}
         <div className="perfora" />
         <div className="cab" aria-hidden="true">
           <span>Lo que llegó</span>
@@ -175,7 +194,7 @@ export function App() {
         </Grupo>
 
         {!libro.propio && (
-          <Prueba ocupado={ocupado} llega={(nuevo, contar) => cambiar((id) => api.llega(id, nuevo), contar)} />
+          <Prueba ocupado={ocupado} llega={(nuevo, contar) => cambiar({ que: 'llega', ...nuevo }, contar)} />
         )}
 
         <Grupo titulo="Cuadran" clase="azul">
@@ -233,7 +252,9 @@ export function App() {
       <footer>
         {libro.propio
           ? 'Tus datos están solo en esta computadora.'
-          : 'Todo es inventado: la imprenta, los clientes y los importes. Tu copia se borra al día. Para que nadie sature la demo cuento las visitas con una huella cifrada, sin guardar tu dirección de internet.'}
+          : DEMO
+            ? 'Todo es inventado: la imprenta, los clientes y los importes. Lo que haces aquí no se guarda en ningún sitio.'
+            : 'Todo es inventado: la imprenta, los clientes y los importes. Tu copia se borra al día. Para que nadie sature la demo cuento las visitas con una huella cifrada, sin guardar tu dirección de internet.'}
       </footer>
       <Barra aviso={aviso} ocupado={ocupado} deshacer={deshacer} cerrar={() => setAviso(null)} />
     </div>
@@ -419,7 +440,7 @@ function Barra({ aviso, ocupado, deshacer, cerrar }: {
   }, [aviso])
   return (
     <div className="aviso" ref={caja} tabIndex={-1} role="status" data-malo={aviso?.malo || undefined} hidden={!aviso && !ocupado}>
-      <span>{ocupado ? 'Guardando…' : aviso?.texto}</span>
+      <span>{ocupado ? (DEMO ? 'Un momento…' : 'Guardando…') : aviso?.texto}</span>
       {!ocupado && aviso?.deshacer !== undefined && (
         <button type="button" onClick={() => deshacer(aviso.deshacer as number)}>
           Deshacer

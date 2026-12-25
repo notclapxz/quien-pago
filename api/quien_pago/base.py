@@ -16,6 +16,16 @@ import psycopg
 from psycopg import errors
 from psycopg.rows import dict_row
 
+from quien_pago.decisiones import (
+    NINGUNA,
+    TUYA,
+    NoExiste,
+    NoSePuede,
+    comprobar_que_se_deshace,
+    elegir,
+    numerar,
+    por_decidir,
+)
 from quien_pago.modelo import (
     Abono,
     Conocido,
@@ -35,14 +45,6 @@ Conexion = psycopg.Connection[Fila]
 
 SQL = Path(__file__).parents[1] / "sql"
 INTENTOS = 4
-
-
-class NoExiste(LookupError):
-    pass
-
-
-class NoSePuede(ValueError):
-    pass
 
 
 def conectar(direccion: str) -> Conexion:
@@ -256,9 +258,7 @@ class Libro:
                 )
                 frases[a["pago"]] = a["frase"]
         hechas = [Hecha(pagos[n]["clave"], tuple(p), frases[n]) for n, p in partes.items()]
-        hechas += [
-            Hecha(p["clave"], (), "Dijiste que no paga ninguna factura.") for p in pagos.values() if p["descarte"]
-        ]
+        hechas += [Hecha(p["clave"], (), NINGUNA) for p in pagos.values() if p["descarte"]]
         a_mano = [p["clave"] for p in pagos.values() if p["a_mano"]]
         return cruzar(self.facturas, self.abonos, self.corte, self._conocidos(), hechas, a_mano)
 
@@ -285,21 +285,15 @@ class Libro:
 
     def _sincronizar_pagos(self, resultado: Resultado) -> dict[str, int]:
         de_fila = {f["abono"]: f["pago"] for f in self._filas("select abono, pago from pago_fila where libro = %s")}
-        numeros: dict[str, int] = {}
-        usados: set[int] = set()
-        siguiente = max(de_fila.values(), default=0) + 1
+        numeros = numerar(de_fila, resultado)
+        existen = set(de_fila.values())
         for d in resultado.pagos:
-            suyos = [de_fila[f.id] for f in d.pago.filas if f.id in de_fila and de_fila[f.id] not in usados]
-            if suyos:
-                numero = suyos[0]
-            else:
-                numero, siguiente = siguiente, siguiente + 1
+            numero = numeros[d.pago.id]
+            if numero not in existen:
                 self.conexion.execute(
                     "insert into pago (libro, id, moneda, importe) values (%s, %s, %s, %s)",
                     (self.id, numero, d.pago.moneda, d.pago.importe),
                 )
-            numeros[d.pago.id] = numero
-            usados.add(numero)
             for fila in d.pago.filas:
                 if de_fila.get(fila.id) != numero:
                     self.conexion.execute(
@@ -336,11 +330,12 @@ class Libro:
     def numeros(self) -> dict[str, int]:
         return {p["clave"]: n for n, p in self._pagos().items()}
 
-    def _decision(self, pago: int) -> DecisionPago:
+    def _decision(self, pago: int) -> tuple[Resultado, DecisionPago]:
         clave = self._pagos().get(pago, {}).get("clave")
-        for d in self.correr().pagos:
+        resultado = self.correr()
+        for d in resultado.pagos:
             if d.pago.id == clave:
-                return d
+                return resultado, d
         raise NoExiste("Ese pago no está en esta copia")
 
     def decidir(self, pago: int, opcion: str | None = None, factura: str | None = None) -> None:
@@ -350,42 +345,25 @@ class Libro:
 
         Decidir de nuevo lo ya decidido no hace nada: así un doble clic no aplica dos veces.
         """
-        d = self._decision(pago)
-        if d.veredicto not in (Veredicto.PREGUNTA, Veredicto.NO_COMPLETA):
+        resultado, d = self._decision(pago)
+        if not por_decidir(d):
             return
-        if opcion is None and factura is None:
-            self.conexion.execute(
-                "update pago set descarte = 'ajeno', a_mano = false where libro = %s and id = %s", (self.id, pago)
-            )
-            return
-        if factura is not None:
-            partes = self._a_una_factura(d, factura)
-        else:
-            elegida = next((o for o in d.opciones if o.clave == opcion), None)
-            if elegida is None:
-                raise NoSePuede("Esa opción ya no vale: algo cambió mientras mirabas")
-            partes = elegida.partes
-        self.conexion.execute("update pago set a_mano = false where libro = %s and id = %s", (self.id, pago))
+        partes = elegir(resultado, d, opcion, factura)
+        descarte = None if partes else "ajeno"
+        self.conexion.execute(
+            "update pago set descarte = %s, a_mano = false where libro = %s and id = %s", (descarte, self.id, pago)
+        )
+        hecha = DecisionPago(d.pago, Veredicto.CRUZA, TUYA, "persona")
         for parte in partes:
-            hecha = DecisionPago(d.pago, Veredicto.CRUZA, "Lo decidiste tú.", "persona")
             self._aplicar(pago, parte, hecha, "persona")
-
-    def _a_una_factura(self, d: DecisionPago, factura: str) -> tuple[Parte, ...]:
-        """La persona eligió una factura que el programa no proponía: se le pone lo que quepa."""
-        f = next((f for f in self.correr().facturas if f.factura.numero == factura), None)
-        if f is None or f.falta <= 0 or f.factura.moneda != d.pago.moneda:
-            raise NoSePuede("Esa factura no admite este pago")
-        pone = min(f.falta, d.pago.importe)
-        return (Parte(f.factura.numero, pone, pone),)
 
     def deshacer(self, pago: int) -> None:
         """Quita lo decidido sobre un pago, lo hiciera quien lo hiciera. El programa no lo vuelve a decidir solo.
 
         Deshacer dos veces deja lo mismo que una: así un doble clic no da error.
         """
-        d = self._decision(pago)
-        if d.veredicto not in (Veredicto.CRUZA, Veredicto.REPETIDO) and d.regla not in ("persona", "a_mano"):
-            raise NoSePuede("En ese pago no hay nada que deshacer")
+        _, d = self._decision(pago)
+        comprobar_que_se_deshace(d)
         self._deshacer_aplicaciones([a["id"] for a in self._vigentes() if a["pago"] == pago])
         self.conexion.execute(
             "update pago set descarte = null, a_mano = true where libro = %s and id = %s", (self.id, pago)

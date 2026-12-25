@@ -1,4 +1,7 @@
-import type { Decision, LibroVista, PagoNuevo } from './tipos.ts'
+import type { Decide, Deshace, LibroVista, Llega } from './tipos.ts'
+
+/** Lo que puede hacer quien mira. Qué cambia con eso lo decide la API. */
+export type Paso = Decide | Deshace | Llega
 
 /** Un fallo que se le puede enseñar a la persona tal cual. */
 export class Fallo extends Error {
@@ -36,8 +39,11 @@ async function pedir(ruta: string, cuerpo?: object): Promise<LibroVista> {
 export const api = {
   nuevo: () => pedir('/libros', {}),
   ver: (libro: string) => pedir(`/libros/${libro}`),
-  decidir: (libro: string, pago: number, decision: Decision) =>
-    pedir(`/libros/${libro}/pagos/${pago}/decidir`, decision),
-  deshacer: (libro: string, pago: number) => pedir(`/libros/${libro}/pagos/${pago}/deshacer`, {}),
-  llega: (libro: string, pago: PagoNuevo) => pedir(`/libros/${libro}/pagos`, pago),
+  guardar: (libro: string, paso: Paso) => {
+    if (paso.que === 'llega') return pedir(`/libros/${libro}/pagos`, { nombre: paso.nombre, importe: paso.importe })
+    const cuerpo = paso.que === 'decidir' ? { opcion: paso.opcion, factura: paso.factura } : {}
+    return pedir(`/libros/${libro}/pagos/${paso.pago}/${paso.que}`, cuerpo)
+  },
+  /** Sin guardar: va todo lo hecho desde que se abrió la página. */
+  repetir: (pasos: Paso[]) => pedir('/demo', { pasos }),
 }
