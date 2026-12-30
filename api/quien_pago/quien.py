@@ -237,3 +237,22 @@ def quien(pago: Pago, facturas: Sequence[Factura], conocidos: Iterable[Conocido]
         conflicto = len(de_quien) > 1 or bool(compatibles and not de_quien <= compatibles)
         compatibles = compatibles | de_quien if conflicto else de_quien
     return Quien(compatibles, frozenset(citadas), perdida, conflicto, nombre, pasarela, no_es_cobro)
+
+
+def como_se_supo(pago: Pago, factura: Factura, facturas: Sequence[Factura]) -> str:
+    """De dónde salió que ese pago es de ese cliente. Mira lo mismo que `quien`, y en el orden en que manda."""
+    for fila in pago.filas:
+        citas, _ = _citas(f"{fila.texto} | {fila.mensaje}", facturas)
+        if any(factura.numero in cita for cita in citas):
+            return f"Escribió «{fila.mensaje}»" if fila.mensaje else "El banco trae el número de la factura"
+    for fila in pago.filas:
+        if any(_mismo_documento(d, factura.doc) for d in _documentos(fila)):
+            return f"El banco trae su {'DNI' if len(factura.doc) == 8 else 'RUC'}, {factura.doc}"
+    for fila in pago.filas:
+        leido = nombre_en(fila)
+        if leido and leido.cabe_en(factura.cliente, _es_persona(factura.doc)):
+            visto = f"«{' '.join(leido.palabras)}»"
+            if leido.palabras[-1] in normalizar(factura.cliente).split():
+                return f"{visto} es su nombre"
+            return f"{visto} es su nombre, cortado por {'Yape' if fila.fuente == 'yape' else 'el banco'}"
+    return "Ya confirmaste antes que ese nombre es de este cliente"

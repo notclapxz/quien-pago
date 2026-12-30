@@ -1,0 +1,65 @@
+[
+ {
+  "fuente": "banco",
+  "nombre": "movimientos-banco-soles.xlsx",
+  "cuantos": 32,
+  "muestra": [
+   [
+    "DE ESTUDIO CONTABLE PA",
+    "S/ 295.00"
+   ],
+   [
+    "ABON PLIN-LUCIA CAMPOS",
+    "S/ 180.00"
+   ],
+   [
+    "DE TRANSPORTES CERRO B",
+    "S/ 1,038.40"
+   ]
+  ]
+ },
+ {
+  "fuente": "banco",
+  "nombre": "movimientos-banco-dolares.xlsx",
+  "cuantos": 1,
+  "muestra": []
+ },
+ {
+  "fuente": "yape",
+  "nombre": "reporte-yape.xlsx",
+  "cuantos": 8,
+  "muestra": [
+   [
+    "Pedro Roj*",
+    "S/ 320.00"
+   ],
+   [
+    "Julio Men*",
+    "S/ 95.00"
+   ],
+   [
+    "Karina Sal*",
+    "S/ 148.50"
+   ]
+  ]
+ },
+ {
+  "fuente": "sunat",
+  "nombre": "facturas-sunat.zip",
+  "cuantos": 31,
+  "muestra": [
+   [
+    "Constructora Los Álamos S.A.C.",
+    "S/ 4,720.00"
+   ],
+   [
+    "Hotel Mirador del Sur S.R.L.",
+    "S/ 649.00"
+   ],
+   [
+    "Restaurante El Farol S.A.C.",
+    "S/ 590.00"
+   ]
+  ]
+ }
+]

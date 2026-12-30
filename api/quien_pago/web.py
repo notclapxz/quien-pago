@@ -33,7 +33,7 @@ VENTANA = 10  # minutos
 TOPES = {"copia": 30, "peticion": 300}  # por visitante y ventana. Holgados: en una red móvil muchos salen por la misma
 
 registro = logging.getLogger("quien_pago")
-app = FastAPI(title="Quién pagó", version="0.1.0", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="Conciliación de pagos", version="0.1.0", docs_url=None, redoc_url=None, openapi_url=None)
 
 
 @app.middleware("http")

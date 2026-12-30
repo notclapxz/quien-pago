@@ -78,6 +78,7 @@ export interface PagoVista {
   grupo: "cuadra" | "decide" | "no_cuadra" | "aparte"
   regla: string
   frase: string
+  porque: Porque | null
   partes: ParteVista[]
   opciones: OpcionVista[]
   decidido_por_ti: boolean
@@ -94,4 +95,10 @@ export interface ParteVista {
 
 export interface Pasos {
   pasos: (Decide | Deshace | Llega)[]
+}
+
+export interface Porque {
+  nombre: string
+  monto: string
+  fecha: string
 }

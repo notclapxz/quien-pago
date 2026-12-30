@@ -22,6 +22,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "«MILAGROS SOT» es su nombre, cortado por Yape",
+    "monto": "Igual que la factura",
+    "fecha": "El mismo día que la emitiste"
+   },
    "partes": [
     {
      "factura": "B001-87",
@@ -46,6 +51,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "«ESTUDIO CONTABLE PA» es su nombre, cortado por el banco",
+    "monto": "Igual que la factura",
+    "fecha": "32 días después de emitirla, 17 días tarde"
+   },
    "partes": [
     {
      "factura": "F001-221",
@@ -70,6 +80,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "«LUCIA CAMPOS» es su nombre",
+    "monto": "Igual que la factura",
+    "fecha": "El mismo día que la emitiste"
+   },
    "partes": [
     {
      "factura": "B001-88",
@@ -94,6 +109,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "Pagó una cuota; faltan S/ 2,076.80.",
+   "porque": {
+    "nombre": "«TRANSPORTES CERRO B» es su nombre, cortado por el banco",
+    "monto": "Justo una de sus 3 cuotas",
+    "fecha": "30 días después de emitirla, a tiempo"
+   },
    "partes": [
     {
      "factura": "F001-222",
@@ -118,6 +138,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "El banco trae su RUC, 20999000154",
+    "monto": "Igual que la factura",
+    "fecha": "5 días después de emitirla, a tiempo"
+   },
    "partes": [
     {
      "factura": "F001-235",
@@ -142,6 +167,11 @@
    "grupo": "cuadra",
    "regla": "factura_citada",
    "frase": "Nombró la factura y el importe es exacto.",
+   "porque": {
+    "nombre": "Escribió «fact 89 gracias»",
+    "monto": "Igual que la factura",
+    "fecha": "El mismo día que la emitiste"
+   },
    "partes": [
     {
      "factura": "B001-89",
@@ -166,6 +196,7 @@
    "grupo": "no_cuadra",
    "regla": "devuelto",
    "frase": "El banco lo echó atrás el 11 de noviembre: no cuenta como pago.",
+   "porque": null,
    "partes": [],
    "opciones": [],
    "decidido_por_ti": false
@@ -181,6 +212,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "«PANADERIA LA ESPIGA» es su nombre",
+    "monto": "Igual que la factura",
+    "fecha": "7 días después de emitirla, el día que vencía"
+   },
    "partes": [
     {
      "factura": "F001-238",
@@ -205,6 +241,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "«BOTICA SAN GABRIEL» es su nombre",
+    "monto": "Igual que la factura",
+    "fecha": "9 días después de emitirla, a tiempo"
+   },
    "partes": [
     {
      "factura": "F001-234",
@@ -229,6 +270,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "«JULIO MEN» es su nombre, cortado por Yape",
+    "monto": "Igual que la factura",
+    "fecha": "El mismo día que la emitiste"
+   },
    "partes": [
     {
      "factura": "B001-91",
@@ -253,6 +299,7 @@
    "grupo": "no_cuadra",
    "regla": "repetido",
    "frase": "Mira si pagó dos veces: la F001-234 ya la había pagado el 12 de noviembre, por el mismo importe.",
+   "porque": null,
    "partes": [],
    "opciones": [],
    "decidido_por_ti": false
@@ -268,6 +315,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "«ANA TORRES VEG» es su nombre, cortado por el banco",
+    "monto": "Igual que la factura",
+    "fecha": "3 días después de emitirla, 3 días tarde"
+   },
    "partes": [
     {
      "factura": "B001-90",
@@ -292,6 +344,11 @@
    "grupo": "cuadra",
    "regla": "en_partes",
    "frase": "Con 2 pagos completó la F001-239.",
+   "porque": {
+    "nombre": "«GIMNASIO PUNTO FUER» es su nombre, cortado por el banco",
+    "monto": "Una parte de los S/ 1,180.00",
+    "fecha": "10 días después de emitirla, a tiempo"
+   },
    "partes": [
     {
      "factura": "F001-239",
@@ -316,6 +373,7 @@
    "grupo": "aparte",
    "regla": "no_es_cobro",
    "frase": "Es lo que liquida Izipay por ventas con tarjeta, no el pago de una factura.",
+   "porque": null,
    "partes": [],
    "opciones": [],
    "decidido_por_ti": false
@@ -331,6 +389,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "«KARINA SAL» es su nombre, cortado por Yape",
+    "monto": "Igual que la factura",
+    "fecha": "El mismo día que la emitiste"
+   },
    "partes": [
     {
      "factura": "B001-92",
@@ -355,6 +418,7 @@
    "grupo": "decide",
    "regla": "sin_nombre",
    "frase": "El banco no dice quién pagó, y el importe es justo el de una factura.",
+   "porque": null,
    "partes": [],
    "opciones": [
     {
@@ -381,6 +445,7 @@
    "grupo": "no_cuadra",
    "regla": "sin_pistas",
    "frase": "«Rosa Qui» no es ninguno de tus clientes, y no encontré una factura de ese importe.",
+   "porque": null,
    "partes": [],
    "opciones": [],
    "decidido_por_ti": false
@@ -396,6 +461,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto, menos S/ 106.20 de retención.",
+   "porque": {
+    "nombre": "«SUPERMERCADOS TRES» es su nombre",
+    "monto": "S/ 3,540.00 de la factura, menos S/ 106.20 de retención",
+    "fecha": "15 días después de emitirla, a tiempo"
+   },
    "partes": [
     {
      "factura": "F001-237",
@@ -420,6 +490,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "«DIEGO HUA» es su nombre, cortado por Yape",
+    "monto": "Igual que la factura",
+    "fecha": "1 día después de emitirla, 1 día tarde"
+   },
    "partes": [
     {
      "factura": "B001-93",
@@ -444,6 +519,7 @@
    "grupo": "decide",
    "regla": "sin_nombre",
    "frase": "«Juan Per» no es ninguno de tus clientes, y el importe es justo el de 2 facturas.",
+   "porque": null,
    "partes": [],
    "opciones": [
     {
@@ -480,6 +556,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "Pagó una cuota; faltan S/ 1,038.40.",
+   "porque": {
+    "nombre": "«TRANSPORTES CERRO B» es su nombre, cortado por el banco",
+    "monto": "Justo una de sus 3 cuotas",
+    "fecha": "45 días después de emitirla, a tiempo"
+   },
    "partes": [
     {
      "factura": "F001-222",
@@ -504,6 +585,7 @@
    "grupo": "decide",
    "regla": "sin_nombre",
    "frase": "El banco no dice quién pagó, y el importe es justo el de una factura.",
+   "porque": null,
    "partes": [],
    "opciones": [
     {
@@ -530,6 +612,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "«EDITORIAL PATA DE G» es su nombre, cortado por el banco",
+    "monto": "Igual que la factura",
+    "fecha": "14 días después de emitirla, a tiempo"
+   },
    "partes": [
     {
      "factura": "F001-243",
@@ -554,6 +641,7 @@
    "grupo": "decide",
    "regla": "no_completa",
    "frase": "Es de Clínica Santa Emilia S.A.C., y el importe no cierra.",
+   "porque": null,
    "partes": [],
    "opciones": [
     {
@@ -590,6 +678,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "«ELENA PAR» es su nombre, cortado por Yape",
+    "monto": "Igual que la factura",
+    "fecha": "1 día después de emitirla, 1 día tarde"
+   },
    "partes": [
     {
      "factura": "B001-94",
@@ -614,6 +707,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "Pagó 2 facturas juntas.",
+   "porque": {
+    "nombre": "«HOTEL MIRADOR DEL S» es su nombre, cortado por el banco",
+    "monto": "S/ 649.00 + S/ 1,652.00",
+    "fecha": "Después de emitir las 2"
+   },
    "partes": [
     {
      "factura": "F001-232",
@@ -646,6 +744,11 @@
    "grupo": "cuadra",
    "regla": "en_partes",
    "frase": "Con 2 pagos completó la F001-239.",
+   "porque": {
+    "nombre": "«GIMNASIO PUNTO FUER» es su nombre, cortado por el banco",
+    "monto": "Una parte de los S/ 1,180.00",
+    "fecha": "20 días después de emitirla, el día que vencía"
+   },
    "partes": [
     {
      "factura": "F001-239",
@@ -670,6 +773,7 @@
    "grupo": "no_cuadra",
    "regla": "sin_pistas",
    "frase": "El banco no dice quién pagó, y no encontré una factura de ese importe.",
+   "porque": null,
    "partes": [],
    "opciones": [],
    "decidido_por_ti": false
@@ -685,6 +789,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto.",
+   "porque": {
+    "nombre": "«OPTICA BUENA VISTA» es su nombre",
+    "monto": "Igual que la factura, ya restada su nota de crédito",
+    "fecha": "14 días después de emitirla, a tiempo"
+   },
    "partes": [
     {
      "factura": "F001-248",
@@ -709,6 +818,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto, menos S/ 297.00 de detracción.",
+   "porque": {
+    "nombre": "«INVERSIONES DINAMAR» es su nombre, cortado por el banco",
+    "monto": "S/ 2,478.00 de la factura, menos S/ 297.00 de detracción",
+    "fecha": "15 días después de emitirla, a tiempo"
+   },
    "partes": [
     {
      "factura": "F001-247",
@@ -733,6 +847,11 @@
    "grupo": "cuadra",
    "regla": "unica",
    "frase": "El importe es exacto, menos S/ 566.00 de detracción.",
+   "porque": {
+    "nombre": "«CONSTRUCTORA LOS AL» es su nombre, cortado por el banco",
+    "monto": "S/ 4,720.00 de la factura, menos S/ 566.00 de detracción",
+    "fecha": "26 días después de emitirla, a tiempo"
+   },
    "partes": [
     {
      "factura": "F001-231",
@@ -757,6 +876,7 @@
    "grupo": "aparte",
    "regla": "no_es_cobro",
    "frase": "Es un movimiento del banco, no el pago de una factura.",
+   "porque": null,
    "partes": [],
    "opciones": [],
    "decidido_por_ti": false

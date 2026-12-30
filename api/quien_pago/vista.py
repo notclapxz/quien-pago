@@ -7,6 +7,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from quien_pago.modelo import DecisionFactura, DecisionPago, Estado, Resultado, Veredicto
+from quien_pago.razones import Porque, porque
 
 Grupo = Literal["cuadra", "decide", "no_cuadra", "aparte"]
 GrupoFactura = Literal["pagada", "en_pregunta", "sin_pagar", "por_vencer", "anulada"]
@@ -41,6 +42,7 @@ class PagoVista(BaseModel):
     grupo: Grupo
     regla: str
     frase: str
+    porque: Porque | None  # solo si cruzó el programa
     partes: list[ParteVista]
     opciones: list[OpcionVista]
     decidido_por_ti: bool
@@ -143,6 +145,7 @@ def _pago(d: DecisionPago, numero: int, facturas: Mapping[str, DecisionFactura])
         grupo=_grupo(d),
         regla=d.regla,
         frase=d.frase,
+        porque=porque(d, [facturas[p.factura].factura for p in d.partes], [f.factura for f in facturas.values()]),
         partes=[parte(p.factura, p.del_pago, p.descontado) for p in d.partes],
         opciones=opciones,
         decidido_por_ti=d.regla == "persona",
