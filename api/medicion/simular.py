@@ -370,7 +370,7 @@ def linea(nombre: str, c: Counter[str]) -> str:
 
 
 VARIANTES: dict[str, Callable[[Negocio], list[Counter[str]]]] = {
-    "Quién pagó": lambda n: medir(n, Ajustes()),
+    "Este programa": lambda n: medir(n, Ajustes()),
     "  sin recordar lo que confirmas": lambda n: medir(n, Ajustes(), recuerda=False),
     "  + sin nombre, si solo encaja una": lambda n: medir(n, Ajustes(sin_nombre_si_solo_encaja_una=True)),
     "  + hasta 10 céntimos de diferencia": lambda n: medir(n, Ajustes(centimos_de_tolerancia=10)),
@@ -396,7 +396,7 @@ def main(cuantos: int = 40, semilla: int = 1) -> None:
         meses = [sum(del_mes, Counter[str]()) for del_mes in zip(*(s[nombre] for s in salen), strict=True)]
         todo = sum(meses, Counter[str]())
         print(linea(nombre, todo))
-        if nombre == "Quién pagó":
+        if nombre == "Este programa":
             for corte, c in zip(MESES, meses, strict=True):
                 print(linea(f"  {corte:%m/%Y}", c))
             interesan = ("pregunta", "con la", "aviso", "sin")

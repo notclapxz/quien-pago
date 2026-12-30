@@ -2,13 +2,16 @@ import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'rea
 import { api, Fallo, type Paso } from './api.ts'
 import ejemplo from './ejemplo.json'
 import { cuantos, dia, leerPlata, plata } from './escribir.ts'
-import { Circulo, Pregunta, Subrayado, Visto } from './marcas.tsx'
+import { Archivos } from './Archivos.tsx'
+import { NOMBRE } from './nombre.ts'
+import { Factura, FacturaSola, FacturasDe, Fila, Hueco, Pago, Porque } from './Piezas.tsx'
 import type { Decision, FacturaVista, LibroVista, PagoVista } from './tipos.ts'
 
 const GUARDADO = 'quien-pago.libro'
 const EJEMPLO = ejemplo as LibroVista
 /** La publicada no guarda nada: lo que haces vive en esta pestaña. Se decide al compilar, para que el HTML ya lo diga. */
 const DEMO = import.meta.env.VITE_DEMO === '1'
+const RESULTADO = '#resultado'
 const HECHO = DEMO ? 'Hecho' : 'Guardado'
 
 interface Aviso {
@@ -23,12 +26,33 @@ export function App() {
   const [aviso, setAviso] = useState<Aviso | null>(null)
   const enCurso = useRef(false)
   const [pasos, setPasos] = useState<Paso[]>([]) // solo en la demo
+  const [viendo, setViendo] = useState(false) // el resultado; si no, de dónde sale
+  const [error, setError] = useState<string | null>(null) // al leer archivos propios
+
+  // En la dirección, para que «atrás» vuelva a los archivos y recargar no saque de donde estabas.
+  useEffect(() => {
+    const mirar = () => setViendo(location.hash === RESULTADO)
+    mirar()
+    addEventListener('popstate', mirar)
+    return () => removeEventListener('popstate', mirar)
+  }, [])
+
+  function ir(alResultado: boolean) {
+    history.pushState(null, '', alResultado ? RESULTADO : location.pathname)
+    setViendo(alResultado)
+    setAviso(null)
+    scrollTo(0, 0)
+  }
 
   useEffect(() => {
     if (DEMO) return
     // Un libro propio llega en la dirección: lo imprime la orden que leyó tus archivos.
     const propio = new URLSearchParams(location.search).get('libro')
-    if (propio) localStorage.setItem(GUARDADO, propio)
+    if (propio) {
+      localStorage.setItem(GUARDADO, propio)
+      history.replaceState(null, '', location.pathname + RESULTADO)
+      setViendo(true)
+    }
     const id = localStorage.getItem(GUARDADO)
     if (!id) return
     api.ver(id).then(setLibro, (error: unknown) => {
@@ -79,6 +103,29 @@ export function App() {
     }
   }
 
+  async function cruzar(archivos: File[]) {
+    setOcupado(true)
+    setError(null)
+    try {
+      const mio = await api.mio(archivos)
+      localStorage.setItem(GUARDADO, mio.id as string)
+      setLibro(mio)
+      ir(true)
+    } catch (fallo) {
+      setError(fallo instanceof Fallo ? fallo.message : 'No pude leer esos archivos. Vuelve a elegirlos.')
+    } finally {
+      setOcupado(false)
+    }
+  }
+
+  const verEjemplo = () => {
+    if (libro.propio) {
+      localStorage.removeItem(GUARDADO)
+      setLibro(EJEMPLO)
+    }
+    ir(true)
+  }
+
   const decidir = (pago: PagoVista, decision: Decision) =>
     cambiar(
       { que: 'decidir', pago: pago.id, ...decision },
@@ -108,153 +155,165 @@ export function App() {
   const pagos = (grupo: PagoVista['grupo']) => libro.pagos.filter((p) => p.grupo === grupo)
   const facturas = (grupo: FacturaVista['grupo']) => libro.facturas.filter((f) => f.grupo === grupo)
   const { cuentas } = libro
+  const tocado = pasos.length > 0 || (libro.id && !libro.propio)
 
   return (
     <div className="hoja" aria-busy={ocupado}>
       <header className="barra">
-        <b>Quién pagó</b>
-        {(pasos.length > 0 || (libro.id && !libro.propio)) && (
-          <button type="button" className="suelto" onClick={empezarDeNuevo} disabled={ocupado}>
-            Empezar de nuevo
-          </button>
+        <b>{NOMBRE}</b>
+        {viendo && (
+          <nav>
+            {tocado && (
+              <button type="button" className="suelto" onClick={empezarDeNuevo} disabled={ocupado}>
+                Empezar de nuevo
+              </button>
+            )}
+            <button type="button" className="suelto" onClick={() => ir(false)} disabled={ocupado}>
+              Ver los archivos
+            </button>
+          </nav>
         )}
       </header>
-      <main>
-        <h1>
-          Llegaron {cuentas.pagos} pagos.{' '}
-          <span className="n azul">
-            {cuentas.cuadran} cuadran
-            <Subrayado />
-          </span>
-          , {cuentas.decides > 0 && <>{cuentas.decides} los decides tú y </>}
-          <span className="n rojo">
-            {cuentas.no_cuadran} no
-            <Circulo />
-          </span>
-          .
-        </h1>
-        <p className="nota">
-          {libro.propio
-            ? `Son tus archivos de «${libro.nombre}», hasta el ${dia(libro.corte)}.`
-            : 'Es el noviembre de una imprenta inventada: lo que entró a su banco y a su Yape, contra las facturas que emitió.'}{' '}
-          {cuentas.facturas_sin_pagar > 0 && (
-            <>
-              Además, {cuantos(cuentas.facturas_sin_pagar, 'factura venció', 'facturas vencieron')} y no{' '}
-              {cuentas.facturas_sin_pagar === 1 ? 'encontré su pago' : 'encontré sus pagos'}.
-            </>
-          )}
-        </p>
-        {DEMO && <p className="demo">Pruébalo: decide, deshaz, haz que llegue un pago. Nada se guarda, y al recargar empieza de nuevo.</p>}
-        <div className="perfora" />
-        <div className="cab" aria-hidden="true">
-          <span>Lo que llegó</span>
-          <span className="der">Lo que facturó</span>
-        </div>
+      {!viendo ? (
+        <Archivos demo={DEMO} ejemplo={EJEMPLO} ocupado={ocupado} error={error} verEjemplo={verEjemplo} cruzar={cruzar} />
+      ) : (
+        <main className="resultado">
+          <h1>
+            De {cuantos(cuentas.pagos, 'pago', 'pagos')}, {cuentas.cuadran} ya {cuentas.cuadran === 1 ? 'tiene' : 'tienen'} su
+            factura.
+          </h1>
+          <p className="nota">
+            {libro.propio
+              ? `Tus archivos, hasta el ${dia(libro.corte)}.`
+              : 'Noviembre de una imprenta inventada: lo que entró a su banco y a su Yape, contra lo que facturó.'}
+          </p>
+          <nav className="cuentas" aria-label="Lo que salió">
+            <Cuenta a="decides" n={cuentas.decides} que={cuentas.decides === 1 ? 'lo decides tú' : 'los decides tú'} porque="Cabe más de una factura, o falta un dato" />
+            <Cuenta a="no-cuadran" n={cuentas.no_cuadran} que={cuentas.no_cuadran === 1 ? 'no cuadra' : 'no cuadran'} porque="Dinero que ninguna factura explica" />
+            <Cuenta
+              a="sin-cobrar"
+              n={cuentas.facturas_sin_pagar}
+              que={cuentas.facturas_sin_pagar === 1 ? 'factura sin pago' : 'facturas sin pago'}
+              porque={cuentas.facturas_sin_pagar === 1 ? 'Ya venció y no llegó el dinero' : 'Ya vencieron y no llegó el dinero'}
+            />
+            <Cuenta a="cuadran" n={cuentas.cuadran} que={cuentas.cuadran === 1 ? 'cuadra' : 'cuadran'} porque="Pago y factura van juntos, sin dudas" />
+          </nav>
 
-        <Grupo titulo="Decide tú" vacio="Ya no queda nada por decidir.">
-          {pagos('decide').map((p) => (
-            <Fila key={p.id} izq={<Llego pago={p} />} marca={<Pregunta />} porque={p.frase}>
-              <div className="opciones">
-                {p.opciones.map((o) => (
-                  <button key={o.clave} type="button" disabled={ocupado} onClick={() => decidir(p, { opcion: o.clave })}>
-                    <span>{o.cliente}</span>
-                    <small>
-                      {o.facturas.length > 3 ? `${o.facturas.length} facturas` : o.facturas.join(' y ')} ·{' '}
-                      {plata(o.total, o.moneda)}
-                      {o.nota && ` · ${o.nota}`}
-                    </small>
-                  </button>
-                ))}
-                <button type="button" className="ninguna" disabled={ocupado} onClick={() => decidir(p, {})}>
-                  Ninguna
-                </button>
-              </div>
-            </Fila>
-          ))}
-        </Grupo>
+          <Grupo
+            id="decides"
+            titulo="Los decides tú"
+            que="Podrían ser de más de una factura, o falta un dato. Pulsa la que sea."
+            vacio="Ya no queda nada por decidir."
+          >
+            {pagos('decide').map((p) => (
+              <Fila
+                key={p.id}
+                union="duda"
+                frase={p.frase}
+                izq={<Pago pago={p} />}
+                der={
+                  <>
+                    {p.opciones.map((o) => (
+                      <button key={o.clave} type="button" className="opcion" disabled={ocupado} onClick={() => decidir(p, { opcion: o.clave })}>
+                        <Factura
+                          numero={o.facturas.length > 3 ? `${o.facturas.length} facturas` : o.facturas.join(' y ')}
+                          cliente={o.cliente}
+                          total={o.total}
+                          moneda={o.moneda}
+                          nota={o.nota}
+                        />
+                        <span className="elige">Es esta</span>
+                      </button>
+                    ))}
+                    <button type="button" className="suelto" disabled={ocupado} onClick={() => decidir(p, {})}>
+                      Ninguna<span className="oculto"> es de {p.texto}</span>
+                    </button>
+                  </>
+                }
+               />
+            ))}
+          </Grupo>
 
-        <Grupo titulo="No cuadra" clase="rojo">
-          {[
-            ...pagos('no_cuadra').map((p) => (
-              <Fila key={p.id} izq={<Llego pago={p} />} marca={<Circulo />} porque={p.frase}>
-                {p.regla === 'sin_pistas' || p.regla === 'sin_deuda' ? (
-                  <Asignar pago={p} facturas={libro.facturas} ocupado={ocupado} decidir={decidir} />
-                ) : (
-                  <div className="vacio">Ninguna factura</div>
-                )}
+          <Grupo id="no-cuadran" titulo="No cuadran" que="Entró dinero y ninguna factura lo explica.">
+            {pagos('no_cuadra').map((p) => (
+              <Fila
+                key={p.id}
+                union="sola"
+                frase={p.frase}
+                izq={<Pago pago={p} />}
+                der={
+                  p.regla === 'sin_pistas' || p.regla === 'sin_deuda' ? (
+                    <Asignar pago={p} facturas={libro.facturas} ocupado={ocupado} decidir={decidir} />
+                  ) : (
+                    <Hueco>Ninguna factura</Hueco>
+                  )
+                }
+              >
                 {p.decidido_por_ti && <Deshacer pago={p} ocupado={ocupado} deshacer={deshacer} />}
               </Fila>
-            )),
-            ...facturas('sin_pagar').map((f) => (
-              <Fila key={f.numero} izq={<div className="vacio">Sin pago</div>} marca={<Circulo />} porque={f.frase}>
-                <Facturado factura={f} />
+            ))}
+          </Grupo>
+
+          <Grupo id="sin-cobrar" titulo="Facturas sin pago" que="Ya venció el plazo y no llegó el dinero.">
+            {facturas('sin_pagar').map((f) => (
+              <Fila key={f.numero} union="sola" frase={f.frase} izq={<Hueco>Ningún pago</Hueco>} der={<FacturaSola factura={f} />} />
+            ))}
+          </Grupo>
+
+          {!libro.propio && (
+            <Prueba ocupado={ocupado} llega={(nuevo, contar) => cambiar({ que: 'llega', ...nuevo }, contar)} />
+          )}
+
+          <Grupo id="cuadran" titulo="Cuadran" que="Cada pago con su factura, y por qué van juntos." primeras={6}>
+            {pagos('cuadra').map((p) => (
+              <Fila
+                key={p.id}
+                union="junta"
+                // Lo que las tres razones no cuentan: que faltan cuotas, o que se completó con otro pago.
+                frase={p.porque && !p.frase.includes('es exacto') ? p.frase : undefined}
+                izq={<Pago pago={p} />}
+                der={<FacturasDe pago={p} />}
+              >
+                <Porque pago={p}>
+                  <Deshacer pago={p} ocupado={ocupado} deshacer={deshacer} />
+                </Porque>
               </Fila>
-            )),
-          ]}
-        </Grupo>
+            ))}
+          </Grupo>
 
-        {!libro.propio && (
-          <Prueba ocupado={ocupado} llega={(nuevo, contar) => cambiar({ que: 'llega', ...nuevo }, contar)} />
-        )}
+          <Grupo id="por-vencer" titulo="Facturas que aún no vencen" que="Todavía están a tiempo de pagarlas.">
+            {facturas('por_vencer').map((f) => (
+              <Fila key={f.numero} union="sola" frase={f.frase} izq={<Hueco>Ningún pago todavía</Hueco>} der={<FacturaSola factura={f} />} />
+            ))}
+          </Grupo>
 
-        <Grupo titulo="Cuadran" clase="azul">
-          {pagos('cuadra').map((p) => (
-            <Fila
-              key={p.id}
-              izq={<Llego pago={p} />}
-              marca={<Visto />}
-              detalle={p.regla === 'unica' && p.frase === 'El importe es exacto.' ? '' : p.frase}
-            >
-              <div className="facturas">
-                {p.partes.map((parte) => (
-                  <Lado
-                    key={parte.factura}
-                    quien={parte.cliente}
-                    importe={plata(parte.total, parte.moneda)}
-                    sub={
-                      parte.factura +
-                      (parte.pone + parte.descontado < parte.total ? ` · de aquí, ${plata(parte.pone)}` : '')
-                    }
-                  />
-                ))}
-              </div>
-              <Deshacer pago={p} ocupado={ocupado} deshacer={deshacer} />
-            </Fila>
-          ))}
-        </Grupo>
+          <Grupo id="aparte" titulo="No son de clientes" que="Dinero que entró por otra razón. No cuenta arriba.">
+            {pagos('aparte').map((p) => (
+              <Fila key={p.id} union="sola" frase={p.frase} izq={<Pago pago={p} />} der={<Hueco>No es de una factura</Hueco>} />
+            ))}
+          </Grupo>
 
-        <Grupo titulo="Todavía no vencen">
-          {facturas('por_vencer').map((f) => (
-            <Fila key={f.numero} izq={<div className="vacio">Sin pago</div>} detalle={f.frase}>
-              <Facturado factura={f} />
-            </Fila>
-          ))}
-        </Grupo>
-
-        <Grupo titulo="No son pagos de facturas">
-          {pagos('aparte').map((p) => (
-            <Fila key={p.id} izq={<Llego pago={p} />} detalle={p.frase} />
-          ))}
-        </Grupo>
-
-        <section className="como">
-          <h2>Cómo decide</h2>
-          <p>
-            Cruza solo cuando sabe quién paga, el importe es exacto al céntimo y no hay otra explicación. Si caben dos,
-            pregunta. No usa inteligencia artificial: son reglas, y cada una se puede leer.
-          </p>
-          <p>
-            Cuenta con que a veces no llega el total: el cliente deposita la detracción en el Banco de la Nación o
-            retiene una parte. Ese depósito no se ve desde aquí, así que falta comprobarlo aparte.
-          </p>
-        </section>
-      </main>
+          <section className="como">
+            <h2>Cómo decide</h2>
+            <p>
+              Junta un pago con una factura solo cuando sabe quién paga, el importe es exacto al céntimo y no hay otra
+              explicación. Si caben dos, pregunta. No usa inteligencia artificial: son reglas, y cada una se puede leer.
+            </p>
+            <p>
+              Cuenta con que a veces no llega el total: el cliente deposita la detracción en el Banco de la Nación o retiene
+              una parte. Ese depósito no se ve desde aquí, así que falta comprobarlo aparte.
+            </p>
+          </section>
+        </main>
+      )}
       <footer>
-        {libro.propio
-          ? 'Tus datos están solo en esta computadora.'
-          : DEMO
-            ? 'Todo es inventado: la imprenta, los clientes y los importes. Lo que haces aquí no se guarda en ningún sitio.'
-            : 'Todo es inventado: la imprenta, los clientes y los importes. Tu copia se borra al día. Para que nadie sature la demo cuento las visitas con una huella cifrada, sin guardar tu dirección de internet.'}
+        <p>
+          {libro.propio
+            ? 'Tus datos están solo en esta computadora.'
+            : DEMO
+              ? 'Todo es inventado: la imprenta, los clientes y los importes. Lo que haces aquí no se guarda, y al recargar empieza de nuevo.'
+              : 'El ejemplo es inventado: la imprenta, los clientes y los importes. Tu copia del ejemplo se borra al día.'}
+        </p>
         {DEMO && (
           <p className="autor">
             <span>Sebastian Risco</span>
@@ -262,63 +321,41 @@ export function App() {
           </p>
         )}
       </footer>
-      <Barra aviso={aviso} ocupado={ocupado} deshacer={deshacer} cerrar={() => setAviso(null)} />
+      <Barra aviso={aviso} ocupado={ocupado && viendo} deshacer={deshacer} cerrar={() => setAviso(null)} />
     </div>
   )
 }
 
-function Grupo({ titulo, clase = '', vacio, children }: {
+const Cuenta = ({ a, n, que, porque }: { a: string; n: number; que: string; porque: string }) =>
+  n > 0 && (
+    <a href={`#${a}`} onClick={(e) => { e.preventDefault(); document.getElementById(a)?.scrollIntoView() }}>
+      <b>{n}</b> <strong>{que}</strong> <span>{porque}</span>
+    </a>
+  )
+
+function Grupo({ id, titulo, que, vacio, primeras = Infinity, children }: {
+  id: string
   titulo: string
-  clase?: string
+  que: string
   vacio?: string
+  primeras?: number
   children: ReactNode[]
 }) {
+  const [todas, setTodas] = useState(false)
   if (children.length === 0 && !vacio) return null
+  const faltan = todas ? 0 : children.length - primeras
   return (
-    <section className={`grupo ${clase}`}>
+    <section className="grupo" id={id}>
       <h2>{titulo}</h2>
-      {children.length ? <ul>{children}</ul> : <p className="nada">{vacio}</p>}
+      <p>{children.length ? que : vacio}</p>
+      <ul>{faltan > 0 ? children.slice(0, primeras) : children}</ul>
+      {faltan > 0 && (
+        <button type="button" className="mas" onClick={() => setTodas(true)}>
+          Ver los otros {faltan}
+        </button>
+      )}
     </section>
   )
-}
-
-function Fila({ izq, marca, porque, detalle, children }: {
-  izq: ReactNode
-  marca?: ReactNode
-  porque?: string
-  detalle?: string
-  children?: ReactNode
-}) {
-  return (
-    <li className="fila">
-      <div className="izq">
-        {izq}
-        {porque && <p className="porque">{porque}</p>}
-        {detalle && <p className="detalle">{detalle}</p>}
-      </div>
-      <div className="marca" aria-hidden="true">{marca}</div>
-      <div className="derl">{children}</div>
-    </li>
-  )
-}
-
-function Lado({ quien, importe, sub, banco = false }: { quien: string; importe: string; sub: string; banco?: boolean }) {
-  return (
-    <div className={banco ? 'lado banco' : 'lado'}>
-      <span className="quien">{quien}</span>
-      <span className="plata">{importe}</span>
-      <span className="sub">{sub}</span>
-    </div>
-  )
-}
-
-function Llego({ pago }: { pago: PagoVista }) {
-  const mensaje = pago.mensaje && ` · «${pago.mensaje}»`
-  return <Lado banco quien={pago.texto} importe={plata(pago.importe, pago.moneda)} sub={`${dia(pago.fecha)} · ${pago.donde}${mensaje}`} />
-}
-
-function Facturado({ factura }: { factura: FacturaVista }) {
-  return <Lado quien={factura.cliente} importe={plata(factura.total, factura.moneda)} sub={factura.numero} />
 }
 
 function Deshacer({ pago, ocupado, deshacer }: { pago: PagoVista; ocupado: boolean; deshacer: (id: number) => void }) {
@@ -346,7 +383,7 @@ function Asignar({ pago, facturas, ocupado, decidir }: {
         onChange={(e) => decidir(pago, { factura: e.target.value })}
       >
         <option value="" disabled>
-          Si sabes de cuál es, elígela
+          ¿Sabes de cuál es? Elígela
         </option>
         {abiertas.map((f) => (
           <option key={f.numero} value={f.numero}>
@@ -425,7 +462,7 @@ function Prueba({ ocupado, llega }: {
             <span className="quien">{visto.texto}</span> {plata(visto.importe)}.{' '}
             {visto.partes.length > 0 && `Paga la ${visto.partes.map((p) => p.factura).join(' y ')}. `}
             {visto.frase}
-            {visto.grupo === 'decide' && ' Está arriba, en «Decide tú».'}
+            {visto.grupo === 'decide' && ' Está arriba, en «Los decides tú».'}
           </p>
         )}
       </div>

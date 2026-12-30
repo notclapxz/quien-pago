@@ -1,13 +1,15 @@
-# Quién pagó
+# Cotejo
 
 Junta lo que entró al banco y al Yape con las facturas de una empresa peruana, dice qué pago paga qué factura y señala lo que no cuadra:
 la que nadie pagó, la que pagaron dos veces, el dinero que no es de ninguna.
 
 **Pruébalo: [quien-pago.vercel.app](https://quien-pago.vercel.app)**. La demo no guarda nada: al recargar empieza de nuevo.
 
-![Llegaron 30 pagos: 22 cuadran, 4 los decides tú y 4 no. Debajo, cada pago junto a la factura que podría ser suya](captura.jpg)
+![Tres sitios, uno para el Excel del banco, otro para el de Yape y otro para las facturas de SUNAT, con los archivos de ejemplo ya dentro](captura.jpg)
 
-La captura es de la demo: la imprenta, sus clientes y los importes son inventados.
+Entran tres cosas que ya se descargan: los movimientos del banco, los de Yape y los XML de las facturas. Sale cada pago junto a su factura, con
+el nombre, el monto y la fecha que lo explican. Los archivos de la captura se pueden [bajar](web/public/ejemplo) y abrir: la imprenta, sus
+clientes y los importes son inventados.
 
 Python (FastAPI), PostgreSQL y React con TypeScript. Sin inteligencia artificial: son reglas, y cada cruce dice por qué se hizo.
 
@@ -27,7 +29,7 @@ El examen son 40 casos inventados con su respuesta, escritos aparte y guardados 
 
 | 447 pagos | Cruza solo y bien | Afirma algo falso | Deja a la persona |
 |---|---|---|---|
-| **Quién pagó** | 200 (45 %) | **1** | 237 (53 %) |
+| **Este programa** | 200 (45 %) | **1** | 237 (53 %) |
 | Mismo importe y 2 días de diferencia | 119 (27 %) | 21 | el resto |
 | Mismo importe, la factura más antigua | 169 (38 %) | 54 | el resto |
 
@@ -57,13 +59,13 @@ export DATABASE_URL=postgresql://localhost/quien_pago   # una base vacía
 cd api
 uv sync --locked
 uv run python -m quien_pago.base                        # crea las tablas, una vez
-uv run python -m quien_pago.mio ~/mi-carpeta            # lee la carpeta y dice qué dirección abrir
-uv run uvicorn quien_pago.web:app --port 8417
+uv run uvicorn quien_pago.en_casa:app --port 8417       # la misma API, y además recibe tus archivos
 
-cd ../web && bun install --frozen-lockfile && bun run dev
+cd ../web && bun install --frozen-lockfile && bun run dev   # http://localhost:5173
 ```
 
-En la carpeta van los Excel de movimientos del BCP y de Yape, los XML de tus facturas y notas de crédito, o una tabla `.csv` con las columnas
+Se sueltan en la página, o se lee una carpeta entera con `uv run python -m quien_pago.mio ~/mi-carpeta`. Valen los Excel de movimientos del BCP y
+de Yape, los XML de tus facturas y notas de crédito, sueltos o en `.zip`, o una tabla `.csv` con las columnas
 `numero, cliente, doc, emision, vence, total` y, si quieres, `moneda, detraccion, retencion, nota_credito`.
 
 Las columnas del BCP y de Yape salen de lo que esperan otros programas públicos. **Todavía no se han probado con un archivo real.**
@@ -76,8 +78,10 @@ Las columnas del BCP y de Yape salen de lo que esperan otros programas públicos
 - [`esperado.py`](api/quien_pago/esperado.py): cuánto debía llegar por cada factura.
 - [`explicar.py`](api/quien_pago/explicar.py) y [`cruces.py`](api/quien_pago/cruces.py): qué facturas explican un importe, y cuándo eso basta.
 - [`decisiones.py`](api/quien_pago/decisiones.py): lo que puede decir una persona, se guarde o no.
+- [`razones.py`](api/quien_pago/razones.py): por qué van juntos, en nombre, monto y fecha.
 - [`preguntas.py`](api/quien_pago/preguntas.py): qué se le pregunta a la persona, y con qué opciones.
 - [`base.py`](api/quien_pago/base.py) y [`sql/`](api/sql): guardar, deshacer y prohibir.
+- [`en_casa.py`](api/quien_pago/en_casa.py): recibir archivos. Es otra entrada, y la demo publicada no la lleva.
 - [`medicion/`](api/medicion): los casos, la nota y el simulador.
 - [`web/`](web): la pantalla.
 
@@ -93,7 +97,8 @@ cd api && DATABASE_URL_PRUEBAS=$DATABASE_URL uv run pytest
 Lo que haces vive en tu pestaña. La pantalla manda la lista de lo que hiciste y la API la repite sobre el mes de ejemplo, con el mismo motor
 ([`demo.py`](api/quien_pago/demo.py)). Da lo mismo que guardándolo en PostgreSQL: se comprueba con [recorridos al azar](api/pruebas/test_demo.py)
 hechos de las dos maneras. Admite 30 pasos por visita y 100 peticiones por minuto desde una misma dirección. La portada se lee aunque la API esté
-caída.
+caída. Los archivos de ejemplo
+son de verdad, y [se comprueba](api/pruebas/test_fabricar.py) que leerlos da el mismo resultado que se ve en la demo.
 
 Con una base, cada visita tiene su copia, que se borra al día, con [sus topes](api/pruebas/test_bordes.py).
 

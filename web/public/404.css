@@ -1,4 +1,5 @@
-@font-face { font-family: Chivo; font-weight: 300; src: url(/fuentes/chivo-300.woff2) format('woff2'); }
-body { margin: 0; padding: 12vh 6vw; font: 300 20px/1.5 Chivo, system-ui, sans-serif; color: #17191d; }
-h1 { font-weight: 300; font-size: clamp(36px, 6vw, 80px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 24px; }
-a { color: #1d3fbf; }
+@font-face { font-family: Chivo; font-weight: 800; src: url(/fuentes/chivo-800.woff2) format('woff2'); }
+@font-face { font-family: Chivo; font-weight: 400; src: url(/fuentes/chivo-400.woff2) format('woff2'); }
+body { margin: 0; padding: 12vh 6vw; font: 400 20px/1.5 Chivo, system-ui, sans-serif; color-scheme: light dark; background: light-dark(#fff, #141318); color: light-dark(#17151c, #f4f2f7); }
+h1 { font-weight: 800; font-size: clamp(36px, 6vw, 80px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 24px; }
+a { color: inherit; }

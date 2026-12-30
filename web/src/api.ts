@@ -13,7 +13,7 @@ export class Fallo extends Error {
   }
 }
 
-async function pedir(ruta: string, cuerpo?: object): Promise<LibroVista> {
+async function pedir(ruta: string, cuerpo?: object, plazo = 20_000): Promise<LibroVista> {
   let respuesta: Response
   try {
     respuesta = await fetch(`/api${ruta}`, {
@@ -22,7 +22,7 @@ async function pedir(ruta: string, cuerpo?: object): Promise<LibroVista> {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(cuerpo),
       }),
-      signal: AbortSignal.timeout(20_000),
+      signal: AbortSignal.timeout(plazo),
     })
   } catch {
     throw new Fallo('No pude confirmar el cambio. Revisa tu conexión y vuelve a intentarlo.', 0)
@@ -40,7 +40,24 @@ async function pedir(ruta: string, cuerpo?: object): Promise<LibroVista> {
   )
 }
 
+const enBase64 = (archivo: File) =>
+  new Promise<string>((bien, mal) => {
+    const lector = new FileReader()
+    lector.onload = () => bien(String(lector.result).split(',')[1] ?? '')
+    lector.onerror = () => mal(new Fallo(`No pude abrir ${archivo.name}. Vuelve a elegirlo.`, 0))
+    lector.readAsDataURL(archivo)
+  })
+
 export const api = {
+  /** Archivos propios: solo responde la API que cada uno arranca en su computadora. */
+  mio: async (archivos: File[]) => {
+    const subidos = await Promise.all(archivos.map(async (a) => ({ nombre: a.name, contenido: await enBase64(a) })))
+    return pedir('/mio', { archivos: subidos }, 120_000).catch((fallo: unknown) => {
+      if (fallo instanceof Fallo && fallo.estado === 404)
+        throw new Fallo('Esta copia no recibe archivos. Arranca la API con «quien_pago.en_casa:app».', 404)
+      throw fallo
+    })
+  },
   nuevo: () => pedir('/libros', {}),
   ver: (libro: string) => pedir(`/libros/${libro}`),
   guardar: (libro: string, paso: Paso) => {
